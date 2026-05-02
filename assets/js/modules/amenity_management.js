@@ -132,26 +132,42 @@ class AmenityManager {
         const branchValue = branchFilter.value;
         const statusValue = statusFilter.value;
         
-        let visibleRows = 0;
+        let totalVisibleRows = 0;
+        const hasFilters = searchTerm !== '' || branchValue !== '' || statusValue !== '';
         
-        document.querySelectorAll('.amenity-row').forEach(row => {
-            const amenityName = row.getAttribute('data-name');
-            const branchId = row.getAttribute('data-branch-id');
-            const status = row.getAttribute('data-status');
+        document.querySelectorAll('.amenities-section').forEach(section => {
+            let visibleInSection = 0;
+            const dataRows = section.querySelectorAll('.amenity-row');
             
-            const matchesSearch = amenityName.includes(searchTerm);
-            const matchesBranch = !branchValue || branchId === branchValue;
-            const matchesStatus = !statusValue || status === statusValue;
+            dataRows.forEach(row => {
+                const amenityName = row.getAttribute('data-name') || '';
+                const branchId = row.getAttribute('data-branch-id') || '';
+                const status = row.getAttribute('data-status') || '';
+                
+                const matchesSearch = amenityName.includes(searchTerm);
+                const matchesBranch = !branchValue || branchId === branchValue;
+                const matchesStatus = !statusValue || status === statusValue;
+                
+                if (matchesSearch && matchesBranch && matchesStatus) {
+                    row.style.display = '';
+                    visibleInSection++;
+                    totalVisibleRows++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
             
-            if (matchesSearch && matchesBranch && matchesStatus) {
-                row.style.display = '';
-                visibleRows++;
+            if (dataRows.length > 0) {
+                // Toggle section visibility based on visible matches
+                section.style.display = (visibleInSection === 0) ? 'none' : '';
             } else {
-                row.style.display = 'none';
+                // If there are no data rows originally (empty section naturally),
+                // hide the section if filters are active so we can show empty state if all are hidden
+                section.style.display = hasFilters ? 'none' : '';
             }
         });
         
-        this.toggleEmptyState(visibleRows === 0);
+        this.toggleEmptyState(totalVisibleRows === 0 && hasFilters);
     }
 
     sortAmenities() {
@@ -159,32 +175,37 @@ class AmenityManager {
         if (!sortSelect) return;
         
         const sortBy = sortSelect.value;
-        const table = document.getElementById('amenitiesTable');
-        if (!table) return;
+        const tables = document.querySelectorAll('.amenities-table');
+        if (tables.length === 0) return;
         
-        const tbody = table.querySelector('tbody');
-        const rows = Array.from(tbody.querySelectorAll('.amenity-row'));
-        
-        rows.sort((a, b) => {
-            switch (sortBy) {
-                case 'name':
-                    return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
-                case 'date':
-                    return parseInt(b.getAttribute('data-date')) - parseInt(a.getAttribute('data-date'));
-                case 'branch':
-                    return a.querySelector('.branch-badge').textContent.localeCompare(b.querySelector('.branch-badge').textContent);
-                case 'fee':
-                    return parseFloat(b.getAttribute('data-fee')) - parseFloat(a.getAttribute('data-fee'));
-                default:
-                    return 0;
-            }
+        tables.forEach(table => {
+            const tbody = table.querySelector('tbody');
+            if(!tbody) return;
+            
+            const rows = Array.from(tbody.querySelectorAll('.amenity-row'));
+            if(rows.length === 0) return;
+            
+            rows.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name':
+                        return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '');
+                    case 'date':
+                        return parseInt(b.getAttribute('data-date') || 0) - parseInt(a.getAttribute('data-date') || 0);
+                    case 'branch':
+                        const ab = a.querySelector('.branch-badge');
+                        const bb = b.querySelector('.branch-badge');
+                        return (ab ? ab.textContent : '').localeCompare(bb ? bb.textContent : '');
+                    case 'fee':
+                        return parseFloat(b.getAttribute('data-fee') || 0) - parseFloat(a.getAttribute('data-fee') || 0);
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Remove and re-append sorted rows
+            rows.forEach(row => row.remove());
+            rows.forEach(row => tbody.appendChild(row));
         });
-        
-        // Remove existing rows
-        rows.forEach(row => row.remove());
-        
-        // Append sorted rows
-        rows.forEach(row => tbody.appendChild(row));
         
         this.filterAmenities(); // Re-apply filters after sorting
     }
@@ -206,15 +227,15 @@ class AmenityManager {
 
     toggleEmptyState(show) {
         const emptyState = document.getElementById('emptyState');
-        const table = document.querySelector('.table-responsive');
+        const sections = document.querySelectorAll('.amenities-section');
         
-        if (!emptyState || !table) return;
+        if (!emptyState) return;
         
         if (show) {
-            table.style.display = 'none';
+            sections.forEach(t => t.style.display = 'none');
             emptyState.style.display = 'block';
         } else {
-            table.style.display = 'block';
+            // Note: section visibility is managed precisely by filterAmenities() when there are matches
             emptyState.style.display = 'none';
         }
     }
@@ -238,17 +259,76 @@ class AmenityManager {
     }
 
     populateEditModal(amenity) {
-        // This would populate an edit modal - you'll need to create this modal
-        console.log('Edit amenity:', amenity);
-        // Implement edit modal population here
-        this.showAlert('Edit functionality would open here', 'info');
+        const modal = document.getElementById('addAmenityModal');
+        if (!modal) return;
+        
+        const type = parseFloat(amenity.hourly_rate) > 0 ? 'paid' : 'free';
+        
+        const title = modal.querySelector('.modal-title');
+        const submitBtn = document.getElementById('submitAmenityBtn');
+        const form = document.getElementById('amenityForm');
+        
+        // Update UI for Edit mode
+        title.innerHTML = type === 'free' ? 'Edit Free Amenity' : 'Edit Paid Amenity';
+        submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+        
+        const rateContainer = document.getElementById('amenityRateContainer');
+        const rateInput = document.getElementById('amenityRate');
+        const typeInput = document.getElementById('amenityFormType');
+        
+        if (type === 'free') {
+            if(rateContainer) rateContainer.style.display = 'none';
+            if(rateInput) rateInput.removeAttribute('required');
+        } else {
+            if(rateContainer) rateContainer.style.display = 'block';
+            if(rateInput) rateInput.setAttribute('required', 'required');
+        }
+        if(typeInput) typeInput.value = type;
+        
+        // Populate fields
+        document.getElementById('amenityName').value = amenity.amenity_name || '';
+        document.getElementById('amenityDescription').value = amenity.description || '';
+        document.getElementById('amenityRate').value = amenity.hourly_rate || '';
+        
+        const feeTypeSelect = document.getElementById('amenityFeeType');
+        if (feeTypeSelect && amenity.fee_type) {
+            feeTypeSelect.value = amenity.fee_type;
+        }
+        
+        const branchSelect = document.getElementById('amenityBranch');
+        if (branchSelect && amenity.branch_id) {
+            branchSelect.value = amenity.branch_id;
+        }
+        
+        const availableCheck = document.getElementById('amenityAvailable');
+        if (availableCheck) {
+            availableCheck.checked = parseInt(amenity.is_available) === 1;
+        }
+        
+        // Store amenity ID in a hidden field
+        let idField = document.getElementById('editAmenityId');
+        if (!idField) {
+            idField = document.createElement('input');
+            idField.type = 'hidden';
+            idField.id = 'editAmenityId';
+            idField.name = 'amenity_id';
+            form.appendChild(idField);
+        }
+        idField.value = amenity.amenity_id;
+        
+        // Show modal
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
     }
 
     async handleToggleAvailability(event) {
         const button = event.currentTarget;
         const amenityId = button.getAttribute('data-amenity-id');
         const action = button.getAttribute('data-action');
-        const amenityName = button.closest('.amenity-row').querySelector('.amenity-name strong').textContent;
+        
+        // The first td contains the strong tag with the amenity name
+        const nameElement = button.closest('.amenity-row').querySelector('td strong');
+        const amenityName = nameElement ? nameElement.textContent : 'this amenity';
         
         const confirmMessage = action === 'enable' 
             ? `Are you sure you want to enable "${amenityName}"?`

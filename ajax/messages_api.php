@@ -81,6 +81,9 @@ if ($action === 'fetch_messages') {
 
     $messages = get_multiple_results($sql, [$user_id, $chat_with_id, $chat_with_id, $user_id]);
 
+    $user_prefs = get_single_result("SELECT read_receipts FROM users WHERE user_id = ?", [$user_id]);
+    $allow_read_receipts = ($user_prefs && isset($user_prefs['read_receipts'])) ? (int)$user_prefs['read_receipts'] : 1;
+
     // Format & Decrypt messages for JSON
     $formatted_messages = [];
     if ($messages && count($messages) > 0) {
@@ -89,8 +92,8 @@ if ($action === 'fetch_messages') {
             // Decrypt the message
             $plaintext = $msg['is_encrypted'] ? decrypt_message($msg['message']) : $msg['message'];
             
-            // Mark as read if user is receiver and read_at is null
-            if ($msg['receiver_id'] == $user_id && $msg['read_at'] === null) {
+            // Mark as read if user is receiver and read_at is null and they allow read receipts
+            if ($msg['receiver_id'] == $user_id && $msg['read_at'] === null && $allow_read_receipts) {
                 execute_query("UPDATE messages SET read_at = CURRENT_TIMESTAMP WHERE message_id = ?", [$msg['message_id']]);
             }
 
@@ -287,6 +290,32 @@ if ($action === 'send_message') {
             $notif_title = $has_attachment ? "New File from " . $sender_name : "New Message from " . $sender_name;
             $notif_msg = "You have received a secure message. Check your inbox.";
             sendNotification($receiver_id, $notif_title, $notif_msg, 'system', 'message', null);
+        }
+
+        // Send Email Notification with Contextual Debounce (15 mins)
+        @include_once '../includes/email_integration.php';
+        if (class_exists('BookIT_EmailService')) {
+            $recent_msgs = get_single_result(
+                "SELECT COUNT(*) as count FROM messages WHERE sender_id = ? AND receiver_id = ? AND message_id != ? AND sent_at > DATE_SUB(NOW(), INTERVAL 15 MINUTE)",
+                [$user_id, $receiver_id, $message_id]
+            );
+            
+            if (isset($recent_msgs['count']) && $recent_msgs['count'] == 0) {
+                $receiver_data = get_single_result("SELECT email, full_name FROM users WHERE user_id = ?", [$receiver_id]);
+                if ($receiver_data && !empty($receiver_data['email'])) {
+                    $sender_name = $_SESSION['fullname'] ?? 'Someone';
+                    $subj = "New Message from " . $sender_name;
+                    $msg_content = $has_attachment ? "They sent you an attachment." : "Log in to view your secure message.";
+                    $login_url = defined('SITE_URL') ? SITE_URL . '/public/login.php' : 'http://localhost/BookIT/public/login.php';
+                    $msgHtml = "<h3>Hello " . htmlspecialchars($receiver_data['full_name']) . ",</h3>
+                                <p>You have a new message from <strong>" . htmlspecialchars($sender_name) . "</strong>.</p>
+                                <p>$msg_content</p>
+                                <br>
+                                <a href='$login_url' style='display:inline-block; padding:12px 24px; background-color:#2563eb; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:bold; font-family:sans-serif;'>Reply to Message</a>
+                                <br><br>";
+                    BookIT_EmailService::sendEmail($receiver_data['email'], $subj, $msgHtml, $receiver_data['full_name'], $receiver_id, 'new_message');
+                }
+            }
         }
 
         echo json_encode(['success' => true]);

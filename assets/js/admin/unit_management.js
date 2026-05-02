@@ -375,6 +375,7 @@ function fetchHostLocationAndDraw() {
     });
 }
 
+function placeHostMarker(lat, lng, label) {
     if (!hostMarker) {
         hostMarker = L.marker([lat, lng], { 
             icon: L.icon({ 
@@ -419,6 +420,7 @@ function haversineDistance(coord1, coord2) {
     return R * c;
 }
 
+function placeAddUnitMarker(lat, lng) {
     if (!addUnitMarker) {
         addUnitMarker = L.marker([lat, lng]).addTo(addUnitMap);
     } else {

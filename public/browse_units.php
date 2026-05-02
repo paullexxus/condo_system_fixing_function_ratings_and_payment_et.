@@ -11,6 +11,7 @@ $branches = getAllBranches();
 
 // Initialize variables
 $selectedBranch = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : null;
+$selectedCity = isset($_GET['city']) ? trim((string)$_GET['city']) : null;
 $priceMin = isset($_GET['price_min']) ? (int)$_GET['price_min'] : null;
 $priceMax = isset($_GET['price_max']) ? (int)$_GET['price_max'] : null;
 $propertyType = isset($_GET['property_type']) ? $_GET['property_type'] : null;
@@ -21,36 +22,31 @@ $guests = isset($_GET['guests']) ? (int)$_GET['guests'] : null;
 
 // Search Abuse Protection (Phase 4.3 Hardening)
 $is_searching = !empty($_GET);
+$throttled = false;
 if ($is_searching) {
     $abuse_check = checkAbuse('search');
     if (!$abuse_check['allowed']) {
-        die("<!DOCTYPE html><html lang='en'><body style='font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#f8f9fa;'>
-            <div style='text-align:center; padding:40px; background:white; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1); max-width:500px;'>
-                <h1 style='color:#e74c3c; margin-bottom:16px;'>⚠️ Slow Down!</h1>
-                <p style='color:#636e72; line-height:1.6;'>" . htmlspecialchars($abuse_check['message']) . "</p>
-                <div style='margin-top:24px;'><a href='index.php' style='color:#3498db; text-decoration:none; font-weight:bold;'>Return to Home</a></div>
-            </div>
-        </body></html>");
+        $throttled = true;
     }
 }
 
-// If search came from homepage without branch selection,
-// auto-select first branch that currently has approved available units.
-if (!$selectedBranch && $checkIn !== '' && $checkOut !== '') {
-    $defaultBranch = get_single_result(
-        "SELECT b.branch_id
+// If search came from homepage without branch or city selection,
+// auto-select first city.
+if (!$selectedBranch && !$selectedCity && $checkIn !== '' && $checkOut !== '') {
+    $defaultCity = get_single_result(
+        "SELECT b.city
          FROM branches b
          JOIN units u ON u.branch_id = b.branch_id
          WHERE b.is_active = 1
          AND u.is_available = 1
          AND u.approval_status = 'approved'
-         ORDER BY b.branch_name ASC
+         ORDER BY b.city ASC
          LIMIT 1"
     );
 
-    if (!empty($defaultBranch['branch_id'])) {
+    if (!empty($defaultCity['city'])) {
         $qs = $_GET;
-        $qs['branch_id'] = (int)$defaultBranch['branch_id'];
+        $qs['city'] = $defaultCity['city'];
         header('Location: browse_units.php?' . http_build_query($qs));
         exit;
     }
@@ -61,19 +57,35 @@ $branchDetails = null;
 $unitCount = 0;
 $unitsForMap = [];
 
-if ($selectedBranch) {
-    // Get branch details
-    $branchDetails = getBranchById($selectedBranch);
-    $branchAmenities = getBranchAmenities($selectedBranch);
-    $amenityNames = array_map(function($a) { return $a['amenity_name']; }, $branchAmenities);
+if ($selectedBranch || $selectedCity) {
+    if ($selectedBranch) {
+        $branchDetails = getBranchById($selectedBranch);
+        $branchAmenities = getBranchAmenities($selectedBranch);
+        $amenityNames = array_map(function($a) { return $a['amenity_name']; }, $branchAmenities);
+    } else {
+        $branchDetails = ['city' => $selectedCity, 'branch_name' => $selectedCity . ' Properties'];
+        $amenityNames = [];
+    }
+    
+    $userId = isLoggedIn() ? (int)$_SESSION['user_id'] : 0;
     
     // Build dynamic SQL with filters
-    $sql = "SELECT u.*, b.branch_name, b.address as branch_address, b.city as branch_city, b.latitude as branch_lat, b.longitude as branch_lng, b.host_id as branch_host_id
+    $sql = "SELECT u.*, b.branch_name, b.address as branch_address, b.city as branch_city, b.latitude as branch_lat, b.longitude as branch_lng, b.host_id as branch_host_id,
+                   (SELECT COUNT(*) FROM save_units su WHERE su.unit_id = u.unit_id) as heart_count,
+                   (SELECT COUNT(*) FROM save_units su2 WHERE su2.unit_id = u.unit_id AND su2.user_id = ?) as is_saved
             FROM units u 
             JOIN branches b ON u.branch_id = b.branch_id 
-            WHERE u.branch_id = ? AND u.is_available = 1
+            WHERE u.is_available = 1
             AND u.approval_status = 'approved'";
-    $params = [$selectedBranch];
+    $params = [$userId];
+    
+    if ($selectedBranch) {
+        $sql .= " AND u.branch_id = ?";
+        $params[] = $selectedBranch;
+    } else if ($selectedCity) {
+        $sql .= " AND b.city = ?";
+        $params[] = $selectedCity;
+    }
     
     // Add filters
     if ($priceMin) {
@@ -81,7 +93,11 @@ if ($selectedBranch) {
         $params[] = $priceMin;
     }
     if ($priceMax) {
-        $sql .= " AND IF(u.pricing_type IN ('nightly', 'daily'), u.price_per_night * 30, u.price_per_month) <= ?";
+        $sql .= " AND (
+            (u.pricing_type IN ('nightly', 'daily') AND u.price_per_night <= ?) OR 
+            (u.pricing_type = 'monthly' AND u.price_per_month <= (? * 30))
+        )";
+        $params[] = $priceMax;
         $params[] = $priceMax;
     }
     if ($propertyType) {
@@ -98,64 +114,85 @@ if ($selectedBranch) {
         $params[] = $guests;
     }
     
-    $sql .= " ORDER BY IF(u.pricing_type IN ('nightly', 'daily'), u.price_per_night * 30, u.price_per_month) ASC";
+    $sql .= " ORDER BY heart_count DESC, u.created_at DESC";
     $availableUnits = get_multiple_results($sql, $params);
     $unitCount = count($availableUnits);
     
-    // Prepare units data for map - Grouped by location for Price Ranges
+    // Prepare units data for map - Every unit included for cinematic modal
     if (!empty($availableUnits)) {
-        $locationGroups = [];
         foreach ($availableUnits as $u) {
             $lat = !empty($u['latitude']) ? (float)$u['latitude'] : (float)($u['branch_lat'] ?? 0);
             $lng = !empty($u['longitude']) ? (float)$u['longitude'] : (float)($u['branch_lng'] ?? 0);
             
-            if ($lat == 0 && $lng == 0) continue;
+            // Fetch images for each unit
+            $unit_images = get_multiple_results("SELECT image_path FROM unit_images WHERE unit_id = ? ORDER BY is_primary DESC, created_at DESC", [$u['unit_id']]);
+            $images = !empty($unit_images) ? array_column($unit_images, 'image_path') : ['assets/images/logo/bookit.png'];
             
-            $key = "{$lat}_{$lng}";
-            if (!isset($locationGroups[$key])) {
-                $locationGroups[$key] = [
-                    'lat' => $lat,
-                    'lng' => $lng,
-                    'units' => [],
-                    'minPrice' => PHP_INT_MAX,
-                    'maxPrice' => 0
-                ];
-            }
+            // Fetch amenities
+            $amenity_rows = get_multiple_results("SELECT a.name FROM unit_amenities ua JOIN amenities a ON ua.amenity_id = a.id WHERE ua.unit_id = ?", [$u['unit_id']]);
+            $amenities = !empty($amenity_rows) ? array_column($amenity_rows, 'name') : [];
 
             $ptype = $u['pricing_type'] ?? 'nightly';
-            $unitPrice = in_array($ptype, ['nightly', 'daily']) ? (float)$u['price_per_night'] : (!empty($u['price_per_month']) ? round((float)$u['price_per_month'] / 30) : 0);
-            
-            $locationGroups[$key]['units'][] = $u['unit_id'];
-            $locationGroups[$key]['minPrice'] = min($locationGroups[$key]['minPrice'], $unitPrice);
-            $locationGroups[$key]['maxPrice'] = max($locationGroups[$key]['maxPrice'], $unitPrice);
-            
-            // Standard metadata for the first unit in the group (or the most important)
-            if (!isset($locationGroups[$key]['title'])) {
-                $unit_images = get_multiple_results("SELECT image_path FROM unit_images WHERE unit_id = ? ORDER BY created_at DESC LIMIT 1", [$u['unit_id']]);
-                $locationGroups[$key]['title'] = (!empty($u['unit_name']) ? $u['unit_name'] : ($u['unit_number'] ?? 'Unit ' . $u['unit_id']));
-                $locationGroups[$key]['image'] = !empty($unit_images) ? $unit_images[0]['image_path'] : null;
-                $locationGroups[$key]['unit_id'] = $u['unit_id'];
-                $locationGroups[$key]['host_id'] = !empty($u['host_id']) ? $u['host_id'] : $u['branch_host_id'];
-            }
-        }
-
-        foreach ($locationGroups as $group) {
-            $label = "₱" . number_format($group['minPrice']);
-            if ($group['minPrice'] < $group['maxPrice']) {
-                $label = "₱" . number_format($group['minPrice']) . " - ₱" . number_format($group['maxPrice']);
-            }
+            $unitPrice = in_array($ptype, ['nightly', 'daily']) ? (float)$u['price_per_night'] : (float)($u['price_per_month'] ?? 0);
+            $monthlyPrice = !empty($u['price_per_month']) ? (float)$u['price_per_month'] : (!empty($u['price_per_night']) ? (float)$u['price_per_night'] * 30 : 0);
 
             $unitsForMap[] = [
-                'unit_id' => $group['unit_id'],
-                'host_id' => $group['host_id'],
-                'title' => $group['title'],
-                'lat' => $group['lat'],
-                'lng' => $group['lng'],
-                'price' => $group['minPrice'], // Used for sorting/clustering
-                'displayPrice' => $label,
-                'image' => $group['image'],
-                'count' => count($group['units'])
+                'unit_id' => (int)$u['unit_id'],
+                'host_id' => (int)(!empty($u['host_id']) ? $u['host_id'] : $u['branch_host_id']),
+                'title' => (!empty($u['unit_name']) ? $u['unit_name'] : ($u['unit_number'] ?? 'Unit ' . $u['unit_id'])),
+                'lat' => $lat,
+                'lng' => $lng,
+                'price' => $unitPrice,
+                'monthlyPrice' => $monthlyPrice,
+                'pricing_type' => $ptype,
+                'displayPrice' => "₱" . number_format($unitPrice),
+                'image' => $images[0],
+                'images' => $images,
+                'type' => $u['unit_type'] ?? 'Unit',
+                'description' => $u['description'] ?? '',
+                'sqm' => $u['floor_area'] ?? $u['sqm'] ?? 0,
+                'beds' => (int)($u['num_beds'] ?? 1),
+                'baths' => (int)($u['bathroom_count'] ?? $u['num_bathrooms'] ?? 1),
+                'amenities' => $amenities,
+                'address' => $u['street_address'] ?? $u['branch_address'],
+                'city' => $u['city'] ?? $u['branch_city'],
+                'branch_id' => (int)$u['branch_id'],
+                'branch_name' => $u['branch_name'],
+                'heart_count' => (int)$u['heart_count'],
+                'is_saved' => (bool)$u['is_saved']
             ];
+        }
+    }
+
+    $isBuildingView = $selectedCity && !$selectedBranch;
+    $buildings = [];
+    if ($isBuildingView && !empty($unitsForMap)) {
+        foreach ($unitsForMap as $u) {
+            $bId = $u['branch_id'];
+            $bName = $u['branch_name'];
+            if (!isset($buildings[$bId])) {
+                $buildings[$bId] = [
+                    'id' => $bId,
+                    'name' => $bName,
+                    'units' => [],
+                    'min_price' => $u['price'],
+                    'max_price' => $u['price'],
+                    'min_guests' => $u['guests'] ?? 1,
+                    'max_guests' => $u['guests'] ?? 1,
+                    'cover_image' => $u['image'],
+                    'lat' => $u['lat'],
+                    'lng' => $u['lng'],
+                    'amenities' => []
+                ];
+            }
+            $buildings[$bId]['units'][] = $u;
+            if ($u['price'] < $buildings[$bId]['min_price']) $buildings[$bId]['min_price'] = $u['price'];
+            if ($u['price'] > $buildings[$bId]['max_price']) $buildings[$bId]['max_price'] = $u['price'];
+            if (is_array($u['amenities'])) {
+                foreach ($u['amenities'] as $am) {
+                    $buildings[$bId]['amenities'][$am] = true;
+                }
+            }
         }
     }
 }
@@ -167,6 +204,13 @@ if ($selectedBranch) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Browse Properties - BookIT</title>
+    <script>
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) return;
+            originalWarn.apply(console, args);
+        };
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -215,6 +259,23 @@ if ($selectedBranch) {
         .property-card.active {
             border-color: #e74c3c;
             box-shadow: 0 20px 50px rgba(231, 76, 60, 0.2);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
         }
 
         .property-image {
@@ -274,6 +335,49 @@ if ($selectedBranch) {
             50% { opacity: 0.5; }
         }
 
+        @keyframes heart-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: #e74c3c; }
+            100% { transform: scale(1); color: #e74c3c; }
+        }
+
+        .animate-heart-pop {
+            animation: heart-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Toast styles */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .toast {
+            background: #2d3748;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         @media (max-width: 1024px) {
             #mapContainer {
                 height: 400px;
@@ -282,6 +386,7 @@ if ($selectedBranch) {
     </style>
 </head>
 <body class="bg-gray-50">
+    <div id="toast-container"></div>
     <!-- Modern Navigation -->
     <nav class="sticky top-0 z-50 bg-white border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -299,7 +404,7 @@ if ($selectedBranch) {
                         <div class="relative group">
                             <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
                                 <i class="fas fa-user-circle text-xl text-gray-600"></i>
-                                <span class="text-sm text-gray-700"><?php echo htmlspecialchars(substr($_SESSION['fullname'], 0, 12)); ?></span>
+                                <span class="text-sm text-gray-700"><?php echo htmlspecialchars($_SESSION['fullname']); ?></span>
                             </button>
                             <div class="absolute right-0 mt-0 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
                                 <a href="../renter/my_bookings.php" class="block px-4 py-3 text-gray-700 hover:bg-gray-100 border-b">
@@ -354,7 +459,32 @@ if ($selectedBranch) {
         </div>
 
         <!-- Split Screen Layout -->
-        <?php if ($selectedBranch && $branchDetails): ?>
+        <?php if ($selectedBranch || $selectedCity): ?>
+            <!-- Breadcrumbs -->
+            <nav class="mb-6 flex" aria-label="Breadcrumb">
+              <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                  <a href="index.php" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-orange-600">
+                    <i class="fas fa-home mr-2"></i> Home
+                  </a>
+                </li>
+                <li>
+                  <div class="flex items-center">
+                    <i class="fas fa-chevron-right text-gray-400 text-xs mx-2"></i>
+                    <a href="browse_units.php?city=<?php echo urlencode($branchDetails['city']); ?>" class="text-sm font-medium <?php echo $isBuildingView ? 'text-gray-500' : 'text-gray-700 hover:text-orange-600'; ?>"><?php echo htmlspecialchars($branchDetails['city']); ?></a>
+                  </div>
+                </li>
+                <?php if (!$isBuildingView && $selectedBranch): ?>
+                <li aria-current="page">
+                  <div class="flex items-center">
+                    <i class="fas fa-chevron-right text-gray-400 text-xs mx-2"></i>
+                    <span class="text-sm font-medium text-gray-500"><?php echo htmlspecialchars($branchDetails['branch_name']); ?></span>
+                  </div>
+                </li>
+                <?php endif; ?>
+              </ol>
+            </nav>
+
             <!-- Filter Bar -->
             <div class="bg-white rounded-2xl soft-shadow p-6 mb-8">
                 <h3 class="font-poppins text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -363,14 +493,16 @@ if ($selectedBranch) {
                 <form method="GET" id="filterForm" class="flex flex-wrap gap-4 items-center">
                     <input type="hidden" name="branch_id" value="<?php echo $selectedBranch; ?>">
                     
-                    <!-- Price Slider -->
+                    <!-- Preferred Price (per night) -->
                     <div class="flex flex-col gap-1 w-48">
-                        <label class="text-sm font-semibold text-gray-700 flex justify-between">
-                            <span>Max Price (Monthly)</span>
-                            <span id="priceDisplay" class="text-orange-500 font-bold">₱<?php echo number_format($priceMax ?: 100000); ?></span>
-                        </label>
-                        <input type="range" name="price_max" id="priceRange" min="5000" max="250000" step="5000" 
-                               value="<?php echo $priceMax ?: 100000; ?>" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-500" oninput="document.getElementById('priceDisplay').innerText = '₱' + parseInt(this.value).toLocaleString()">
+                        <label class="text-sm font-semibold text-gray-700">Preferred Price (per night)</label>
+                        <select name="price_max" class="px-3 py-2 border border-gray-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Any Price</option>
+                            <option value="1000" <?php echo ($priceMax == 1000) ? 'selected' : ''; ?>>₱1,000</option>
+                            <option value="2000" <?php echo ($priceMax == 2000) ? 'selected' : ''; ?>>₱2,000</option>
+                            <option value="5000" <?php echo ($priceMax == 5000) ? 'selected' : ''; ?>>₱5,000</option>
+                            <option value="10000" <?php echo ($priceMax == 10000) ? 'selected' : ''; ?>>₱10,000</option>
+                        </select>
                     </div>
 
                     <!-- Capacity (Guests) -->
@@ -409,7 +541,7 @@ if ($selectedBranch) {
                     <button type="submit" class="px-6 py-2 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 transition whitespace-nowrap">
                         Apply Filters
                     </button>
-                    <a href="browse_units.php?branch_id=<?php echo $selectedBranch; ?>" class="px-6 py-2 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition whitespace-nowrap">
+                    <a href="browse_units.php?<?php echo $selectedBranch ? 'branch_id='.$selectedBranch : 'city='.urlencode($selectedCity); ?>" class="px-6 py-2 border border-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition whitespace-nowrap">
                         Clear
                     </a>
                 </form>
@@ -444,31 +576,88 @@ if ($selectedBranch) {
                 <!-- Property Cards Grid (List View) -->
                 <div id="listViewContainer" class="w-full transition-opacity duration-300">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <?php if (!empty($availableUnits)): ?>
+                        <?php if ($isBuildingView): ?>
+                            <?php if (!empty($buildings)): ?>
+                                <?php foreach ($buildings as $bId => $bData): ?>
+                                <div class="property-card soft-shadow cursor-pointer group transition-all" onclick="window.location.href='browse_units.php?city=<?php echo urlencode($selectedCity); ?>&branch_id=<?php echo $bId; ?>'">
+                                    <div class="relative overflow-hidden">
+                                        <img src="<?php echo htmlspecialchars($bData['cover_image'] ? '../' . $bData['cover_image'] : '../assets/images/logo/bookit.png'); ?>" class="property-image w-full h-64 object-cover" loading="lazy">
+                                        <div class="absolute top-4 left-4 price-badge text-white px-4 py-2 rounded-lg font-bold text-lg">
+                                            From ₱<?php echo number_format($bData['min_price']); ?>/nt
+                                        </div>
+                                        <div class="absolute top-4 right-4 bg-white/90 text-gray-800 px-3 py-1 rounded-lg font-bold text-xs shadow-sm uppercase">
+                                            <?php echo count($bData['units']); ?> Units
+                                        </div>
+                                    </div>
+                                    <div class="p-5">
+                                        <h4 class="font-poppins font-bold text-gray-900 text-lg mb-1">
+                                            <?php echo htmlspecialchars($bData['name']); ?>
+                                        </h4>
+                                        <p class="text-gray-600 text-sm mb-3 flex items-center gap-1">
+                                            <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                            <?php echo htmlspecialchars($branchDetails['city']); ?>
+                                        </p>
+                                        <div class="flex gap-4 text-sm text-gray-600 border-t border-gray-100 pt-3">
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-users text-blue-500"></i>
+                                                <span><?php echo $bData['min_guests'] . '-' . $bData['max_guests']; ?> Guests</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-star text-yellow-500"></i>
+                                                <span>Top Rated</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <div class="col-span-full bg-white p-8 rounded-xl text-center shadow-sm">
+                                    <i class="fas fa-search text-gray-300 text-5xl mb-4"></i>
+                                    <h3 class="text-xl font-bold text-gray-700">No properties found</h3>
+                                    <p class="text-gray-500">Try adjusting your filters or location.</p>
+                                </div>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <?php if (!empty($availableUnits)): ?>
                             <?php foreach ($availableUnits as $unit):
                                 $unit_images = get_multiple_results(
-                                    "SELECT image_path FROM unit_images WHERE unit_id = ? ORDER BY created_at DESC LIMIT 1",
+                                    "SELECT image_path FROM unit_images WHERE unit_id = ? ORDER BY is_primary DESC, created_at DESC LIMIT 1",
                                     [$unit['unit_id']]
                                 );
-                                $image_path = !empty($unit_images) ? $unit_images[0]['image_path'] : null;
+                                $image_path = !empty($unit_images) ? '../' . $unit_images[0]['image_path'] : '../assets/images/logo/bookit.png';
                                 $ptype = $unit['pricing_type'] ?? 'nightly';
                                 $unitPricePerNight = in_array($ptype, ['nightly', 'daily']) ? $unit['price_per_night'] : (!empty($unit['price_per_month']) ? round($unit['price_per_month'] / 30) : null);
+                                
+                                $isPopular = (isset($unit['heart_count']) && $unit['heart_count'] >= 5) || ($unit['booking_count'] ?? 0) > 10;
+                                $isNew = (isset($unit['created_at']) && (time() - strtotime($unit['created_at'])) < (30 * 24 * 60 * 60));
+                                $isBestValue = $unitPricePerNight > 0 && $unitPricePerNight <= 1500;
                             ?>
                             <div class="property-card soft-shadow cursor-pointer group transition-all" data-unit-id="<?php echo $unit['unit_id']; ?>" onclick="selectUnit(<?php echo $unit['unit_id']; ?>)">
                                 <!-- Image -->
                                 <div class="relative overflow-hidden">
                                     <?php if ($image_path): ?>
-                                        <img src="<?php echo htmlspecialchars($image_path); ?>" alt="<?php echo htmlspecialchars($unit['unit_number']); ?>" class="property-image w-full">
+                                        <img src="<?php echo htmlspecialchars($image_path); ?>" alt="<?php echo htmlspecialchars($unit['unit_number']); ?>" class="property-image w-full" loading="lazy">
                                     <?php else: ?>
                                         <div class="w-full h-60 bg-gray-100 flex items-center justify-center">
                                             <i class="fas fa-image text-gray-400 text-3xl"></i>
                                         </div>
                                     <?php endif; ?>
-                                    <!-- Price Badge -->
-                                    <div class="absolute top-4 left-4 price-badge text-white px-4 py-2 rounded-lg font-bold text-lg">
-                                        ₱<?php echo in_array($ptype, ['nightly', 'daily']) ? number_format((float)($unit['price_per_night'] ?? 0)) . '/night' : number_format((float)($unit['price_per_month'] ?? 0)) . '/month'; ?>
+                                    
+                                    <!-- Badges -->
+                                    <div class="absolute top-4 left-4 flex flex-col gap-2">
+                                        <div class="price-badge text-white px-4 py-2 rounded-lg font-bold text-lg shadow-md">
+                                            ₱<?php echo in_array($ptype, ['nightly', 'daily']) ? number_format((float)($unit['price_per_night'] ?? 0)) . '/night' : number_format((float)($unit['price_per_month'] ?? 0)) . '/month'; ?>
+                                        </div>
+                                        <?php if ($isPopular): ?>
+                                            <span class="bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm self-start uppercase tracking-wider"><i class="fas fa-fire mr-1"></i> Popular</span>
+                                        <?php elseif ($isNew): ?>
+                                            <span class="bg-gradient-to-r from-blue-500 to-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm self-start uppercase tracking-wider"><i class="fas fa-sparkles mr-1"></i> New</span>
+                                        <?php elseif ($isBestValue): ?>
+                                            <span class="bg-gradient-to-r from-green-500 to-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded-md shadow-sm self-start uppercase tracking-wider"><i class="fas fa-tag mr-1"></i> Best Value</span>
+                                        <?php endif; ?>
                                     </div>
-                                    <div class="absolute top-4 right-4 bg-white/90 text-gray-800 px-3 py-1 rounded-lg font-bold text-xs shadow-sm uppercase tracking-wide">
+                                    
+                                    <div class="absolute top-4 right-4 bg-white/90 text-gray-800 px-3 py-1 rounded-lg font-bold text-xs shadow-sm uppercase tracking-wide backdrop-blur-sm">
                                         <?php echo in_array($ptype, ['nightly', 'daily']) ? 'Nightly Stay' : 'Monthly Rental'; ?>
                                     </div>
                                 </div>
@@ -485,10 +674,12 @@ if ($selectedBranch) {
 
                                     <!-- Features -->
                                     <div class="flex gap-4 text-sm text-gray-600 border-t border-gray-100 pt-3">
-                                        <?php if (!empty($unit['sqm'])): ?>
+                                        <?php 
+                                        $display_sqm = $unit['floor_area'] ?? $unit['sqm'] ?? 0;
+                                        if (!empty($display_sqm)): ?>
                                             <div class="flex items-center gap-1">
                                                 <i class="fas fa-ruler-combined text-blue-500"></i>
-                                                <span><?php echo $unit['sqm']; ?> sqm</span>
+                                                <span><?php echo $display_sqm; ?> sqm</span>
                                             </div>
                                         <?php endif; ?>
                                         <?php if (!empty($unit['num_beds'])): ?>
@@ -497,10 +688,20 @@ if ($selectedBranch) {
                                                 <span><?php echo $unit['num_beds']; ?> bed</span>
                                             </div>
                                         <?php endif; ?>
-                                        <?php if (!empty($unit['num_bathrooms'])): ?>
+                                        <?php 
+                                        $display_baths = $unit['bathroom_count'] ?? $unit['num_bathrooms'] ?? 0;
+                                        if (!empty($display_baths)): ?>
                                             <div class="flex items-center gap-1">
                                                 <i class="fas fa-bath text-yellow-500"></i>
-                                                <span><?php echo $unit['num_bathrooms']; ?> bath</span>
+                                                <span><?php echo (int)$display_baths; ?> bath</span>
+                                            </div>
+                                        <?php endif; ?>
+                                        
+                                        <!-- Heart Count -->
+                                        <?php if (!empty($unit['heart_count'])): ?>
+                                            <div class="flex items-center gap-1 text-red-500 font-medium w-full mt-2">
+                                                <i class="fas fa-heart"></i>
+                                                <span class="text-xs"><?php echo $unit['heart_count']; ?> user<?php echo $unit['heart_count'] > 1 ? 's' : ''; ?> saved this</span>
                                             </div>
                                         <?php endif; ?>
                                     </div>
@@ -513,6 +714,7 @@ if ($selectedBranch) {
                                 <h4 class="font-poppins font-bold text-gray-900 mb-2">No properties found</h4>
                                 <p class="text-gray-600 text-lg">Try adjusting your filters to see more results</p>
                             </div>
+                        <?php endif; ?>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -543,70 +745,150 @@ if ($selectedBranch) {
                 <!-- Modal Container -->
                 <div>
 
-                    <!-- Preview Modal -->
-                    <div id="previewModal" class="fixed inset-0 z-[100] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-300" onclick="if(event.target === this) closePreview()">
-                        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative" id="previewModalContent">
-                            <div class="flex items-start justify-between mb-4">
-                                <div class="w-full pr-4">
-                                    <h3 class="font-poppins font-bold text-2xl text-gray-900" id="previewTitle"></h3>
-                                    <p class="text-gray-600 text-sm flex flex-col gap-1 mt-1">
-                                        <span id="previewType"></span>
-                                        <span id="previewAddress" class="text-gray-500"><i class="fas fa-map-marker-alt text-orange-500 w-4"></i> </span>
-                                    </p>
+                    <!-- Premium Cinematic Modal -->
+                    <div id="previewModal" class="fixed inset-0 z-[100] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-0 md:p-10 transition-all duration-500 overflow-y-auto" onclick="if(event.target === this) closePreview()">
+                        <div class="bg-white md:rounded-3xl shadow-2xl w-full max-w-6xl min-h-screen md:min-h-0 flex flex-col relative transform scale-95 transition-all duration-500 opacity-0" id="previewModalContent">
+                            
+                            <!-- Header with Glass Effect -->
+                            <div class="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <button onclick="closePreview()" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors">
+                                        <i class="fas fa-chevron-left text-gray-900"></i>
+                                    </button>
+                                    <h3 class="font-poppins font-bold text-xl text-gray-900" id="previewTitle"></h3>
                                 </div>
-                                <button onclick="closePreview()" class="text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full w-8 h-8 flex items-center justify-center transition-colors flex-shrink-0">
-                                    <i class="fas fa-times text-xl"></i>
-                                </button>
-                            </div>
-
-                            <div id="previewImage" class="mb-5 rounded-xl overflow-hidden h-64 bg-gray-100 flex items-center justify-center shadow-inner"></div>
-
-                            <div class="grid grid-cols-3 gap-4 mb-5 pb-5 border-b border-gray-100">
-                                <div class="bg-blue-50/50 rounded-xl p-3 text-center transition-colors hover:bg-blue-50">
-                                    <div class="text-2xl font-bold text-blue-600 mb-1" id="previewSqm">-</div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">sqm</p>
-                                </div>
-                                <div class="bg-green-50/50 rounded-xl p-3 text-center transition-colors hover:bg-green-50">
-                                    <div class="text-2xl font-bold text-green-600 mb-1" id="previewBeds">-</div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Beds</p>
-                                </div>
-                                <div class="bg-yellow-50/50 rounded-xl p-3 text-center transition-colors hover:bg-yellow-50">
-                                    <div class="text-2xl font-bold text-yellow-600 mb-1" id="previewBaths">-</div>
-                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Baths</p>
+                                <div class="flex items-center gap-3">
+                                    <button id="modalHeartBtn" onclick="toggleSaveUnit(selectedUnitData.unit_id)" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors">
+                                        <i id="modalHeartIcon" class="far fa-heart text-gray-900"></i>
+                                    </button>
+                                    <button onclick="shareProperty(selectedUnitData.unit_id)" class="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors">
+                                        <i class="fas fa-share-alt text-gray-900"></i>
+                                    </button>
                                 </div>
                             </div>
 
-                            <p class="text-gray-700 text-sm mb-4" id="previewDesc"></p>
+                            <div class="flex-grow md:max-h-[85vh] overflow-y-auto custom-scrollbar">
+                                <div class="p-6 md:p-8">
+                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                        
+                                        <!-- Main Content Column -->
+                                        <div class="lg:col-span-8">
+                                            <!-- Gallery Hero (Cinematic Grid) -->
+                                            <div class="mb-8 rounded-2xl overflow-hidden grid grid-cols-4 grid-rows-2 gap-2 h-[450px] bg-gray-100" id="previewGallery">
+                                                <!-- Populated via JS -->
+                                            </div>
 
-                            <div class="mb-5">
-                                <h4 class="text-sm font-bold text-gray-900 mb-2">Amenities</h4>
-                                <div id="previewAmenities" class="flex flex-wrap gap-2 text-xs"></div>
-                            </div>
+                                            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-8 border-b border-gray-100">
+                                                <div>
+                                                    <h2 class="text-2xl font-bold text-gray-900 mb-1" id="previewSubTitle"></h2>
+                                                    <p class="text-gray-500 flex items-center gap-2">
+                                                        <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                                        <span id="previewFullAddress"></span>
+                                                    </p>
+                                                </div>
+                                                <div class="flex gap-4">
+                                                    <div class="text-center px-4 py-2 bg-gray-50 rounded-2xl border border-gray-100">
+                                                        <div class="text-lg font-bold text-gray-900" id="previewSqm">-</div>
+                                                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">SQM</p>
+                                                    </div>
+                                                    <div class="text-center px-4 py-2 bg-gray-50 rounded-2xl border border-gray-100">
+                                                        <div class="text-lg font-bold text-gray-900" id="previewBeds">-</div>
+                                                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">BEDS</p>
+                                                    </div>
+                                                    <div class="text-center px-4 py-2 bg-gray-50 rounded-2xl border border-gray-100">
+                                                        <div class="text-lg font-bold text-gray-900" id="previewBaths">-</div>
+                                                        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">BATHS</p>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-                            <div class="bg-gray-50 rounded-xl p-4 mb-6">
-                                <div class="space-y-3">
-                                    <div class="flex justify-between items-center text-sm">
-                                        <span class="text-gray-500 font-medium">Nightly Rate</span>
-                                        <span class="font-bold text-gray-900 text-lg" id="previewPrice">-</span>
+                                            <!-- About section -->
+                                            <div class="mb-10">
+                                                <h4 class="text-xl font-bold text-gray-900 mb-4">About this property</h4>
+                                                <div class="text-gray-600 leading-relaxed space-y-4" id="previewDesc"></div>
+                                            </div>
+
+                                            <!-- Amenities -->
+                                            <div class="mb-10">
+                                                <h4 class="text-xl font-bold text-gray-900 mb-6">What this place offers</h4>
+                                                <div id="previewAmenities" class="grid grid-cols-2 gap-4"></div>
+                                            </div>
+
+                                            <!-- Map Location -->
+                                            <div class="mb-10">
+                                                <h4 class="text-xl font-bold text-gray-900 mb-4">Location</h4>
+                                                <div id="previewMiniMap" class="w-full h-64 bg-gray-100 rounded-3xl overflow-hidden shadow-inner border border-gray-100"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Sticky Sidebar Column -->
+                                        <div class="lg:col-span-4">
+                                            <div class="sticky top-4 space-y-6">
+                                                <!-- Booking Card -->
+                                                <div class="bg-white rounded-3xl border border-gray-100 shadow-xl p-6 ring-1 ring-black/5">
+                                                    <div class="flex items-end justify-between mb-6">
+                                                        <div>
+                                                            <span class="text-3xl font-bold text-gray-900" id="previewPrice">-</span>
+                                                            <span class="text-gray-500 font-medium">/ night</span>
+                                                        </div>
+                                                        <div class="text-right">
+                                                            <div class="text-sm font-bold text-gray-400 uppercase tracking-tighter mb-1">Monthly</div>
+                                                            <span class="text-gray-900 font-bold" id="previewMonthly">-</span>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="space-y-4 mb-6">
+                                                        <div class="grid grid-cols-2 border border-gray-200 rounded-2xl overflow-hidden">
+                                                            <div class="p-3 border-r border-gray-200 bg-gray-50/50">
+                                                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Check-in</label>
+                                                                <input type="text" readonly class="w-full bg-transparent border-none p-0 text-sm font-semibold focus:ring-0" value="<?php echo $checkIn ?: 'Select date'; ?>">
+                                                            </div>
+                                                            <div class="p-3 bg-gray-50/50">
+                                                                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Check-out</label>
+                                                                <input type="text" readonly class="w-full bg-transparent border-none p-0 text-sm font-semibold focus:ring-0" value="<?php echo $checkOut ?: 'Select date'; ?>">
+                                                            </div>
+                                                        </div>
+                                                        <div class="p-3 border border-gray-200 rounded-2xl bg-gray-50/50">
+                                                            <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Guests</label>
+                                                            <div class="text-sm font-semibold text-gray-900"><?php echo $guests ?: '1'; ?> guest</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <button onclick="bookUnit()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold rounded-2xl hover:shadow-2xl hover:from-orange-600 hover:to-red-600 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-1 mb-4 shadow-orange-200">
+                                                        <i class="fas fa-calendar-check text-lg"></i> 
+                                                        <span>Reserve this property</span>
+                                                    </button>
+                                                    
+                                                    <p class="text-center text-gray-400 text-xs">You won't be charged yet</p>
+                                                    
+                                                    <div class="mt-6 pt-6 border-t border-gray-100 flex items-center gap-4">
+                                                        <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0" id="previewHostAvatar"></div>
+                                                        <div class="flex-grow">
+                                                            <h5 class="text-sm font-bold text-gray-900" id="previewHostName">Host Profile</h5>
+                                                            <button onclick="contactHost()" class="text-xs font-bold text-orange-500 hover:text-orange-600 underline">Contact host</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Cancellation Policy Card -->
+                                                <div class="p-6 bg-blue-50/30 rounded-3xl border border-blue-100/50">
+                                                    <div class="flex gap-4">
+                                                        <i class="fas fa-shield-alt text-blue-500 mt-1"></i>
+                                                        <div>
+                                                            <h5 class="text-sm font-bold text-gray-900 mb-1">BookIT Guarantee</h5>
+                                                            <p class="text-xs text-gray-600 leading-relaxed">Protected against host cancellations, listing inaccuracies, and other issues.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="h-px bg-gray-200 w-full"></div>
-                                    <div class="flex justify-between items-center text-sm">
-                                        <span class="text-gray-500 font-medium">Monthly Rate</span>
-                                        <span class="font-bold text-gray-900 text-lg" id="previewMonthly">-</span>
-                                    </div>
                                 </div>
                             </div>
-
-                            <button onclick="contactHost()" class="w-full py-3 bg-white text-orange-500 border-2 border-orange-500 font-bold rounded-xl hover:bg-orange-50 transition-all duration-300 flex items-center justify-center gap-2 mb-3">
-                                <i class="fas fa-comment text-lg"></i> 
-                                <span>Contact Host</span>
-                            </button>
-                            <button onclick="bookUnit()" class="w-full py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold rounded-xl hover:shadow-lg hover:from-orange-600 hover:to-red-600 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-                                <i class="fas fa-calendar-check text-lg"></i> 
-                                <span>Proceed to Booking</span>
-                            </button>
                         </div>
                     </div>
+                </div>
+            </div>
                 </div>
             </div>
         <?php else: ?>
@@ -730,64 +1012,138 @@ if ($selectedBranch) {
             }
         }
 
+        let previewMap = null;
+
         function selectUnit(unitId) {
             const unit = unitsData.find(u => u.unit_id == unitId);
             if (!unit) return;
             selectedUnitData = unit;
 
             document.querySelectorAll('.property-card').forEach(el => {
-                el.classList.remove('active');
-                if (parseInt(el.dataset.unitId) === unitId) el.classList.add('active');
+                el.classList.remove('ring-4', 'ring-orange-500');
+                if (parseInt(el.dataset.unitId) === unitId) el.classList.add('ring-4', 'ring-orange-500');
             });
 
             const modal = document.getElementById('previewModal');
             document.getElementById('previewTitle').textContent = unit.title;
-            document.getElementById('previewType').innerHTML = '<i class="fas fa-home text-orange-500 w-4"></i> ' + (unit.type || 'Unit');
+            document.getElementById('previewSubTitle').textContent = unit.title + " (" + (unit.type || 'Unit') + ")";
             
-            document.getElementById('previewAddress').innerHTML = '<i class="fas fa-map-marker-alt text-orange-500 w-4"></i> ' + (unit.address ? (unit.address + (unit.city ? ', ' + unit.city : '')) : 'Address not available');
+            const fullAddr = (unit.address ? (unit.address + (unit.city ? ', ' + unit.city : '')) : 'Address not available');
+            document.getElementById('previewFullAddress').textContent = fullAddr;
             
+            // Update Heart Button State
+            const heartIcon = document.getElementById('modalHeartIcon');
+            if (heartIcon) {
+                if (unit.is_saved) {
+                    heartIcon.className = 'fas fa-heart text-red-500';
+                } else {
+                    heartIcon.className = 'far fa-heart text-gray-900';
+                }
+            }
+            
+            // Premium Amenities Grid
             const amenitiesContainer = document.getElementById('previewAmenities');
             amenitiesContainer.innerHTML = '';
             if (unit.amenities && unit.amenities.length > 0) {
                 unit.amenities.forEach(amenity => {
-                    const span = document.createElement('span');
-                    span.className = 'px-2 py-1 bg-gray-100 text-gray-600 rounded-md border border-gray-200';
-                    span.innerHTML = '<i class="fas fa-check text-green-500 mr-1"></i> ' + amenity;
-                    amenitiesContainer.appendChild(span);
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center gap-3 p-3 bg-gray-50 rounded-xl border border-gray-100 hover:bg-white hover:shadow-sm transition-all';
+                    div.innerHTML = `
+                        <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+                            <i class="fas fa-check text-xs"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">${amenity}</span>
+                    `;
+                    amenitiesContainer.appendChild(div);
                 });
             } else {
-                amenitiesContainer.innerHTML = '<span class="text-gray-500 italic">No amenities specified</span>';
+                amenitiesContainer.innerHTML = '<div class="col-span-2 text-gray-400 italic py-4">No specific amenities listed</div>';
             }
             
-            const imgContainer = document.getElementById('previewImage');
-            if (unit.image) {
-                imgContainer.innerHTML = `<img src="../uploads/unit_images/${unit.image}" class="w-full h-full object-cover rounded-xl shadow-inner" onerror="this.src='../assets/images/placeholder-unit.jpg'; this.onerror=null;">`;
+            // Cinematic Gallery Grid
+            const gallery = document.getElementById('previewGallery');
+            gallery.innerHTML = '';
+            if (unit.images && unit.images.length > 0) {
+                // Layout: First image is big, others are small
+                unit.images.slice(0, 5).forEach((img, idx) => {
+                    const div = document.createElement('div');
+                    div.className = idx === 0 ? 'col-span-2 row-span-2 relative group cursor-pointer overflow-hidden' : 'relative group cursor-pointer overflow-hidden';
+                    div.innerHTML = `
+                        <img src="../${img}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.src='../assets/images/logo/bookit.png'; this.onerror=null;">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
+                    `;
+                    gallery.appendChild(div);
+                });
+                
+                // Add "Show more" button if needed
+                if (unit.images.length > 5) {
+                    const lastImg = gallery.lastElementChild;
+                    const moreDiv = document.createElement('div');
+                    moreDiv.className = 'absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center text-white font-bold pointer-events-none';
+                    moreDiv.innerHTML = `+${unit.images.length - 5} photos`;
+                    lastImg.appendChild(moreDiv);
+                }
             } else {
-                imgContainer.innerHTML = `<div class="w-full h-full bg-gray-100 flex items-center justify-center rounded-xl"><i class="fas fa-image text-gray-400 text-4xl"></i></div>`;
+                gallery.innerHTML = `<div class="col-span-4 row-span-2"><img src="../assets/images/logo/bookit.png" class="w-full h-full object-cover"></div>`;
             }
             
-            document.getElementById('previewDesc').textContent = unit.description || '';
+            // Description with Line Breaks
+            document.getElementById('previewDesc').innerHTML = (unit.description || 'No description provided.').split('\n').map(p => `<p>${p}</p>`).join('');
+            
             document.getElementById('previewSqm').textContent = unit.sqm || '-';
             document.getElementById('previewBeds').textContent = unit.beds || '-';
-            document.getElementById('previewBaths').textContent = unit.baths || '-';
-            document.getElementById('previewPrice').textContent = unit.price ? '₱' + unit.price.toLocaleString() + '/ni' : '-';
-            document.getElementById('previewMonthly').textContent = unit.monthlyPrice ? '₱' + unit.monthlyPrice.toLocaleString() + '/mo' : '-';
+            document.getElementById('previewBaths').textContent = unit.baths ? Math.round(unit.baths) : '-';
             
+            document.getElementById('previewPrice').textContent = unit.price ? '₱' + unit.price.toLocaleString() : '-';
+            document.getElementById('previewMonthly').textContent = unit.monthlyPrice ? '₱' + unit.monthlyPrice.toLocaleString() : '-';
+            
+            // Host Placeholder
+            document.getElementById('previewHostAvatar').innerHTML = `<span class="text-lg font-bold text-gray-400">${unit.branch_name ? unit.branch_name.charAt(0) : 'B'}</span>`;
+            document.getElementById('previewHostName').textContent = unit.branch_name || 'BookIT Property';
+
+            // Show Modal with Animation
             modal.classList.remove('hidden');
-            void modal.offsetWidth;
-            modal.classList.remove('opacity-0');
-            document.getElementById('previewModalContent').classList.remove('scale-95');
-            document.getElementById('previewModalContent').classList.add('scale-100');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                document.getElementById('previewModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('previewModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            // Init Mini Map
+            setTimeout(() => {
+                if (previewMap) previewMap.remove();
+                previewMap = L.map('previewMiniMap', {
+                    zoomControl: false,
+                    attributionControl: false
+                }).setView([unit.lat, unit.lng], 16);
+                
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(previewMap);
+                
+                const customIcon = L.divIcon({
+                    className: 'bookit-leaflet-marker',
+                    html: `<div class="status-marker bg-orange-500 shadow-orange-500/50"><i class="fas fa-home"></i></div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
+                });
+                
+                L.marker([unit.lat, unit.lng], { icon: customIcon }).addTo(previewMap);
+            }, 600);
         }
 
         function closePreview() {
             const modal = document.getElementById('previewModal');
             modal.classList.add('opacity-0');
-            document.getElementById('previewModalContent').classList.remove('scale-100', 'scale-95');
-            document.getElementById('previewModalContent').classList.add('scale-95');
-            setTimeout(() => modal.classList.add('hidden'), 300);
+            document.getElementById('previewModalContent').classList.remove('scale-100', 'opacity-100');
+            document.getElementById('previewModalContent').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (previewMap) {
+                    previewMap.remove();
+                    previewMap = null;
+                }
+            }, 500);
             selectedUnitData = null;
-            document.querySelectorAll('.property-card').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.property-card').forEach(el => el.classList.remove('ring-4', 'ring-orange-500'));
         }
 
         function bookUnit() {
@@ -829,6 +1185,129 @@ if ($selectedBranch) {
                 input.value = value;
                 form.submit();
             }
+        }
+
+        // ==========================================
+        // Save (Heart) & Share Functionality
+        // ==========================================
+
+        async function toggleSaveUnit(unitId) {
+            const isLoggedIn = <?php echo isLoggedIn() ? 'true' : 'false'; ?>;
+            if (!isLoggedIn) {
+                alert('Please login first to save properties.');
+                return;
+            }
+
+            try {
+                const response = await fetch('../ajax/toggle_save_unit.php', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({ unit_id: unitId })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Update local data
+                    const unit = unitsData.find(u => u.unit_id == unitId);
+                    if (unit) {
+                        unit.is_saved = data.is_saved;
+                        unit.heart_count = data.heart_count;
+                    }
+
+                    // Animate and update UI if modal is open for this unit
+                    if (selectedUnitData && selectedUnitData.unit_id == unitId) {
+                        const heartIcon = document.getElementById('modalHeartIcon');
+                        if (heartIcon) {
+                            // Reset animation
+                            heartIcon.classList.remove('animate-heart-pop');
+                            void heartIcon.offsetWidth; // trigger reflow
+                            
+                            if (data.is_saved) {
+                                heartIcon.className = 'fas fa-heart text-red-500 animate-heart-pop';
+                                showToast('<i class="fas fa-heart text-red-500"></i> Property saved!');
+                            } else {
+                                heartIcon.className = 'far fa-heart text-gray-900';
+                                showToast('Property removed from saved.');
+                            }
+                        }
+                    } else {
+                        if (data.is_saved) {
+                            showToast('<i class="fas fa-heart text-red-500"></i> Property saved!');
+                        } else {
+                            showToast('Property removed from saved.');
+                        }
+                    }
+                    
+                    // Note: In a full SPA we would update the list view card as well, 
+                    // but since list cards are rendered via PHP, they will update on next refresh.
+                    
+                } else {
+                    alert(data.error || 'An error occurred.');
+                }
+            } catch (error) {
+                console.error('Error toggling save:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        function shareProperty(unitId) {
+            const url = window.location.origin + window.location.pathname.replace('browse_units.php', 'property.php') + '?id=' + unitId;
+            const title = selectedUnitData ? selectedUnitData.title : 'Check out this property on BookIT!';
+            const text = 'I found this amazing property on BookIT. Check it out!';
+
+            // Log share asynchronously
+            fetch('../ajax/log_share.php', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({ unit_id: unitId, platform: navigator.share ? 'native' : 'clipboard' })
+            }).catch(e => console.log('Share logging failed:', e));
+
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: text,
+                    url: url
+                }).then(() => {
+                    console.log('Thanks for sharing!');
+                }).catch(console.error);
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('<i class="fas fa-link text-blue-400"></i> Link copied to clipboard!');
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    alert('Copy this link to share: ' + url);
+                });
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = message;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
         }
     </script>
 </body>

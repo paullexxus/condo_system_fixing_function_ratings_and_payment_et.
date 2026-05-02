@@ -272,7 +272,13 @@ include '../templates/host_layout_header.php';
                 <div class="card-modern border-0 shadow-sm p-0 overflow-hidden h-100 hover-lift">
                     <div class="position-relative" style="height: 180px;">
                         <?php if ($unit['unit_image']): ?>
-                            <img src="<?php echo htmlspecialchars($unit['unit_image']); ?>" class="w-100 h-100" style="object-fit:cover;">
+                            <?php 
+                                $img_src = $unit['unit_image'];
+                                if (strpos($img_src, 'uploads/') === 0) {
+                                    $img_src = '../' . $img_src;
+                                }
+                            ?>
+                            <img src="<?php echo htmlspecialchars($img_src); ?>" class="w-100 h-100" style="object-fit:cover;">
                         <?php else: ?>
                             <div class="bg-light d-flex align-items-center justify-content-center h-100"><i class="fas fa-image text-muted fa-2x opacity-25"></i></div>
                         <?php endif; ?>

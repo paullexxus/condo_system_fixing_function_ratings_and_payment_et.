@@ -198,9 +198,31 @@ if ($db_connected && $user_role === 'admin') {
 <title>Reservation Management - <?php echo ucfirst($user_role); ?></title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/chart.js" rel="stylesheet">
+<link href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
 <link href="../assets/css/modules/reservations.css" rel="stylesheet">
+<style>
+    /* Professional Export Snapshot container */
+    #exportSnapshot { 
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        width: 1100px; /* Force a wide layout for better PDF/Print results */
+        background: white;
+        z-index: -1;
+    }
+    @media print {
+        body.exporting-active #exportSnapshot { 
+            position: static !important;
+            display: block !important; 
+            left: auto !important;
+        }
+        body.exporting-active .sidebar, 
+        body.exporting-active .content,
+        body.exporting-active .modal,
+        body.exporting-active .modal-backdrop { display: none !important; }
+    }
+</style>
 </head>
 <body>
     <?php
@@ -208,7 +230,8 @@ if ($db_connected && $user_role === 'admin') {
     if ($flashOk !== ''):
         unset($_SESSION['flash_success']);
     ?>
-        <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin:10px;">
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mx-3 mt-3" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
             <?php echo htmlspecialchars($flashOk); ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -218,7 +241,8 @@ if ($db_connected && $user_role === 'admin') {
     if ($flashErr !== ''):
         unset($_SESSION['flash_error']);
     ?>
-        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin:10px;">
+        <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mx-3 mt-3" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
             <?php echo htmlspecialchars($flashErr); ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -230,35 +254,30 @@ if ($db_connected && $user_role === 'admin') {
 <div class="content">
     <div class="container-fluid">
         <!-- Header -->
-        <div class="reservation-header">
-            <div>
-                <h1>
-                    <i class="fas fa-calendar-check me-2"></i>
-                    Reservation Management
-                    <small class="text-muted">(<?php echo ucfirst($user_role); ?> View)</small>
-                </h1>
-                <p class="text-muted mb-0">Manage all bookings and reservations</p>
+        <div class="reservation-header border-0 shadow-sm mb-4 py-3">
+            <div class="d-flex align-items-center">
+                <div class="header-icon bg-primary text-white rounded-circle p-3 me-3">
+                    <i class="fas fa-calendar-check fa-lg"></i>
+                </div>
+                <div>
+                    <h1 class="h3 mb-0 fw-bold text-dark">
+                        Reservation Management
+                        <span class="badge bg-soft-primary text-primary border border-primary-subtle fs-6 ms-2" style="background-color: rgba(13, 110, 253, 0.1); border: 1px solid rgba(13, 110, 253, 0.2) !important; color: #0d6efd !important;"><?php echo ucfirst($user_role); ?></span>
+                    </h1>
+                    <p class="text-muted small mb-0">Manage all bookings and reservations system-wide</p>
+                </div>
             </div>
-            <div class="text-end">
-                <span class="badge bg-primary fs-6"><?php echo htmlspecialchars($user_role); ?></span>
-                <div class="text-muted mt-1">Welcome, <?php echo htmlspecialchars($_SESSION['user_name'] ?? $_SESSION['fullname'] ?? 'User'); ?></div>
+            <div class="text-end border-start ps-4 d-none d-md-block">
+                <div class="text-dark fw-bold mb-0"><?php echo htmlspecialchars($_SESSION['user_name'] ?? $_SESSION['fullname'] ?? 'User'); ?></div>
+                <div class="text-muted small">Welcome back, Admin</div>
             </div>
         </div>
 
-        <!-- Database Status -->
-        <?php if (!$db_connected): ?>
-        <div class="alert alert-warning">
-            <strong>Database Not Connected:</strong> Showing demo data.
-            <?php if (isset($error_message)) echo "Error: " . $error_message; ?>
-        </div>
-        <?php else: ?>
-        <div class="alert alert-success">
-            <strong>Database Connected!</strong> Showing real data from database.
-            <?php if (isset($db_error)): ?>
-            <div class="mt-2 alert alert-danger">
-                <strong>Query Error:</strong> <?php echo $db_error; ?>
-            </div>
-            <?php endif; ?>
+        <!-- Database Status (Hidden in production unless error) -->
+        <?php if (isset($db_error)): ?>
+        <div class="alert alert-danger shadow-sm border-0 mb-4">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>System Error:</strong> <?php echo $db_error; ?>
         </div>
         <?php endif; ?>
 
@@ -272,7 +291,9 @@ if ($db_connected && $user_role === 'admin') {
                             <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Reservation Trends (Last 6 Months)</h5>
                         </div>
                         <div class="card-body">
-                            <canvas id="reservationChart" height="100"></canvas>
+                            <div class="chart-container" style="position: relative; height: 320px; width: 100%;">
+                                <canvas id="reservationChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -300,36 +321,31 @@ if ($db_connected && $user_role === 'admin') {
         <?php endif; ?>
 
         <!-- Quick Stats -->
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? $total_count : '0'; ?></div>
-                <div class="stat-label">Total Reservations</div>
-                <i class="fas fa-calendar-alt stat-icon"></i>
+        <div class="stats-container mb-4">
+            <div class="stat-card py-3 px-2">
+                <div class="stat-number h2 mb-1"><?php echo $db_connected ? $total_count : '0'; ?></div>
+                <div class="stat-label small">Total</div>
+                <i class="fas fa-calendar-alt stat-icon opacity-25" style="font-size: 1.5em; position: absolute; right: 15px; bottom: 15px;"></i>
             </div>
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? $stats['pending'] : '0'; ?></div>
-                <div class="stat-label">Pending</div>
-                <i class="fas fa-clock stat-icon"></i>
+            <div class="stat-card py-3 px-2" style="border-left-color: #ffc107;">
+                <div class="stat-number h2 mb-1 text-warning"><?php echo $db_connected ? $stats['pending'] : '0'; ?></div>
+                <div class="stat-label small">Pending</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? ($stats['confirmed'] ?? 0) : '0'; ?></div>
-                <div class="stat-label">Confirmed</div>
-                <i class="fas fa-check-circle stat-icon"></i>
+            <div class="stat-card py-3 px-2" style="border-left-color: #198754;">
+                <div class="stat-number h2 mb-1 text-success"><?php echo $db_connected ? ($stats['confirmed'] ?? 0) : '0'; ?></div>
+                <div class="stat-label small">Confirmed</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? ($stats['checked_in'] ?? 0) : '0'; ?></div>
-                <div class="stat-label">Checked-in</div>
-                <i class="fas fa-sign-in-alt stat-icon"></i>
+            <div class="stat-card py-3 px-2" style="border-left-color: #0dcaf0;">
+                <div class="stat-number h2 mb-1 text-info"><?php echo $db_connected ? ($stats['checked_in'] ?? 0) : '0'; ?></div>
+                <div class="stat-label small">Checked-in</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? ($stats['checked_out'] ?? 0) : '0'; ?></div>
-                <div class="stat-label">Checked-out</div>
-                <i class="fas fa-sign-out-alt stat-icon"></i>
+            <div class="stat-card py-3 px-2" style="border-left-color: #6c757d;">
+                <div class="stat-number h2 mb-1 text-secondary"><?php echo $db_connected ? ($stats['checked_out'] ?? 0) : '0'; ?></div>
+                <div class="stat-label small">Checked-out</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-number"><?php echo $db_connected ? ($stats['cancelled'] ?? 0) : '0'; ?></div>
-                <div class="stat-label">Cancelled</div>
-                <i class="fas fa-times-circle stat-icon"></i>
+            <div class="stat-card py-3 px-2" style="border-left-color: #dc3545;">
+                <div class="stat-number h2 mb-1 text-danger"><?php echo $db_connected ? ($stats['cancelled'] ?? 0) : '0'; ?></div>
+                <div class="stat-label small">Cancelled</div>
             </div>
         </div>
 
@@ -425,9 +441,9 @@ if ($db_connected && $user_role === 'admin') {
                                 </div>
                             </div>
                             <div class="card-body p-0">
-                                <div class="table-responsive">
-                                    <table class="table table-hover table-striped mb-0">
-                                        <thead class="table-dark">
+                                <div class="table-responsive p-3">
+                                    <table id="reservationsTable" class="table table-hover table-striped mb-0 w-100">
+                                        <thead>
                                             <tr>
                                                 <th>Reservation ID</th>
                                                 <th>Renter Name</th>
@@ -583,20 +599,6 @@ if ($db_connected && $user_role === 'admin') {
                                                 </td>
                                             </tr>
                                             <?php endforeach; ?>
-                                            <?php elseif (!$db_connected): ?>
-                                            <tr>
-                                                <td colspan="<?php echo $user_role === 'admin' ? '12' : '11'; ?>" class="text-center py-4">
-                                                    <i class="fas fa-database fa-2x text-muted mb-2"></i>
-                                                    <p class="text-muted">Database not connected</p>
-                                                </td>
-                                            </tr>
-                                            <?php else: ?>
-                                            <tr>
-                                                <td colspan="<?php echo $user_role === 'admin' ? '12' : '11'; ?>" class="text-center py-4">
-                                                    <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
-                                                    <p class="text-muted">No reservations found</p>
-                                                </td>
-                                            </tr>
                                             <?php endif; ?>
                                         </tbody>
                                     </table>
@@ -621,7 +623,10 @@ if ($db_connected && $user_role === 'admin') {
             </div>
         </div>
     </div>
-</div>
+                    </div> <!-- End Calendar View Tab -->
+                </div> <!-- End Tab Content -->
+            </div> <!-- End Main Card Body -->
+        </div> <!-- End Main Card -->
 
         <!-- Reports Section for Admin -->
         <?php if ($user_role === 'admin'): ?>
@@ -638,7 +643,7 @@ if ($db_connected && $user_role === 'admin') {
                                 <h5>Export to Excel</h5>
                                 <p class="text-muted">Download reservation data in Excel format</p>
                                 <button class="btn btn-success" onclick="reservationManager.exportToExcel()">
-                                    <i class="fas fa-download me-2"></i>Download Excel
+                                    <i class="fas fa-file-excel me-2"></i>Download Excel
                                 </button>
                             </div>
                         </div>
@@ -649,8 +654,8 @@ if ($db_connected && $user_role === 'admin') {
                                 <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
                                 <h5>Export to PDF</h5>
                                 <p class="text-muted">Generate PDF report of reservations</p>
-                                <button class="btn btn-danger" onclick="reservationManager.generatePDFReport()">
-                                    <i class="fas fa-file-pdf me-2"></i>Generate PDF
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exportOptionsModal" onclick="document.getElementById('exportType').value='pdf'">
+                                    <i class="fas fa-file-pdf me-2"></i>Export PDF
                                 </button>
                             </div>
                         </div>
@@ -674,52 +679,125 @@ if ($db_connected && $user_role === 'admin') {
     </div>
 </div>
 
-<!-- Modals Container -->
-<div id="modals-container"></div>
+<!-- All Modals and Snapshots (Outside content to avoid stacking issues) -->
+<div id="exportSnapshot" class="d-none"></div>
 
-<!-- Rejection Modal -->
-<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content" style="border: 2px solid #dc3545; border-radius: 10px; box-shadow: 0 5px 25px rgba(220, 53, 69, 0.3);">
-            <div class="modal-header" style="background: linear-gradient(135deg, #dc3545, #c82333); color: white; border-radius: 8px 8px 0 0;">
-                <h5 class="modal-title" id="rejectModalLabel">
-                    <i class="fas fa-ban"></i> Reject Reservation
-                </h5>
+<!-- Export Options Modal -->
+<div class="modal fade" id="exportOptionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-file-export me-2"></i>Export Options</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body" style="padding: 25px;">
-                <input type="hidden" id="rejectReservationId">
-                
-                <div class="alert alert-warning" style="border-left: 4px solid #ffc107;">
-                    <i class="fas fa-exclamation-triangle"></i> This action cannot be undone. The renter will be notified of the rejection.
-                </div>
-                
-                <div class="mb-3">
-                    <label for="rejectionReason" class="form-label fw-bold">Rejection Reason <span style="color: #dc3545;">*</span></label>
-                    <textarea class="form-control" id="rejectionReason" placeholder="Please explain why you're rejecting this reservation..." required style="border: 1px solid #dee2e6; border-radius: 5px; min-height: 100px;"></textarea>
-                    <small class="form-text text-muted d-block mt-2">The renter will see this reason in their notification.</small>
-                </div>
+            <div class="modal-body p-4 text-start">
+                <form id="exportForm">
+                    <input type="hidden" id="exportType" value="pdf">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Record Limit</label>
+                        <select class="form-select border-primary-subtle" id="exportLimit">
+                            <option value="10">Top 10 Records</option>
+                            <option value="25" selected>Top 25 Records</option>
+                            <option value="50">Top 50 Records</option>
+                            <option value="100">Top 100 Records</option>
+                            <option value="all">All Filtered Records</option>
+                        </select>
+                        <small class="text-muted mt-1 d-block">Snapshot will respect your current table sorting and filters.</small>
+                    </div>
+                </form>
             </div>
-            <div class="modal-footer" style="padding: 20px; background: #f8f9fa; border-top: 1px solid #dee2e6;">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-                    <i class="fas fa-times"></i> Cancel
-                </button>
-                <button type="button" class="btn btn-danger" id="confirmRejectBtn" style="background: #dc3545; border-color: #dc3545; padding: 8px 20px;">
-                    <i class="fas fa-ban"></i> Confirm Rejection
+            <div class="modal-footer bg-light p-3">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary px-4" id="confirmExport">
+                    <i class="fas fa-check me-2"></i>Generate Export
                 </button>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Notification Modal -->
+<div class="modal fade" id="notificationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-paper-plane me-2"></i>Send System Notification</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-start">
+                <form id="notificationForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Target Audience</label>
+                        <select class="form-select border-primary-subtle" id="notifTarget">
+                            <option value="all">All Active Renters</option>
+                            <option value="pending">Renters with Pending Reservations</option>
+                            <option value="confirmed">Renters with Confirmed Bookings</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Message Subject</label>
+                        <input type="text" class="form-control" id="notifSubject" placeholder="e.g., Booking Update">
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-bold">Message Content</label>
+                        <textarea class="form-control" id="notifMessage" rows="4" placeholder="Type your message here..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light p-3">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary px-4" id="sendNotifBtn">
+                    <i class="fas fa-paper-plane me-2"></i>Send Now
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modals Container (For dynamic modals) -->
+<div id="modals-container"></div>
+
+<!-- Rejection Modal -->
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content shadow-lg" style="border: 2px solid #dc3545; border-radius: 10px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #dc3545, #c82333); color: white;">
+                <h5 class="modal-title" id="rejectModalLabel">
+                    <i class="fas fa-ban me-2"></i>Reject Reservation
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-start">
+                <input type="hidden" id="rejectReservationId">
+                <div class="alert alert-warning small border-0 shadow-sm">
+                    <i class="fas fa-exclamation-triangle me-2"></i> This action cannot be undone.
+                </div>
+                <div class="mb-3">
+                    <label for="rejectionReason" class="form-label fw-bold">Reason <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="rejectionReason" placeholder="Explain why..." required style="min-height: 80px;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer bg-light p-2">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-sm btn-danger" id="confirmRejectBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
-<script src="../assets/js/modules/reservations.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/js/modules/reservations.js?v=<?php echo time(); ?>"></script>
 
 <script>
 // Initialize page
-document.addEventListener('DOMContentLoaded', function() {
+$(document).ready(function() {
     // Pass PHP data to JavaScript
     reservationManager.init({
         userRole: '<?php echo $user_role; ?>',
@@ -730,7 +808,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize calendar if on calendar tab
     const calendarTab = document.getElementById('calendar-tab');
     if (calendarTab) {
-        calendarTab.addEventListener('click', function() {
+        calendarTab.addEventListener('shown.bs.tab', function() {
             setTimeout(() => {
                 reservationManager.initializeBookingCalendar();
             }, 100);

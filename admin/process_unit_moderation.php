@@ -9,6 +9,9 @@ header('Content-Type: application/json');
 include '../includes/session.php';
 include '../includes/functions.php';
 include_once '../config/db.php';
+// Email helpers
+@include_once __DIR__ . '/../includes/email_integration.php';
+@include_once __DIR__ . '/../includes/email_functions.php';
 
 // 1. ELITE SECURITY: Role Protection
 checkRole(['admin']);
@@ -57,6 +60,14 @@ try {
             throw new Exception("Rejection requires a mandatory reason.");
         }
 
+        // [Hardening] Approval Guard: Final Image Verification
+        if ($action === 'approve') {
+            $imgCount = get_single_result("SELECT COUNT(*) as count FROM unit_images WHERE unit_id = ?", [$unit_id]);
+            if ($imgCount['count'] == 0) {
+                throw new Exception("Security Violation: Unit must have at least 1 image before approval.");
+            }
+        }
+
         // 3. DOUBLE VALIDATION: Ensure status transition only from pending
         $stmt = $conn->prepare("
             UPDATE units 
@@ -77,13 +88,43 @@ try {
         // 4. AUDIT LOGGING
         logAudit($admin_id, 'unit_moderation', 'unit', $unit_id, "Decision: " . strtoupper($action) . ". Reason: $reason", $unit['approval_status'], $new_status);
 
-        // 5. NOTIFICATIONS
-        $notif_title = ($action === 'approve') ? "Unit Approved!" : "Unit Rejection Notice";
-        $notif_msg = ($action === 'approve') 
-            ? "Good news! Your unit '{$unit['unit_name']}' has been approved and is now live." 
-            : "Your unit '{$unit['unit_name']}' was rejected. Reason: $reason";
-        
-        sendNotification($unit['host_id'], $notif_title, $notif_msg, 'unit', 'system');
+        // 5. NOTIFICATIONS (In-system + Email)
+        $unit_name_safe = $unit['unit_name'];
+        $host = get_single_result("SELECT email, full_name FROM users WHERE user_id = ?", [$unit['host_id']]);
+
+        if ($action === 'approve') {
+            $notif_title = "Unit Approval: {$unit_name_safe} is now Published!";
+            $notif_msg = "Good news! The admin has approved your unit '{$unit_name_safe}'. It is now visible and bookable by potential renters on our platform. Good luck!";
+            $redirect = SITE_URL . "/host/unit_management.php?unit_id=" . $unit_id;
+
+            // In-system notification
+            $notif_ok = sendNotification($unit['host_id'], $notif_title, $notif_msg, 'unit', 'system', null, $redirect, $unit_id, 'normal');
+            if (!$notif_ok) {
+                error_log("NOTIF_FAIL: Failed to send approval notification to host {$unit['host_id']} for unit {$unit_id}.");
+            }
+
+            // Email (HTML) via robust centralized helper
+            if ($host && !empty($host['email'])) {
+                sendUnitStatusEmail($unit['host_id'], $host['email'], $host['full_name'], $unit_name_safe, 'Approved', '');
+            }
+
+        } else {
+            // reject
+            $notif_title = "Update on your Unit Submission: {$unit_name_safe}";
+            $notif_msg = "Thank you for submitting your unit '{$unit_name_safe}'. We're sorry, but we cannot approve it at this time due to the following reason: Reason: {$reason} You may edit and resubmit your listing after correcting the issues.";
+            $redirect = SITE_URL . "/host/unit_management.php?unit_id=" . $unit_id . "&edit=1";
+
+            // In-system notification with admin note
+            $notif_ok = sendNotification($unit['host_id'], $notif_title, $notif_msg, 'unit', 'system', $reason, $redirect, $unit_id, 'normal');
+            if (!$notif_ok) {
+                error_log("NOTIF_FAIL: Failed to send rejection notification to host {$unit['host_id']} for unit {$unit_id}. Reason: {$reason}");
+            }
+
+            // Email via robust centralized helper
+            if ($host && !empty($host['email'])) {
+                sendUnitStatusEmail($unit['host_id'], $host['email'], $host['full_name'], $unit_name_safe, 'Rejected', $reason);
+            }
+        }
 
     } else if ($action === 'flag') {
         if (empty($flag_details)) throw new Exception("Flagging requires prohibited content details.");
@@ -105,7 +146,9 @@ try {
     echo json_encode(['success' => true, 'message' => "Unit successfully " . ($action === 'flag' ? 'flagged' : $action . 'd') . "."]);
 
 } catch (Exception $e) {
-    if ($conn->in_transaction) $conn->rollback();
+    if (isset($conn) && method_exists($conn, 'rollback')) {
+        try { $conn->rollback(); } catch (Throwable $ex) { /* ignore rollback errors */ }
+    }
     echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
 ?>

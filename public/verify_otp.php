@@ -97,12 +97,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_otp'])) {
         }
     </script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-600 to-purple-500 font-sans">
+<body class="min-h-screen bg-gradient-to-br from-orange-50 via-red-50 to-orange-50 font-sans">
     <div class="flex items-center justify-center min-h-screen px-4">
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 sm:p-10">
             <!-- Logo Section -->
             <div class="flex flex-col items-center mb-8">
-                <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full mb-4">
+                <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-full mb-4">
                     <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
@@ -146,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_otp'])) {
                         pattern="[0-9]{6}" 
                         required
                         inputmode="numeric"
-                        class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent placeholder-gray-400 text-center tracking-widest text-2xl font-semibold transition"
+                        class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent placeholder-gray-400 text-center tracking-widest text-2xl font-semibold transition"
                         placeholder="------">
                 </div>
 
@@ -155,8 +155,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_otp'])) {
                     <button 
                         type="submit" 
                         name="verify_otp" 
-                        class="w-full inline-flex items-center justify-center rounded-lg px-4 py-3 text-white font-medium shadow-sm hover:shadow-md transition"
-                        style="background: linear-gradient(90deg,#7c3aed,#6d28d9);">
+                        class="w-full inline-flex items-center justify-center rounded-lg px-4 py-3 text-white font-semibold shadow-lg hover:shadow-xl transition bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
@@ -166,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_otp'])) {
 
                 <!-- Resend OTP Link -->
                 <div class="text-center text-sm text-gray-500">
-                    <a href="forgot_password.php" class="text-purple-700 hover:text-purple-800 hover:underline transition">Request New Code</a>
+                    <a href="forgot_password.php" class="text-orange-600 hover:text-orange-700 hover:underline font-semibold transition">Request New Code</a>
                 </div>
             </form>
         </div>

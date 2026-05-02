@@ -62,6 +62,7 @@ if (!function_exists('isActivePattern')) {
             'Payment Management' => ['payment_management.php', 'payment_details.php'],
             'Amenity Management' => ['amenity_management.php', 'amenity_bookings.php', 'add_amenity.php', 'edit_amenity.php'],
             'Reports' => ['reports.php', 'report_generator.php'],
+            'Pricing Approvals' => ['pricing_approvals.php'],
             'Notifications' => ['notifications.php'],
             'Settings' => ['settings.php', 'profile.php']
         ];
@@ -138,12 +139,18 @@ if (!function_exists('isActivePattern')) {
                     </a>
                 </li>
                 <li>
-                    <a href="<?php echo SITE_URL; ?>/admin/amenity_requests.php" 
-                       class="<?php echo isActivePattern('Amenity Requests', $current_page) ? 'active' : ''; ?>">
+                    <a href="<?php echo SITE_URL; ?>/host/amenity_dispatch.php" 
+                       class="<?php echo $current_page === 'amenity_dispatch.php' ? 'active' : ''; ?>">
                         <i class="fas fa-user-shield text-info"></i> 
                         <span>Amenity Dispatch</span>
                         <?php 
-                        $pending_count = (int)(get_single_result("SELECT COUNT(*) as cnt FROM booking_addons WHERE status = 'pending'")['cnt'] ?? 0);
+                        // Authoritative count from new dispatch system
+                        $pending_count = (int)(get_single_result("
+                            SELECT COUNT(ar.id) as cnt 
+                            FROM amenity_requests ar
+                            JOIN reservations r ON ar.booking_id = r.reservation_id
+                            JOIN units u ON r.unit_id = u.unit_id
+                            WHERE u.host_id = ? AND ar.status = 'pending'", [$_SESSION['user_id']])['cnt'] ?? 0);
                         if ($pending_count > 0): ?>
                             <span class="badge bg-danger rounded-pill ms-auto" style="font-size: 0.6rem;"><?php echo $pending_count; ?></span>
                         <?php endif; ?>
@@ -265,6 +272,21 @@ if (!function_exists('isActivePattern')) {
                        class="<?php echo $current_page === 'bookings_promos.php' ? 'active' : ''; ?>">
                         <i class="fas fa-ticket-alt"></i> 
                         <span>Bookings & Promos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="<?php echo SITE_URL; ?>/admin/pricing_approvals.php" 
+                       class="<?php echo isActivePattern('Pricing Approvals', $current_page) ? 'active' : ''; ?>">
+                        <i class="fas fa-hand-holding-usd"></i> 
+                        <span>Pricing & Add-ons</span>
+                        <?php 
+                        // Show count of pending requests
+                        $pending_pricing = (int)(get_single_result("SELECT COUNT(*) as cnt FROM unit_pricing_rules WHERE status = 'pending'")['cnt'] ?? 0);
+                        $pending_addons_count = (int)(get_single_result("SELECT COUNT(*) as cnt FROM unit_addons WHERE status = 'pending'")['cnt'] ?? 0);
+                        $total_pending = $pending_pricing + $pending_addons_count;
+                        if ($total_pending > 0): ?>
+                            <span class="badge bg-danger rounded-pill ms-auto" style="font-size: 0.6rem;"><?php echo $total_pending; ?></span>
+                        <?php endif; ?>
                     </a>
                 </li>
                 <li>

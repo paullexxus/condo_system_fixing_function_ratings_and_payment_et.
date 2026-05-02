@@ -121,6 +121,10 @@ if (!$useDb) {
         <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css">
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+        <!-- DataTables JS -->
+        <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     </head>
     <body>
     <!-- Sidebar -->
@@ -138,11 +142,8 @@ if (!$useDb) {
                     </div>
                 </div>
                 <div class="report-actions no-print">
-                    <button class="btn-print" onclick="window.print()">
-                        <i class="fas fa-print"></i> Print Report
-                    </button>
-                    <button class="btn-print" onclick="downloadPDF()">
-                        <i class="fas fa-file-pdf"></i> Download PDF
+                    <button class="btn-print" data-bs-toggle="modal" data-bs-target="#exportModal">
+                        <i class="fas fa-file-export"></i> Export Options
                     </button>
                 </div>
             </div>
@@ -184,7 +185,7 @@ if (!$useDb) {
             <div class="section-module">
                 <h2><i class="fas fa-users"></i> Users Management</h2>
                 <div class="table-responsive">
-                    <table class="table table-striped">
+                    <table id="usersTable" class="table table-striped">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -223,7 +224,7 @@ if (!$useDb) {
             <div class="section-module">
                 <h2><i class="fas fa-code-branch"></i> Branches Management</h2>
                 <div class="table-responsive">
-                    <table class="table table-striped">
+                    <table id="branchesTable" class="table table-striped">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -256,7 +257,7 @@ if (!$useDb) {
             <div class="section-module">
                 <h2><i class="fas fa-home"></i> Units Management</h2>
                 <div class="table-responsive">
-                    <table class="table table-striped">
+                    <table id="unitsTable" class="table table-striped">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -293,7 +294,7 @@ if (!$useDb) {
             <div class="section-module">
                 <h2><i class="fas fa-calendar-check"></i> Reservations Management</h2>
                 <div class="table-responsive">
-                    <table class="table table-striped">
+                    <table id="reservationsTable" class="table table-striped">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -336,6 +337,56 @@ if (!$useDb) {
             <!-- Report Footer -->
             <div class="report-footer">
                 "The Admin has full system-wide access and control over all users, branches, units, and reservations for monitoring and decision-making."
+            </div>
+        </div>
+
+        <!-- Export Snapshot Container (Hidden) -->
+        <div id="exportSnapshot" class="d-none"></div>
+
+        <!-- Export Options Modal -->
+        <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exportModalLabel"><i class="fas fa-file-export"></i> Export Report Options</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="exportForm">
+                            <div class="mb-3">
+                                <label for="exportLimit" class="form-label">Record Limit (per table)</label>
+                                <div class="input-group">
+                                    <input type="number" id="exportLimit" class="form-control" placeholder="Enter number of records" min="1" value="10">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input mt-0" type="checkbox" id="exportAll" value="">
+                                        <label class="form-check-label ms-2" for="exportAll">All Records</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label d-block">Export Type</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="exportType" id="typePrint" value="print" checked>
+                                    <label class="form-check-label" for="typePrint">Print / PDF (Browser)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="exportType" id="typePDF" value="pdf">
+                                    <label class="form-check-label" for="typePDF">Download PDF (Generated)</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="cleanDataOnly">
+                                    <label class="form-check-label" for="cleanDataOnly">Clean Data Only (No Charts/Summary)</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="confirmExport">Generate Export</button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -397,17 +448,6 @@ if (!$useDb) {
             }, 500);
         }
         <?php endif; ?>
-
-        function downloadPDF() {
-            const element = document.getElementById('printableArea');
-            html2pdf().set({
-                margin: 0.5,
-                filename: 'Admin_Report_<?php echo date("Y_m_d_H_i"); ?>.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-            }).from(element).save();
-        }
     </script>
 </body>
 </html>

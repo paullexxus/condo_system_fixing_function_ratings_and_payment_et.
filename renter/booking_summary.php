@@ -38,6 +38,7 @@ if (!$unit || (int)$unit['branch_id'] !== $branchId) {
 // Authoritative Pricing & Availability Check
 $addon_ids = $_POST['amenities'] ?? ($_POST['addon_ids'] ?? []);
 $promoCode = isset($_POST['promo_code']) ? sanitize_input($_POST['promo_code']) : '';
+$total_guests = (int)($_POST['num_adults'] ?? 1) + (int)($_POST['num_children'] ?? 0);
 
 $pricing = BookIT_PricingEngine::calculatePrice($unitId, $checkInDate, $checkOutDate, $total_guests, $addon_ids, $promoCode);
 
@@ -46,6 +47,21 @@ if (!$pricing['success']) {
     header('Location: reserve_unit.php?unit_id=' . $unitId);
     exit;
 }
+
+// SNAPSHOT INTEGRITY CHECK
+$snapshot = $_SESSION['booking_snapshot'] ?? null;
+$price_mismatch = false;
+
+if (!$snapshot || 
+    $snapshot['unit_id'] != $unitId || 
+    $snapshot['check_in'] != $checkInDate || 
+    $snapshot['check_out'] != $checkOutDate ||
+    abs($snapshot['total'] - $pricing['total']) > 0.01) {
+    
+    $price_mismatch = true;
+    error_log("PRICE MISMATCH DETECTED: Snapshot mismatch or missing for booking attempt Unit $unitId");
+}
+
 
 // Map results to existing UI variables
 $totalDays = $pricing['nights'];
@@ -57,6 +73,11 @@ $totalAmount = $pricing['total'];
 $pendingExtras = $pricing['pending_addons_total'] ?? 0;
 $promoCode = $pricing['promo'];
 $selectedAmenities = $pricing['addons'];
+$cleaningFee = (float)($unit['cleaning_fee'] ?? 0);
+$serviceFee = (float)($unit['service_fee'] ?? 0);
+$discountAmount = $pricing['discount'] ?? 0;
+$securityDeposit = $pricing['security_deposit'] ?? (float)($unit['security_deposit'] ?? 0);
+$extra_fee = (float)($unit['extra_guest_fee'] ?? 0);
 
 ?>
 <!DOCTYPE html>
@@ -77,6 +98,17 @@ $selectedAmenities = $pricing['addons'];
     </nav>
     
     <div class="max-w-4xl mx-auto px-4 pb-12">
+        <?php if ($price_mismatch): ?>
+        <!-- Price Integrity Warning -->
+        <div class="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg flex items-start gap-3 mb-6 shadow-sm">
+            <i class="fas fa-exclamation-triangle mt-1 text-amber-500"></i>
+            <div>
+                <p class="font-bold">Price Updated</p>
+                <p class="text-sm">The total price has been recalculated to ensure accuracy. Please review the updated breakdown below before confirming.</p>
+            </div>
+        </div>
+        <?php endif; ?>
+
         <!-- Safety Alert -->
         <div class="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg flex items-start gap-3 mb-6 shadow-sm">
             <i class="fas fa-shield-alt mt-1 text-blue-500"></i>

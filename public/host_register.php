@@ -107,6 +107,13 @@ if (isset($_POST['register'])) {
                 if (function_exists('sendHostApplicationReceivedEmail')) {
                     @sendHostApplicationReceivedEmail($email, $host_name);
                 }
+                
+                // Notify Admin
+                if (function_exists('sendAdminNotificationEmail')) {
+                    $subj = "New Host Application Review Required";
+                    $msg = "A new host application has been submitted by HTMLSPECIALCHARS($host_name) for property: " . htmlspecialchars($condo_name) . ".<br><br>Please log in to the admin dashboard to review the submitted identity documents and verify the application.";
+                    sendAdminNotificationEmail($subj, $msg);
+                }
 
                 $conn->commit();
                 

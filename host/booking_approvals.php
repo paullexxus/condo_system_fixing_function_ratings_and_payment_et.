@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $payment = get_single_result("SELECT * FROM payments WHERE payment_id = ?", [$pid]);
         if ($payment) {
             execute_query("UPDATE payments SET payment_status = 'completed' WHERE payment_id = ?", [$pid]);
-            execute_query("UPDATE reservations SET payment_status = 'paid', status = 'confirmed', confirmed_at = NOW() WHERE reservation_id = ?", [$payment['reservation_id']]);
+                execute_query("UPDATE reservations SET payment_status = 'paid', status = 'confirmed', confirmed_at = NOW() WHERE reservation_id = ?", [$payment['reservation_id']]);
             $message = "Payment #$pid approved.";
         }
     }
@@ -50,16 +50,16 @@ include '../templates/host_layout_header.php';
 ?>
 
 <div class="page-header">
-    <div>
+                <div>
         <h1 class="page-title"><i class="fas fa-check-double me-2"></i>Approvals & Verification</h1>
         <p class="text-muted">Review pending bookings and payment proofs for <?php echo htmlspecialchars($hostBranch['branch_name']); ?></p>
-    </div>
-</div>
-
-<?php if ($message): ?>
+            </div>
+        </div>
+        
+        <?php if ($message): ?>
     <div class="alert alert-success alert-dismissible fade show"><?php echo $message; ?><button class="btn-close" data-bs-dismiss="alert"></button></div>
-<?php endif; ?>
-
+        <?php endif; ?>
+        
 <ul class="nav nav-pills mb-4 gap-2" id="approvalTabs" role="tablist">
     <li class="nav-item">
         <button class="nav-link active rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#tab-pending">Pending Bookings (<?php echo count($pendingBookings); ?>)</button>
@@ -91,19 +91,19 @@ include '../templates/host_layout_header.php';
                             <div class="d-flex justify-content-between mb-1"><span>In:</span><b><?php echo date('M d', strtotime($b['check_in_date'])); ?></b></div>
                             <div class="d-flex justify-content-between mb-1"><span>Out:</span><b><?php echo date('M d', strtotime($b['check_out_date'])); ?></b></div>
                             <div class="d-flex justify-content-between border-top pt-1 mt-1"><span>Total Bill:</span><b>₱<?php echo number_format($b['total_amount'], 2); ?></b></div>
-                        </div>
-
+                                    </div>
+                                    
                         <div class="d-flex gap-2 mt-4">
                             <form method="POST" class="flex-grow-1"><input type="hidden" name="reservation_id" value="<?php echo $b['reservation_id']; ?>"><button type="submit" name="approve_booking" class="btn btn-success btn-sm w-100">Approve</button></form>
                             <button class="btn btn-outline-danger btn-sm" onclick="openRejectModal(<?php echo $b['reservation_id']; ?>)">Reject</button>
-                        </div>
-                    </div>
+                                </div>
+                            </div>
                 </div>
             </div>
             <?php endforeach; if (empty($pendingBookings)) echo '<div class="col-12 text-center py-5"><p class="text-muted">No pending bookings.</p></div>'; ?>
-        </div>
-    </div>
-
+                </div>
+            </div>
+            
     <!-- Payment Proofs -->
     <div class="tab-pane fade" id="tab-payments">
         <div class="row g-4">
@@ -120,21 +120,21 @@ include '../templates/host_layout_header.php';
                         
                         <div class="alert alert-secondary py-2 small mb-3">
                             Amount: <b>₱<?php echo number_format($p['amount'], 2); ?></b> via <?php echo strtoupper($p['payment_method']); ?>
-                        </div>
+                                    </div>
 
-                        <?php 
+                                            <?php
                             $proofUrl = FileUploadHelper::getPaymentProofURL($p['payment_method']) . '/' . $p['transaction_reference'];
                         ?>
                         <a href="<?php echo $proofUrl; ?>" target="_blank" class="btn btn-outline-primary btn-sm w-100 mb-3"><i class="fas fa-image me-1"></i> View Receipt</a>
 
                         <form method="POST"><input type="hidden" name="payment_id" value="<?php echo $p['payment_id']; ?>"><button type="submit" name="approve_payment" class="btn btn-primary btn-sm w-100">Verify & Confirm Booking</button></form>
-                    </div>
+                            </div>
                 </div>
             </div>
             <?php endforeach; if (empty($pendingPayments)) echo '<div class="col-12 text-center py-5"><p class="text-muted">No payments pending verification.</p></div>'; ?>
-        </div>
-    </div>
-
+                                    </div>
+                                </div>
+                                
     <!-- History Tab -->
     <div class="tab-pane fade" id="tab-history">
         <div class="card shadow-sm border-0">
@@ -164,9 +164,9 @@ include '../templates/host_layout_header.php';
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
-</div>
+                                        </div>
+                                    </div>
+                                </div>
 
 <!-- Reject Modal -->
 <div class="modal fade" id="rejectModal" tabindex="-1">
@@ -181,20 +181,20 @@ include '../templates/host_layout_header.php';
                     <input type="hidden" name="reservation_id" id="rejectId">
                     <label class="form-label">Reason</label>
                     <textarea name="rejection_reason" class="form-control" rows="3" required></textarea>
-                </div>
-                <div class="modal-footer">
+                                    </div>
+                                    <div class="modal-footer">
                     <button type="submit" name="reject_booking" class="btn btn-danger w-100">Confirm Rejection</button>
-                </div>
-            </form>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
-
-<script>
+    
+    <script>
     function openRejectModal(id) {
         $('#rejectId').val(id);
         new bootstrap.Modal(document.getElementById('rejectModal')).show();
-    }
-</script>
+        }
+    </script>
 
 <?php include '../templates/host_layout_footer.php'; ?>

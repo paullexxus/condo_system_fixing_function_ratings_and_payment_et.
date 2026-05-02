@@ -88,14 +88,14 @@ if (!function_exists('bookit_uvm_amenity_visuals')) {
         <div class="uvm-dash-gallery uvm-dash-card uvm-dash-card--flush">
             <?php if (!empty($images)): ?>
                 <?php $hero = $images[0]; ?>
-                <img class="uvm-dash-gallery-hero" src="<?php echo htmlspecialchars($hero['image_path']); ?>"
+                <img class="uvm-dash-gallery-hero" src="../<?php echo htmlspecialchars($hero['image_path']); ?>"
                      alt="<?php echo $unit_title; ?>">
                 <?php if (count($images) > 1): ?>
                     <div class="uvm-dash-gallery-thumbs">
                         <?php foreach ($images as $img): ?>
                             <button type="button" class="uvm-dash-thumb" aria-label="Show photo">
-                                <img src="<?php echo htmlspecialchars($img['image_path']); ?>" alt=""
-                                     data-full="<?php echo htmlspecialchars($img['image_path']); ?>">
+                                <img src="../<?php echo htmlspecialchars($img['image_path']); ?>" alt=""
+                                     data-full="../<?php echo htmlspecialchars($img['image_path']); ?>">
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -117,7 +117,9 @@ if (!function_exists('bookit_uvm_amenity_visuals')) {
                     <?php echo htmlspecialchars(trim($branch_name . ($city !== '' ? ', ' . $city : ''))); ?>
                 </p>
                 <div class="uvm-dash-badges">
-                    <?php if ($is_occupied): ?>
+                    <?php if ($unit['approval_status'] === 'rejected'): ?>
+                        <span class="uvm-dash-badge uvm-dash-badge--rejected bg-danger text-white"><i class="fas fa-times-circle me-1"></i>Rejected</span>
+                    <?php elseif ($is_occupied): ?>
                         <span class="uvm-dash-badge uvm-dash-badge--occupied"><i class="fas fa-door-open me-1"></i>Occupied</span>
                     <?php elseif ($is_listed_available): ?>
                         <span class="uvm-dash-badge uvm-dash-badge--live"><i class="fas fa-circle me-1" style="font-size:0.5rem;vertical-align:middle;"></i>Available</span>
@@ -125,6 +127,13 @@ if (!function_exists('bookit_uvm_amenity_visuals')) {
                         <span class="uvm-dash-badge uvm-dash-badge--paused"><i class="fas fa-pause-circle me-1"></i>Unavailable</span>
                     <?php endif; ?>
                 </div>
+
+                <?php if ($unit['approval_status'] === 'rejected' && !empty($unit['rejection_reason'])): ?>
+                    <div class="alert alert-danger p-2 mt-2 mb-0 small" style="border-radius: 8px;">
+                        <div class="fw-bold"><i class="fas fa-comment-dots me-1"></i> Admin Reason:</div>
+                        <?php echo htmlspecialchars($unit['rejection_reason']); ?>
+                    </div>
+                <?php endif; ?>
                 <div class="uvm-dash-actions" id="uvm-actions-<?php echo (int) $unit_id; ?>">
                     <button type="button" class="btn btn-primary btn-sm uvm-dash-btn" onclick="fromUnitViewOpenEdit(<?php echo (int) $unit_id; ?>)">
                         <i class="fas fa-edit"></i> Edit unit

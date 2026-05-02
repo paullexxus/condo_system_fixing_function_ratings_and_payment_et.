@@ -45,6 +45,14 @@
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
                     
             if (execute_query($sql, [$unit_number, $unit_type, $branch_id, $host_id, $pricing_type, $price_per_night, $price_per_month, $floor_number, $max_occupancy, $security_deposit, $description, $sqm, $bed_type, $num_beds, $num_bathrooms])) {
+                $new_unit_id = $conn->insert_id;
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'UNIT_CREATE',
+                    'target_id' => $new_unit_id,
+                    'metadata' => ['unit_number' => $unit_number, 'branch_id' => $branch_id]
+                ]);
                 $message = "Unit added successfully!";
             } else {
                 $error = "Failed to add unit!";
@@ -85,6 +93,14 @@
                     WHERE unit_id = ?";
             
             if (execute_query($sql, [$unit_number, $unit_type, $branch_id, $pricing_type, $price_per_night, $price_per_month, $floor_number, $max_occupancy, $security_deposit, $description, $sqm, $bed_type, $num_beds, $num_bathrooms, $unit_id])) {
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'UNIT_UPDATE',
+                    'target_id' => $unit_id,
+                    'metadata' => ['unit_number' => $unit_number]
+                ]);
+                
                 $message = "Unit updated successfully!";
                 if ($notify_id > 0) {
                     sendNotification(
@@ -106,6 +122,12 @@
             $unit_id = (int)$_POST['unit_id'];
             $sql = "UPDATE units SET is_available = 0 WHERE unit_id = ?";
             if (execute_query($sql, [$unit_id])) {
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'UNIT_DELETE',
+                    'target_id' => $unit_id
+                ]);
                 $message = "Unit deleted successfully!";
                 
                 // Fetch unit & host info to notify the host
@@ -128,6 +150,14 @@
             
             $sql = "UPDATE units SET is_available = ? WHERE unit_id = ?";
             if (execute_query($sql, [$is_available, $unit_id])) {
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'UNIT_STATUS_UPDATE',
+                    'target_id' => $unit_id,
+                    'metadata' => ['status' => $status]
+                ]);
+
                 $message = "Unit status updated successfully!";
                 
                 // Notify Host
@@ -237,7 +267,18 @@
             $where .= " AND u.instant_booking = 1";
         }
 
-        // UPDATED SQL QUERY - Only include revenue from ACTIVE branches
+        // [HARDENING] Server-side Pagination
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limit = 10;
+        $offset = ($page - 1) * $limit;
+
+        // 1. Get Total Count for Pagination
+        $count_sql = "SELECT COUNT(*) as total FROM units u LEFT JOIN branches b ON u.branch_id = b.branch_id $where";
+        $count_res = get_single_result($count_sql, $params);
+        $total_records = $count_res['total'] ?? 0;
+        $total_pages = ceil($total_records / $limit);
+
+        // 2. Fetch Paginated Units with Metrics
         $sql = "SELECT 
                     u.*, 
                     u.price_per_night, u.price_per_month, u.pricing_type, u.instant_booking,
@@ -253,22 +294,19 @@
                     (SELECT COUNT(*) FROM reservations r WHERE r.unit_id = u.unit_id AND r.status = 'completed' AND r.branch_id = b.branch_id) as completed_bookings,
                     (SELECT SUM(r.total_amount) FROM reservations r WHERE r.unit_id = u.unit_id AND r.status IN ('confirmed', 'checked_in', 'completed') AND r.branch_id = b.branch_id) as total_revenue,
                     (SELECT AVG(rv.rating) FROM reviews rv WHERE rv.unit_id = u.unit_id) as avg_rating,
-                    COALESCE(
-                        ROUND(
-                            (SELECT COUNT(*) FROM reservations r 
+                    (SELECT COUNT(*) FROM reservations r 
                              WHERE r.unit_id = u.unit_id 
                              AND r.status IN ('confirmed', 'checked_in', 'completed')
-                             AND r.branch_id = b.branch_id) * 100.0 / 
-                            NULLIF((SELECT COUNT(*) FROM reservations r WHERE r.unit_id = u.unit_id AND r.branch_id = b.branch_id), 0)
-                        , 2)
-                    , 0) as occupancy_rate
+                             AND r.branch_id = b.branch_id) as occupancy_rate
                 FROM units u
                 LEFT JOIN branches b ON u.branch_id = b.branch_id
                 $where
-                ORDER BY u.created_at DESC";
+                ORDER BY u.created_at DESC
+                LIMIT ? OFFSET ?";
 
         // Execute query and fetch units
-        $units = get_multiple_results($sql, $params);
+        $page_params = array_merge($params, [$limit, $offset]);
+        $units = get_multiple_results($sql, $page_params);
 
         // Rest of your existing code...
         
@@ -461,7 +499,7 @@
             <div class="table-header">
                 <div class="table-title">Unit Details & Performance</div>
                 <div class="table-info">
-                    Showing <?= count($units) ?> unit(s)
+                    Showing <?php echo $offset + 1; ?> to <?php echo min($offset + $limit, $total_records); ?> of <?php echo $total_records; ?> unit(s)
                 </div>
             </div>
             <table id="unitsTable" class="display table table-striped">
@@ -473,8 +511,8 @@
                         <th>Price</th>
                         <th>Performance</th>
                         <th>Status</th>
-                                <th>Instant</th>
                         <th>Actions</th>
+                        <th>Instant</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -567,6 +605,27 @@
                     <?php endforeach; ?>
                 </tbody>
             </table>
+
+            <!-- [HARDENING] Pagination Controls -->
+            <?php if ($total_pages > 1): ?>
+                <div class="pagination-footer d-flex justify-content-between align-items-center p-3 border-top">
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link shadow-none" href="?page=<?php echo $page - 1; ?>&q=<?php echo urlencode($q ?? ''); ?>&branch=<?php echo urlencode($branch_filter ?? 'all'); ?>&type=<?php echo urlencode($type_filter ?? 'all'); ?>&status=<?php echo urlencode($status_filter ?? 'all'); ?>&instant=<?php echo urlencode($instant_filter ?? 'all'); ?>">Previous</a>
+                            </li>
+                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link shadow-none" href="?page=<?php echo $i; ?>&q=<?php echo urlencode($q ?? ''); ?>&branch=<?php echo urlencode($branch_filter ?? 'all'); ?>&type=<?php echo urlencode($type_filter ?? 'all'); ?>&status=<?php echo urlencode($status_filter ?? 'all'); ?>&instant=<?php echo urlencode($instant_filter ?? 'all'); ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+                            <li class="page-item <?php echo ($page >= $total_pages) ? 'disabled' : ''; ?>">
+                                <a class="page-link shadow-none" href="?page=<?php echo $page + 1; ?>&q=<?php echo urlencode($q ?? ''); ?>&branch=<?php echo urlencode($branch_filter ?? 'all'); ?>&type=<?php echo urlencode($type_filter ?? 'all'); ?>&status=<?php echo urlencode($status_filter ?? 'all'); ?>&instant=<?php echo urlencode($instant_filter ?? 'all'); ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            <?php endif; ?>
         </div>
     </main>
 
@@ -711,7 +770,7 @@
                             <div class="col-md-3">
                                 <div class="mb-3">
                                     <label class="form-label">Bathrooms</label>
-                                    <input type="number" class="form-control" name="num_bathrooms" placeholder="e.g., 1" min="1" value="1">
+                                    <input type="number" class="form-control" name="num_bathrooms" placeholder="e.g., 1" min="1" step="1" value="1">
                                 </div>
                             </div>
                         </div>

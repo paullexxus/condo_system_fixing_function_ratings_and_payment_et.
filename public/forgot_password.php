@@ -140,42 +140,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_otp'])) {
         }
     </script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-600 to-purple-500 font-sans">
-    <div class="flex items-center justify-center min-h-screen px-4">
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 sm:p-10">
-            <div class="flex flex-col items-center mb-6">
-                <h1 class="text-2xl font-semibold text-gray-800">Forgot your password?</h1>
-                <p class="text-sm text-gray-500 text-center mt-2">Enter your email and we'll send a one-time code to reset your password.</p>
+<body class="min-h-screen bg-gradient-to-br from-orange-50 via-red-50 to-orange-50 font-sans">
+    <div class="flex items-center justify-center min-h-screen px-4 py-8">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header Section -->
+            <div class="bg-gradient-to-r from-orange-500 via-red-500 to-orange-600 px-8 py-12 text-white">
+                <div class="flex flex-col items-center mb-4">
+                    <h1 class="text-3xl font-bold">Forgot Password?</h1>
+                    <p class="text-sm text-white/90 text-center mt-1">We'll send a code to reset your password</p>
+                </div>
             </div>
 
-            <?php if ($error): ?>
-                <div class="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-700"><?php echo htmlspecialchars($error); ?></div>
-            <?php endif; ?>
+            <div class="p-8 sm:p-10">
+                <?php if ($error): ?>
+                    <div class="mb-4 rounded-lg bg-red-50 border-l-4 border-red-500 p-4 text-sm text-red-700 flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        <span><?php echo htmlspecialchars($error); ?></span>
+                    </div>
+                <?php endif; ?>
 
-            <?php if ($message): ?>
-                <div class="mb-4 rounded-md bg-green-50 p-3 text-sm text-green-700"><?php echo htmlspecialchars($message); ?></div>
-            <?php endif; ?>
+                <?php if ($message): ?>
+                    <div class="mb-4 rounded-lg bg-green-50 border-l-4 border-green-500 p-4 text-sm text-green-700 flex items-start">
+                        <svg class="w-5 h-5 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span><?php echo htmlspecialchars($message); ?></span>
+                    </div>
+                <?php endif; ?>
 
-            <form action="" method="POST" class="space-y-4" novalidate>
-                <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Enter your email</label>
-                    <input id="email" name="email" type="email" required
-                        class="w-full rounded-lg border border-gray-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent placeholder-gray-400"
-                        placeholder="name@example.com">
-                </div>
+                <form action="" method="POST" class="space-y-5" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Registered Email Address</label>
+                        <input id="email" name="email" type="email" required
+                            class="w-full rounded-lg border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent placeholder-gray-400 transition"
+                            placeholder="name@example.com">
+                    </div>
 
-                <div>
-                    <button type="submit" name="send_otp" class="w-full inline-flex items-center justify-center rounded-lg px-4 py-3 text-white font-medium shadow-sm"
-                        style="background: linear-gradient(90deg,#7c3aed,#6d28d9);">
-                        Send OTP
-                    </button>
-                </div>
+                    <div class="pt-2">
+                        <button type="submit" name="send_otp" class="w-full inline-flex items-center justify-center rounded-lg px-4 py-3 text-white font-semibold shadow-lg hover:shadow-xl transition bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600">
+                            Send OTP
+                        </button>
+                    </div>
 
-                <div class="text-center text-sm text-gray-500">
-                    <a href="login.php" class="text-purple-700 hover:underline">Back to Login</a>
-                </div>
-            </form>
+                    <!-- Divider -->
+                    <div class="my-6 border-t border-gray-300"></div>
+
+                    <!-- Links -->
+                    <div class="text-center space-y-3">
+                        <div class="text-sm text-gray-600">
+                            Remembered your password?
+                            <a href="login.php" class="text-orange-600 hover:text-orange-700 hover:underline font-semibold transition">Back to Login</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </body>

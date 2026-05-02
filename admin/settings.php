@@ -1169,7 +1169,11 @@ document.getElementById('confirmBtn').addEventListener('click', async function()
     try {
         const response = await fetch(window.location.href, {
             method: 'POST',
-            body: formData
+            body: formData,
+            credentials: 'same-origin',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
         });
 
         const result = await response.json();
@@ -1184,7 +1188,7 @@ document.getElementById('confirmBtn').addEventListener('click', async function()
                 location.reload();
             }, 1500);
         } else {
-            showAlert(result.message, 'danger');
+            showAlert(result.message || result.error || 'Failed to save settings. Please ensure you are logged in.', 'danger');
         }
     } catch (error) {
         console.error('Error:', error);

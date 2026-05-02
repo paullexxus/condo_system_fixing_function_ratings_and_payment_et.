@@ -368,3 +368,114 @@
 .summary-card, .section-module, .search-box {
     animation: fadeInUp 0.6s ease-out;
 }
+
+/* --- Export & Pagination Styles --- */
+
+/* Modal Improvements */
+#exportModal .modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+#exportModal .modal-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+}
+
+#exportModal .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* Export Snapshot Styling */
+#exportSnapshot {
+    padding: 40px;
+    background: white;
+}
+
+#exportSnapshot .section-module {
+    box-shadow: none !important;
+    border: none !important;
+    margin-bottom: 40px !important;
+    page-break-inside: avoid;
+    transform: none !important;
+}
+
+#exportSnapshot .table {
+    border-collapse: collapse !important;
+    margin-top: 10px !important;
+}
+
+#exportSnapshot .table th, 
+#exportSnapshot .table td {
+    background: transparent !important;
+    color: black !important;
+    border: 1px solid #000 !important;
+    padding: 8px !important;
+    font-size: 11pt !important;
+    page-break-inside: avoid !important;
+}
+
+#exportSnapshot tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+}
+
+
+#exportSnapshot h2 {
+    color: black !important;
+    margin-bottom: 10px !important;
+    font-size: 16pt !important;
+}
+
+/* Data-only cleanup: Hide badges styling in export */
+#exportSnapshot .badge {
+    padding: 0 !important;
+    background: transparent !important;
+    color: black !important;
+    font-weight: normal !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+
+/* Exporting Mode Logic */
+body.exporting-active .sidebar,
+body.exporting-active #printableArea,
+body.exporting-active .modal,
+body.exporting-active .modal-backdrop {
+    display: none !important;
+}
+
+body.exporting-active #exportSnapshot {
+    display: block !important;
+}
+
+body.exporting-active {
+    background: white !important;
+    overflow: visible !important;
+}
+
+/* DataTables UI Overrides */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    margin: 15px 0;
+    font-size: 0.9em;
+    color: #7f8c8d;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #3498db !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 5px;
+}
+
+.dataTables_filter input {
+    border: 1px solid #e9ecef !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+}

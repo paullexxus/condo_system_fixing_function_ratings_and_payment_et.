@@ -3939,3 +3939,1543 @@ Stack trace:
 #1 {main}
   thrown in C:\wamp64\www\BookIT\config\db.php on line 8
 [20-Apr-2026 20:27:46 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[20-Apr-2026 23:12:12 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:12:15 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:12:17 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:12:18 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:12:19 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:14:37 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:14:39 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:14:42 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:18:29 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:23:15 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[20-Apr-2026 23:23:24 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 00:09:45 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[21-Apr-2026 01:24:18 Asia/Manila] PHPMailer: Email sent to: caliuagking@gmail.com
+[21-Apr-2026 11:47:53 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[21-Apr-2026 11:52:59 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:05 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:09 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:14 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:14 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:14 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:14 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:14 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:19 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:20 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:07:21 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 12:08:08 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 13:33:30 Asia/Manila] UNAUTHORIZED ACCESS ATTEMPT: User ID: 10 attempted to access page requiring roles: admin, manager (Current role: host) at /BookIT/admin/amenity_requests.php
+[21-Apr-2026 13:49:23 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 Command line code(1): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 13:50:18 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 Command line code(1): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 13:55:13 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\migrations\amenity_dispatch_system.php(7): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 14:13:37 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[21-Apr-2026 14:25:25 Asia/Manila] PHP Fatal error:  Cannot redeclare clearSystemCache() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:357) in C:\wamp64\www\BookIT\includes\functions.php on line 1644
+[21-Apr-2026 14:25:25 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 14:25:25 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\login.php:0
+[21-Apr-2026 14:26:10 Asia/Manila] PHP Fatal error:  Cannot redeclare clearSystemCache() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:357) in C:\wamp64\www\BookIT\includes\functions.php on line 1644
+[21-Apr-2026 14:26:10 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 14:26:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\login.php:0
+[21-Apr-2026 14:26:12 Asia/Manila] PHP Fatal error:  Cannot redeclare clearSystemCache() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:357) in C:\wamp64\www\BookIT\includes\functions.php on line 1644
+[21-Apr-2026 14:26:12 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 14:26:12 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\login.php:0
+[21-Apr-2026 15:48:40 Asia/Manila] PHPMailer: Email sent to: caliuagking@gmail.com
+[21-Apr-2026 15:48:55 Asia/Manila] PHPMailer: Email sent to: tonystark@gmail.com
+[21-Apr-2026 22:31:24 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[21-Apr-2026 22:53:01 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_schema.php(2): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 23:12:11 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\hardening_migration.php(2): include_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 23:23:44 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[21-Apr-2026 23:30:09 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:30:09 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:30:09 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:30:13 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:30:13 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:30:13 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:30:31 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:30:31 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:30:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:32:57 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:32:57 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:32:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:32:58 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:32:58 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:32:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:34:09 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\apply_db_hardening.php(6): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 23:34:24 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\cli_db_hardening.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[21-Apr-2026 23:37:43 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:37:43 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:37:44 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:37:58 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:38:00 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:38:00 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[21-Apr-2026 23:38:01 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:38:01 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:38:01 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:38:02 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:38:03 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:38:03 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:38:14 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:38:14 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:38:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\scratch\apply_db_hardening.php:0
+[21-Apr-2026 23:40:37 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:38 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:40 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:40 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:41 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[21-Apr-2026 23:40:42 Asia/Manila] PHP Fatal error:  Cannot redeclare checkIdempotency() (previously declared in C:\wamp64\www\BookIT\includes\functions.php:271) in C:\wamp64\www\BookIT\includes\functions.php on line 1674
+[21-Apr-2026 23:40:42 Asia/Manila] PHP Stack trace:
+[21-Apr-2026 23:40:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[22-Apr-2026 18:40:44 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'bk.reference_number' in 'where clause' in C:\wamp64\www\BookIT\config\db.php:28
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(28): mysqli->prepare('SELECT COUNT(*)...')
+#1 C:\wamp64\www\BookIT\admin\bookings_promos.php(131): get_single_result('SELECT COUNT(*)...', Array)
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 28
+[22-Apr-2026 18:43:00 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_bookings_schema.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[22-Apr-2026 18:49:49 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\dump_bookings.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[22-Apr-2026 19:29:48 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[22-Apr-2026 19:36:29 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Warning:  include_once(C:\wamp64\www\BookIT\includes/db.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\includes\pricing_engine.php on line 12
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Stack trace:
+[22-Apr-2026 19:36:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[22-Apr-2026 19:36:48 Asia/Manila] PHP   2. include_once() C:\wamp64\www\BookIT\renter\booking_summary.php:5
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Warning:  include_once(): Failed opening 'C:\wamp64\www\BookIT\includes/db.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\includes\pricing_engine.php on line 12
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Stack trace:
+[22-Apr-2026 19:36:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[22-Apr-2026 19:36:48 Asia/Manila] PHP   2. include_once() C:\wamp64\www\BookIT\renter\booking_summary.php:5
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[22-Apr-2026 19:36:48 Asia/Manila] PHP Stack trace:
+[22-Apr-2026 19:36:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Warning:  include_once(C:\wamp64\www\BookIT\includes/db.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\includes\pricing_engine.php on line 12
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 18:50:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[23-Apr-2026 18:50:48 Asia/Manila] PHP   2. include_once() C:\wamp64\www\BookIT\renter\booking_summary.php:5
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Warning:  include_once(): Failed opening 'C:\wamp64\www\BookIT\includes/db.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\includes\pricing_engine.php on line 12
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 18:50:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[23-Apr-2026 18:50:48 Asia/Manila] PHP   2. include_once() C:\wamp64\www\BookIT\renter\booking_summary.php:5
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[23-Apr-2026 18:50:48 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 18:50:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[23-Apr-2026 19:02:01 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\Users\ACER\.gemini\antigravity\brain\d3ed1c08-0a6a-4824-92fc-0d0c071b17fb\scratch\migrate_pricing_rules.php(2): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:08:55 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:08:55 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:08:55 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:08:55 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:08:55 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:32 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:32 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:32 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:32 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:32 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:10:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:10:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:29 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:30 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:31 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:31 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:33 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:33 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Warning:  include(../templates/admin_layout_header.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_header.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 89
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Warning:  include(../templates/admin_layout_footer.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Warning:  include(): Failed opening '../templates/admin_layout_footer.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\admin\pricing_approvals.php on line 234
+[23-Apr-2026 19:13:34 Asia/Manila] PHP Stack trace:
+[23-Apr-2026 19:13:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\admin\pricing_approvals.php:0
+[23-Apr-2026 19:33:29 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[23-Apr-2026 19:43:09 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_table.php(2): include_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[23-Apr-2026 19:51:49 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[23-Apr-2026 19:51:49 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[23-Apr-2026 19:51:56 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[23-Apr-2026 19:53:44 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[23-Apr-2026 19:53:51 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[23-Apr-2026 19:53:51 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[23-Apr-2026 22:08:18 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[23-Apr-2026 22:29:51 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[23-Apr-2026 22:49:58 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[23-Apr-2026 22:50:17 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[23-Apr-2026 22:50:39 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[23-Apr-2026 23:36:18 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[24-Apr-2026 21:27:35 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[24-Apr-2026 21:27:35 Asia/Manila] PHP Stack trace:
+[24-Apr-2026 21:27:35 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[24-Apr-2026 21:28:20 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[24-Apr-2026 21:46:57 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[24-Apr-2026 21:51:48 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[24-Apr-2026 23:25:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[24-Apr-2026 23:25:04 Asia/Manila] PHP Stack trace:
+[24-Apr-2026 23:25:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[24-Apr-2026 23:37:46 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_schema.php(2): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[24-Apr-2026 23:43:03 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\update_schema.php(2): include()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[24-Apr-2026 23:49:56 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[24-Apr-2026 23:49:56 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[24-Apr-2026 23:50:43 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[24-Apr-2026 23:50:43 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[24-Apr-2026 23:56:05 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate column name 'is_primary' in C:\wamp64\www\BookIT\scratch\update_schema.php:4
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\update_schema.php(4): mysqli->query('ALTER TABLE uni...')
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\scratch\update_schema.php on line 4
+[24-Apr-2026 23:59:37 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[24-Apr-2026 23:59:37 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[25-Apr-2026 00:16:51 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[25-Apr-2026 00:16:51 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[25-Apr-2026 00:22:35 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[25-Apr-2026 00:22:35 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[25-Apr-2026 00:33:10 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_images.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[25-Apr-2026 01:34:42 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[25-Apr-2026 01:35:13 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[25-Apr-2026 02:19:06 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[25-Apr-2026 02:19:32 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[25-Apr-2026 02:19:41 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[25-Apr-2026 02:24:13 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[25-Apr-2026 02:51:59 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[25-Apr-2026 02:51:59 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[25-Apr-2026 02:52:03 Asia/Manila] PHPMailer: Email sent to: jackiepascual@bookit.com
+[25-Apr-2026 08:16:36 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[25-Apr-2026 08:16:36 Asia/Manila] PHP Stack trace:
+[25-Apr-2026 08:16:36 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[25-Apr-2026 08:33:07 Asia/Manila] PHPMailer: Email sent to: admin@bookit.com
+[25-Apr-2026 21:50:59 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\scratch\check_schema.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[25-Apr-2026 22:06:35 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[27-Apr-2026 15:48:44 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[27-Apr-2026 15:48:44 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[27-Apr-2026 15:48:44 Asia/Manila] NOTIF_FAIL: Failed to send rejection notification to host 10 for unit 49. Reason: REVISION REQUESTED: kulang
+[27-Apr-2026 15:48:48 Asia/Manila] PHPMailer: Email sent to: jackiepascual@bookit.com
+[27-Apr-2026 15:55:05 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on login | Context: {"ip":"::1","user_id":null,"limit":5}
+[27-Apr-2026 16:41:17 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[27-Apr-2026 17:44:03 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[27-Apr-2026 18:19:14 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[27-Apr-2026 18:38:03 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[27-Apr-2026 18:38:03 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[27-Apr-2026 18:38:03 Asia/Manila] NOTIF_FAIL: Failed to send rejection notification to host 10 for unit 50. Reason: REVISION REQUESTED: kulang
+[27-Apr-2026 18:38:07 Asia/Manila] PHPMailer: Email sent to: jackiepascual@bookit.com
+[27-Apr-2026 18:38:47 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[27-Apr-2026 18:40:19 Asia/Manila] PHP Fatal error:  Uncaught Error: Class "mysqli" not found in C:\wamp64\www\BookIT\config\db.php:8
+Stack trace:
+#0 C:\wamp64\www\BookIT\schema_dump.php(2): require_once()
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 8
+[27-Apr-2026 19:03:03 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[27-Apr-2026 19:09:33 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[29-Apr-2026 22:06:03 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[29-Apr-2026 22:06:03 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[29-Apr-2026 22:06:03 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[29-Apr-2026 22:51:51 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[30-Apr-2026 08:10:07 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[30-Apr-2026 15:32:41 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[30-Apr-2026 15:32:41 Asia/Manila] PHP Stack trace:
+[30-Apr-2026 15:32:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[30-Apr-2026 16:24:22 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[30-Apr-2026 16:41:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[30-Apr-2026 17:00:32 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[30-Apr-2026 17:52:56 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[30-Apr-2026 18:00:28 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'condo_rental_reservation_db.promo_codes' doesn't exist in C:\wamp64\www\BookIT\config\db.php:28
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(28): mysqli->prepare('SELECT * FROM p...')
+#1 C:\wamp64\www\BookIT\includes\pricing_engine.php(135): get_single_result('SELECT * FROM p...', Array)
+#2 C:\wamp64\www\BookIT\ajax\calculate_price.php(33): BookIT_PricingEngine::calculatePrice(45, '2026-05-09', '2026-05-16', 1, Array, 'SAVE10')
+#3 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 28
+[30-Apr-2026 18:04:55 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'condo_rental_reservation_db.promo_codes' doesn't exist in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT * FROM p...')
+#1 C:\wamp64\www\BookIT\admin\bookings_promos.php(124): get_multiple_results('SELECT * FROM p...')
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[30-Apr-2026 18:09:11 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'condo_rental_reservation_db.promo_codes' doesn't exist in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT * FROM p...')
+#1 C:\wamp64\www\BookIT\admin\bookings_promos.php(124): get_multiple_results('SELECT * FROM p...')
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[30-Apr-2026 18:09:11 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'condo_rental_reservation_db.promo_codes' doesn't exist in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT * FROM p...')
+#1 C:\wamp64\www\BookIT\admin\bookings_promos.php(124): get_multiple_results('SELECT * FROM p...')
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[30-Apr-2026 18:09:12 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'condo_rental_reservation_db.promo_codes' doesn't exist in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT * FROM p...')
+#1 C:\wamp64\www\BookIT\admin\bookings_promos.php(124): get_multiple_results('SELECT * FROM p...')
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[30-Apr-2026 18:19:13 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[30-Apr-2026 18:19:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[30-Apr-2026 18:19:40 Asia/Manila] PHP Stack trace:
+[30-Apr-2026 18:19:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[30-Apr-2026 22:41:06 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\renter\booking_summary.php on line 25
+[30-Apr-2026 22:41:06 Asia/Manila] PHP Stack trace:
+[30-Apr-2026 22:41:06 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[30-Apr-2026 22:41:45 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[30-Apr-2026 22:42:00 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[30-Apr-2026 23:04:20 Asia/Manila] PHP Warning:  include_once(../config/db.php): Failed to open stream: No such file or directory in C:\wamp64\www\BookIT\includes\auth.php on line 8
+[30-Apr-2026 23:04:20 Asia/Manila] PHP Stack trace:
+[30-Apr-2026 23:04:20 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:0
+[30-Apr-2026 23:04:20 Asia/Manila] PHP   2. require_once() C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:27
+[30-Apr-2026 23:04:20 Asia/Manila] PHP Warning:  include_once(): Failed opening '../config/db.php' for inclusion (include_path='.;C:\php\pear') in C:\wamp64\www\BookIT\includes\auth.php on line 8
+[30-Apr-2026 23:04:20 Asia/Manila] PHP Stack trace:
+[30-Apr-2026 23:04:20 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:0
+[30-Apr-2026 23:04:20 Asia/Manila] PHP   2. require_once() C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:27
+[30-Apr-2026 23:09:13 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function checkIdempotency() in C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:50
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php on line 50
+[30-Apr-2026 23:12:19 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'branch_id' in 'field list' in C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php:134
+Stack trace:
+#0 C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php(134): mysqli->prepare('INSERT INTO ame...')
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\includes\api\amenity\add_amenity.php on line 134
+[30-Apr-2026 23:39:45 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[01-May-2026 00:02:05 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[01-May-2026 00:54:52 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[01-May-2026 01:37:12 Asia/Manila] Exception in execute_query: Unknown column 'num_adults' in 'field list'
+[01-May-2026 01:37:12 Asia/Manila] process_reservation: createReservation failed.
+[01-May-2026 02:02:50 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:02:58 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:03:00 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\log_share.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\log_share.php on line 11
+[01-May-2026 02:03:54 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 02:04:05 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:04:13 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:05:51 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:09:51 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:8
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 8
+[01-May-2026 02:09:54 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\log_share.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\log_share.php on line 11
+[01-May-2026 02:13:36 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php:12
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\toggle_save_unit.php on line 12
+[01-May-2026 02:13:41 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\log_share.php:15
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\log_share.php on line 15
+[01-May-2026 07:18:29 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[01-May-2026 07:19:09 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:20:11 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[01-May-2026 07:24:07 Asia/Manila] Exception in execute_query: Unknown column 'updated_at' in 'field list'
+[01-May-2026 07:25:10 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on login | Context: {"ip":"::1","user_id":null,"limit":5}
+[01-May-2026 07:39:01 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:39:04 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:39:05 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:39:08 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:40:11 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:49:11 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:55:36 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 07:56:51 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\public\access_file.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\public\access_file.php on line 13
+[01-May-2026 23:00:00 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[01-May-2026 23:00:22 Asia/Manila] Exception in execute_query: Unknown column 'num_adults' in 'field list'
+[01-May-2026 23:00:22 Asia/Manila] process_reservation: createReservation failed.
+[01-May-2026 23:17:47 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:17:47 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:17:47 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[01-May-2026 23:17:47 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:17:47 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:17:47 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[01-May-2026 23:17:47 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:17:47 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:17:47 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[01-May-2026 23:18:26 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[01-May-2026 23:19:17 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:19:17 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:19:17 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[01-May-2026 23:19:17 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:19:17 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:19:17 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[01-May-2026 23:19:17 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[01-May-2026 23:19:17 Asia/Manila] PHP Stack trace:
+[01-May-2026 23:19:17 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 08:42:07 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 08:42:07 Asia/Manila] PHP Stack trace:
+[02-May-2026 08:42:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 08:42:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 08:42:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 08:42:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 08:42:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 08:42:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 08:42:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 08:43:15 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[02-May-2026 08:48:18 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 09:05:57 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 09:18:16 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 09:24:16 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 09:30:16 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 10:02:04 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[02-May-2026 10:02:10 Asia/Manila] PHPMailer: Email sent to: jackiepascual@bookit.com
+[02-May-2026 10:02:52 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:02:52 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:02:52 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:02:52 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:02:52 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:02:52 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:02:52 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:02:52 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:02:52 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:15 Asia/Manila] === addBranch() called ===
+[02-May-2026 10:04:15 Asia/Manila]   branch_name: N and M Suite Staycation
+[02-May-2026 10:04:15 Asia/Manila]   address: caloocan city
+afa
+[02-May-2026 10:04:15 Asia/Manila]   city: malabon city
+[02-May-2026 10:04:15 Asia/Manila]   contact_number: 
+[02-May-2026 10:04:15 Asia/Manila]   email: vernalynpascual@bookit.com
+[02-May-2026 10:04:15 Asia/Manila]   host_id: NULL
+[02-May-2026 10:04:15 Asia/Manila]   SQL: INSERT INTO branches (branch_name, address, city, contact_number, email, host_id, is_active) 
+                VALUES (?, ?, ?, ?, ?, ?, 1)
+[02-May-2026 10:04:15 Asia/Manila]   Params count: 6
+[02-May-2026 10:04:15 Asia/Manila]   Params: ["N and M Suite Staycation","caloocan city\r\nafa","malabon city","","vernalynpascual@bookit.com",null]
+[02-May-2026 10:04:15 Asia/Manila]   execute_query() returned: TRUE
+[02-May-2026 10:04:15 Asia/Manila]   SUCCESS: Branch added!
+[02-May-2026 10:04:15 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:04:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:04:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:04:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:17 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:17 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:11:17 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:11:17 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:11:17 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:12:04 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:12:42 Asia/Manila] PHP Warning:  Undefined variable $cleaningFee in C:\wamp64\www\BookIT\renter\booking_summary.php on line 160
+[02-May-2026 10:12:42 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[02-May-2026 10:12:42 Asia/Manila] PHP Warning:  Undefined variable $serviceFee in C:\wamp64\www\BookIT\renter\booking_summary.php on line 167
+[02-May-2026 10:12:42 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[02-May-2026 10:12:42 Asia/Manila] PHP Warning:  Undefined variable $discountAmount in C:\wamp64\www\BookIT\renter\booking_summary.php on line 174
+[02-May-2026 10:12:42 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[02-May-2026 10:12:42 Asia/Manila] PHP Warning:  Undefined variable $securityDeposit in C:\wamp64\www\BookIT\renter\booking_summary.php on line 182
+[02-May-2026 10:12:42 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[02-May-2026 10:12:42 Asia/Manila] PHP Warning:  Undefined variable $securityDeposit in C:\wamp64\www\BookIT\renter\booking_summary.php on line 198
+[02-May-2026 10:12:42 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:12:42 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\renter\booking_summary.php:0
+[02-May-2026 10:14:47 Asia/Manila] PRICE MISMATCH DETECTED: Snapshot mismatch or missing for booking attempt Unit 48
+[02-May-2026 10:14:50 Asia/Manila] Exception in execute_query: Unknown column 'num_adults' in 'field list'
+[02-May-2026 10:14:50 Asia/Manila] process_reservation: createReservation failed.
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:46:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:46:29 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:46:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:50:59 Asia/Manila] Exception in execute_query: Unknown column 'amenity_booking_id' in 'field list'
+[02-May-2026 10:52:46 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[02-May-2026 10:52:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:48 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:52:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:48 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:52:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:48 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:48 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:52:48 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:48 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:52:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:52:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:52:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:52:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:16 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:53:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:53:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:53:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:54:15 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 1
+[02-May-2026 10:56:17 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[02-May-2026 10:57:21 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:21 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:21 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:57:21 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:21 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:21 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:57:21 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:21 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:21 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:57:21 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:21 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:22 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:57:22 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:22 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:22 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 10:57:22 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 10:57:22 Asia/Manila] PHP Stack trace:
+[02-May-2026 10:57:22 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 11:13:06 Asia/Manila] Exception in execute_query: Duplicate column name 'show_online_status'
+[02-May-2026 11:13:06 Asia/Manila] Exception in execute_query: Duplicate column name 'show_last_seen'
+[02-May-2026 11:13:06 Asia/Manila] Exception in execute_query: Duplicate column name 'read_receipts'
+[02-May-2026 11:22:40 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:22:41 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:22:55 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:22:56 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:23:09 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:23:10 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function isLoggedIn() in C:\wamp64\www\BookIT\ajax\update_chat_settings.php:7
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\ajax\update_chat_settings.php on line 7
+[02-May-2026 11:27:31 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 15:37:25 Asia/Manila] PHP Warning:  Trying to access array offset on null in C:\wamp64\www\BookIT\public\browse_units.php on line 474
+[02-May-2026 15:37:25 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:25 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:25 Asia/Manila] PHP Deprecated:  urlencode(): Passing null to parameter #1 ($string) of type string is deprecated in C:\wamp64\www\BookIT\public\browse_units.php on line 474
+[02-May-2026 15:37:25 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:25 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:25 Asia/Manila] PHP   2. urlencode($string = NULL) C:\wamp64\www\BookIT\public\browse_units.php:474
+[02-May-2026 15:37:25 Asia/Manila] PHP Warning:  Trying to access array offset on null in C:\wamp64\www\BookIT\public\browse_units.php on line 474
+[02-May-2026 15:37:26 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:26 Asia/Manila] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\wamp64\www\BookIT\public\browse_units.php on line 474
+[02-May-2026 15:37:26 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:26 Asia/Manila] PHP   2. htmlspecialchars($string = NULL) C:\wamp64\www\BookIT\public\browse_units.php:474
+[02-May-2026 15:37:26 Asia/Manila] PHP Warning:  Trying to access array offset on null in C:\wamp64\www\BookIT\public\browse_units.php on line 481
+[02-May-2026 15:37:26 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:26 Asia/Manila] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\wamp64\www\BookIT\public\browse_units.php on line 481
+[02-May-2026 15:37:26 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:26 Asia/Manila] PHP   2. htmlspecialchars($string = NULL) C:\wamp64\www\BookIT\public\browse_units.php:481
+[02-May-2026 15:37:26 Asia/Manila] PHP Warning:  Trying to access array offset on null in C:\wamp64\www\BookIT\public\browse_units.php on line 565
+[02-May-2026 15:37:27 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:27 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:27 Asia/Manila] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\wamp64\www\BookIT\public\browse_units.php on line 565
+[02-May-2026 15:37:27 Asia/Manila] PHP Stack trace:
+[02-May-2026 15:37:27 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\browse_units.php:0
+[02-May-2026 15:37:27 Asia/Manila] PHP   2. htmlspecialchars($string = NULL) C:\wamp64\www\BookIT\public\browse_units.php:565
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:52:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:52:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:52:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:47 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:53:50 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:53:50 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:53:50 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:07 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:09 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:57:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:57:11 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:57:11 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:33 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:33 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 18:59:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 18:59:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 18:59:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:05:36 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 19:11:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 19:11:08 Asia/Manila] PHP Stack trace:
+[02-May-2026 19:11:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:57 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:58 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:58 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:58 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:58 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:58 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:58 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:58 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:58 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:02:58 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:02:58 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:02:58 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:13:10 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:13:10 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:13:10 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:15:14 Asia/Manila] PHP Warning:  Undefined variable $pdo in C:\wamp64\www\BookIT\tmp_test.php on line 3
+[02-May-2026 20:15:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:15:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\tmp_test.php:0
+[02-May-2026 20:15:15 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in C:\wamp64\www\BookIT\tmp_test.php:3
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\tmp_test.php on line 3
+[02-May-2026 20:15:15 Asia/Manila] PHP Warning:  Undefined variable $pdo in C:\wamp64\www\BookIT\tmp_test.php on line 3
+[02-May-2026 20:15:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:15:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\tmp_test.php:0
+[02-May-2026 20:15:15 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in C:\wamp64\www\BookIT\tmp_test.php:3
+Stack trace:
+#0 {main}
+  thrown in C:\wamp64\www\BookIT\tmp_test.php on line 3
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:40 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:40 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:40 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:41 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:41 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:41 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:41 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:41 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:41 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 20:23:41 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 20:23:41 Asia/Manila] PHP Stack trace:
+[02-May-2026 20:23:41 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:19:37 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[02-May-2026 21:22:42 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[02-May-2026 21:23:02 Asia/Manila] Exception in execute_query: Unknown column 'metadata' in 'field list'
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:23:43 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 21:23:43 Asia/Manila] PHP Stack trace:
+[02-May-2026 21:23:43 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 21:26:41 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on login | Context: {"ip":"::1","user_id":null,"limit":5}
+[02-May-2026 21:27:33 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[02-May-2026 21:31:43 Asia/Manila] SYSTEM ERROR: Brute force attempt detected | Context: {"email":"jackieloupascual14@gmail.com"}
+[02-May-2026 21:32:03 Asia/Manila] SYSTEM ERROR: Brute force attempt detected | Context: {"email":"jackieloupascual14@gmail.com"}
+[02-May-2026 21:32:33 Asia/Manila] SYSTEM ERROR: Brute force attempt detected | Context: {"email":"jackieloupascual14@gmail.com"}
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:29:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:29:15 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:29:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:45:43 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate column name 'fee_type' in C:\wamp64\www\BookIT\update_db_schema.php:6
+Stack trace:
+#0 C:\wamp64\www\BookIT\update_db_schema.php(6): mysqli->query('ALTER TABLE ame...')
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\update_db_schema.php on line 6
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 22:51:34 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 22:51:34 Asia/Manila] PHP Stack trace:
+[02-May-2026 22:51:34 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:00:09 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate column name 'status' in C:\wamp64\www\BookIT\update_addon_schema.php:10
+Stack trace:
+#0 C:\wamp64\www\BookIT\update_addon_schema.php(10): mysqli->query('ALTER TABLE uni...')
+#1 {main}
+  thrown in C:\wamp64\www\BookIT\update_addon_schema.php on line 10
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:04:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:04:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:04:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:06:14 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:06:14 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:06:14 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:28 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:10:49 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:10:49 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:10:49 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:05 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:05 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:05 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:14 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:30 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:30 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:30 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:11:38 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:11:38 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:11:38 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[02-May-2026 23:14:45 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[02-May-2026 23:14:45 Asia/Manila] PHP Stack trace:
+[02-May-2026 23:14:45 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:35:16 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:35:16 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:35:16 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:54:15 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 10
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 00:55:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 00:55:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 00:55:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:01:30 Asia/Manila] SYSTEM ERROR: RATE LIMIT LOCKOUT: User/IP throttled on messaging_api | Context: {"ip":"::1","user_id":9,"limit":60}
+[03-May-2026 01:02:47 Asia/Manila] PHPMailer: Email sent to: p2235361@gmail.com
+[03-May-2026 01:05:04 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:04 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:06:04 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:06:04 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:06:35 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[03-May-2026 01:06:35 Asia/Manila] process_reservation: pending_booking_data not in session.
+[03-May-2026 01:07:00 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:07:02 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:07:02 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:07:02 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:15 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:15 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:15 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:11:54 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:11:54 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:11:54 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:28 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:18:29 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:18:29 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:18:29 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:26 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:23:26 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:23:26 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:23:57 Asia/Manila] PHPMailer: Email sent to: jackieloupascual14@gmail.com
+[03-May-2026 01:24:07 Asia/Manila] Exception in execute_query: Unknown column 'source' in 'field list'
+[03-May-2026 01:24:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:08 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:24:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:08 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:08 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:24:08 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:08 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:09 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:24:09 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:09 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:09 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:24:09 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:09 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:09 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:24:09 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:24:09 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:24:09 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:47:11 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'a.amenity_name' in 'field list' in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT a.amenit...')
+#1 C:\wamp64\www\BookIT\ajax\ai_chatbot_api.php(64): get_multiple_results('SELECT a.amenit...', Array)
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[03-May-2026 01:47:51 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'a.amenity_name' in 'field list' in C:\wamp64\www\BookIT\config\db.php:88
+Stack trace:
+#0 C:\wamp64\www\BookIT\config\db.php(88): mysqli->prepare('SELECT a.amenit...')
+#1 C:\wamp64\www\BookIT\ajax\ai_chatbot_api.php(64): get_multiple_results('SELECT a.amenit...', Array)
+#2 {main}
+  thrown in C:\wamp64\www\BookIT\config\db.php on line 88
+[03-May-2026 01:47:58 Asia/Manila] PHPMailer: Email sent to: p2235361@gmail.com
+[03-May-2026 01:54:55 Asia/Manila] SESSION EXPIRED: Inactivity timeout reached for User ID: 9
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 01:54:57 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 01:54:57 Asia/Manila] PHP Stack trace:
+[03-May-2026 01:54:57 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:06 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:06 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:06 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:06 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:06 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:06 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:06 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:07 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:07 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:07 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:07 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:07 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:07 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:07 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:07 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:00:07 Asia/Manila] PHP Warning:  Undefined array key "branch_id" in C:\wamp64\www\BookIT\public\index.php on line 885
+[03-May-2026 02:00:07 Asia/Manila] PHP Stack trace:
+[03-May-2026 02:00:07 Asia/Manila] PHP   1. {main}() C:\wamp64\www\BookIT\public\index.php:0
+[03-May-2026 02:07:20 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:21 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:22 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:23 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:24 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:25 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:27 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:28 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:34 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:36 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:38 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:44 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:52 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'
+[03-May-2026 02:07:54 Asia/Manila] Exception in execute_query: Unknown column 'checked_in_by' in 'field list'

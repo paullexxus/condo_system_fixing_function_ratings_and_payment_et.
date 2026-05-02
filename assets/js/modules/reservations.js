@@ -9,18 +9,65 @@ const reservationManager = {
         // Merge configuration
         Object.assign(this.config, config);
         
+        // Initialize DataTables
+        this.initializeDataTables();
+        
         // Initialize event listeners
         this.initializeEventListeners();
         
         // Initialize charts if admin
-        if (this.config.userRole === 'admin' && this.config.monthlyData.length > 0) {
+        if (this.config.userRole === 'admin' && this.config.monthlyData && this.config.monthlyData.length > 0) {
             this.initializeReservationChart(this.config.monthlyData);
         }
         
         console.log('Reservation Manager initialized for:', this.config.userRole);
     },
 
+    initializeDataTables: function() {
+        if ($.fn.DataTable.isDataTable('#reservationsTable')) {
+            $('#reservationsTable').DataTable().destroy();
+        }
+
+        const columnCount = $('#reservationsTable thead th').length;
+        this.dataTable = $('#reservationsTable').DataTable({
+            pageLength: 10,
+            order: [[columnCount - 2, 'desc']], // Sort by Created Date (second to last)
+            columnDefs: [
+                { orderable: false, targets: -1 } // Actions column (last) not sortable
+            ],
+            language: {
+                search: "_INPUT_",
+                searchPlaceholder: "Search records...",
+                emptyTable: "No reservations found in the system",
+                zeroRecords: "No matching reservations found"
+            },
+            drawCallback: function() {
+                $('.dataTables_paginate > .pagination').addClass('pagination-sm');
+            }
+        });
+    },
+
     initializeEventListeners: function() {
+        const _this = this;
+
+        // Handle Export Button Click
+        const confirmExportBtn = document.getElementById('confirmExport');
+        if (confirmExportBtn) {
+            confirmExportBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                _this.handleExport();
+            });
+        }
+
+        // Handle Notification Button Click
+        const sendNotifBtn = document.getElementById('sendNotifBtn');
+        if (sendNotifBtn) {
+            sendNotifBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                _this.sendNotification();
+            });
+        }
+
         // Delegate events for dynamic buttons
         document.addEventListener('click', (e) => {
             // Approve button
@@ -54,362 +101,314 @@ const reservationManager = {
                 const newStatus = button.dataset.status;
                 this.updateReservationStatus(reservationId, newStatus);
             }
-            
-            // View details button
-            if (e.target.closest('.view-details')) {
-                const reservationId = e.target.closest('.view-details').dataset.id;
-                this.showReservationDetails(reservationId);
-            }
-            
-            // Edit button
-            if (e.target.closest('.edit-reservation')) {
-                const reservationId = e.target.closest('.edit-reservation').dataset.id;
-                this.editReservation(reservationId);
-            }
         });
-        
-        // Handle confirm rejection button
-        const confirmRejectBtn = document.getElementById('confirmRejectBtn');
-        if (confirmRejectBtn) {
-            confirmRejectBtn.addEventListener('click', () => {
-                this.confirmRejectReservation();
-            });
-        }
     },
 
-    // APPROVE RESERVATION
-    approveReservation: function(reservationId) {
-        if (confirm('Are you sure you want to approve this reservation?')) {
-            fetch(`${this.config.baseUrl}/api/approve_reservation.php`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: `id=${reservationId}`
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    this.showNotification('Reservation approved successfully!', 'success');
-                    this.refreshReservations();
-                } else {
-                    this.showNotification('Failed to approve reservation.', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                this.showNotification('Error approving reservation.', 'error');
-            });
-        }
-    },
-
-    // REJECT RESERVATION - Show Modal
-    showRejectModal: function(reservationId) {
-        document.getElementById('rejectReservationId').value = reservationId;
-        document.getElementById('rejectionReason').value = '';
-        const modal = new bootstrap.Modal(document.getElementById('rejectModal'));
+    showNotificationModal: function() {
+        const modal = new bootstrap.Modal(document.getElementById('notificationModal'));
         modal.show();
     },
 
-    // Confirm rejection after entering reason
-    confirmRejectReservation: function() {
-        const reservationId = document.getElementById('rejectReservationId').value;
-        const reason = document.getElementById('rejectionReason').value;
-        
-        if (!reason.trim()) {
-            alert('Please enter a rejection reason.');
+    sendNotification: function() {
+        const target = document.getElementById('notifTarget').value;
+        const subject = document.getElementById('notifSubject').value;
+        const message = document.getElementById('notifMessage').value;
+
+        if (!subject || !message) {
+            alert('Please fill in both subject and message.');
             return;
         }
-        
-        fetch(`${this.config.baseUrl}/api/reject_reservation.php`, {
+
+        const sendBtn = document.getElementById('sendNotifBtn');
+        const originalText = sendBtn.innerHTML;
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+
+        fetch(this.config.baseUrl + '/../api/admin/send_bulk_notification.php', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
+                'Content-Type': 'application/x-www-form-urlencoded'
             },
-            body: `id=${reservationId}&reason=${encodeURIComponent(reason)}`
+            body: `target=${encodeURIComponent(target)}&subject=${encodeURIComponent(subject)}&message=${encodeURIComponent(message)}`
         })
         .then(response => response.json())
         .then(data => {
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = originalText;
+            
             if (data.success) {
-                this.showNotification('Reservation rejected successfully!', 'success');
-                // Close modal
-                const modal = bootstrap.Modal.getInstance(document.getElementById('rejectModal'));
-                modal.hide();
-                this.refreshReservations();
+                this.showNotification(`Successfully sent notifications to ${data.count} users.`, 'success');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('notificationModal'));
+                if (modal) {
+                    modal.hide();
+                    document.getElementById('notificationForm').reset();
+                }
             } else {
-                this.showNotification('Failed to reject reservation.', 'error');
+                this.showNotification(`Error: ${data.message}`, 'danger');
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            this.showNotification('Error rejecting reservation.', 'error');
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = originalText;
+            this.showNotification('A network error occurred while sending notifications.', 'danger');
         });
     },
 
-    // NOTES MANAGEMENT
-    showNotesModal: function(reservationId) {
-        fetch(`${this.config.baseUrl}/api/get_notes.php?id=${reservationId}`)
-            .then(response => response.json())
-            .then(data => {
-                const modalHtml = `
-                    <div class="modal fade" id="notesModal" tabindex="-1">
-                        <div class="modal-dialog modal-lg">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title">Reservation Notes - RES-${reservationId}</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="mb-3">
-                                        <label class="form-label">Add New Note:</label>
-                                        <textarea class="form-control" id="newNoteText" rows="3" placeholder="Enter your note here..."></textarea>
-                                    </div>
-                                    <button class="btn btn-primary" onclick="reservationManager.saveNote(${reservationId})">
-                                        <i class="fas fa-save me-2"></i>Save Note
-                                    </button>
-                                    
-                                    <hr>
-                                    
-                                    <h6>Existing Notes:</h6>
-                                    <div id="notesList">
-                                        ${data.notes && data.notes.length > 0 ? 
-                                            data.notes.map(note => `
-                                                <div class="card mb-2">
-                                                    <div class="card-body py-2">
-                                                        <div class="d-flex justify-content-between">
-                                                            <small class="text-muted">${note.created_at} - ${note.note_type}</small>
-                                                            <small class="text-muted">By User ${note.user_id}</small>
-                                                        </div>
-                                                        <p class="mb-0">${note.note_text}</p>
-                                                    </div>
-                                                </div>
-                                            `).join('') : 
-                                            '<p class="text-muted">No notes yet.</p>'
-                                        }
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                document.getElementById('modals-container').innerHTML = modalHtml;
-                const modal = new bootstrap.Modal(document.getElementById('notesModal'));
-                modal.show();
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                this.showNotification('Error loading notes.', 'error');
-            });
-    },
 
-    saveNote: function(reservationId) {
-        const noteText = document.getElementById('newNoteText').value;
-        if (!noteText.trim()) {
-            alert('Please enter a note.');
-            return;
-        }
+    // EXPORT LOGIC
+    handleExport: function() {
+        const type = document.getElementById('exportType').value;
+        const limitStr = document.getElementById('exportLimit').value;
+        const snapshot = document.getElementById('exportSnapshot');
+        
+        if (!snapshot || !this.dataTable) return;
 
-        fetch(`${this.config.baseUrl}/api/save_note.php`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: `reservation_id=${reservationId}&note_text=${encodeURIComponent(noteText)}&note_type=${this.config.userRole}`
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                this.showNotification('Note saved successfully!', 'success');
-                // Refresh notes list
-                this.showNotesModal(reservationId);
-            } else {
-                this.showNotification('Failed to save note.', 'error');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            this.showNotification('Error saving note.', 'error');
-        });
-    },
-
-    // SPECIAL REQUESTS
-    showSpecialRequests: function(requests) {
-        const modalHtml = `
-            <div class="modal fade" id="requestsModal" tabindex="-1">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">Special Requests</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body">
-                            <p>${requests}</p>
-                        </div>
-                    </div>
-                </div>
+        // Step 1: Prep Snapshot Container
+        snapshot.innerHTML = '';
+        snapshot.style.display = 'block';
+        
+        // Header for Export
+        const exportHeader = `
+            <div style="text-align: center; border-bottom: 3px solid #000; margin-bottom: 30px; padding-bottom: 20px; font-family: Arial, sans-serif;">
+                <h1 style="margin: 0; font-size: 28pt; font-weight: 900; color: #000;">BOOKIT RESERVATION REPORT</h1>
+                <p style="margin: 8px 0; font-size: 14pt; font-weight: 700;">Generated: ${new Date().toLocaleString()}</p>
+                <p style="margin: 4px 0; font-size: 12pt;">Role: ${this.config.userRole.toUpperCase()} View</p>
             </div>
         `;
+        snapshot.innerHTML = exportHeader;
+
+        // Step 2: Get Data from DataTables
+        const rawData = this.dataTable.rows({ search: 'applied' }).data().toArray();
+        const limit = limitStr === 'all' ? rawData.length : parseInt(limitStr);
+        const exportData = rawData.slice(0, limit);
+
+        // Step 3: Build Table for Export
+        const table = document.createElement('table');
+        table.style.width = '100%';
+        table.style.borderCollapse = 'collapse';
+        table.style.fontSize = '11pt';
+        table.style.fontFamily = 'Arial, sans-serif';
+
+        // Add Header
+        const thead = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        const headers = ['ID', 'Renter', 'Unit', 'Branch', 'Host', 'Check-in', 'Check-out', 'Amount', 'Payment', 'Status', 'Date'];
         
-        document.getElementById('modals-container').innerHTML = modalHtml;
-        const modal = new bootstrap.Modal(document.getElementById('requestsModal'));
-        modal.show();
-    },
-
-    // CALENDAR VIEW
-    initializeBookingCalendar: function() {
-        const calendarEl = document.getElementById('booking-calendar');
-        if (!calendarEl) return;
-
-        // Initialize FullCalendar
-        const calendar = new FullCalendar.Calendar(calendarEl, {
-            initialView: 'dayGridMonth',
-            headerToolbar: {
-                left: 'prev,next today',
-                center: 'title',
-                right: 'dayGridMonth,timeGridWeek,timeGridDay'
-            },
-            events: `${this.config.baseUrl}/api/get_calendar_events.php`,
-            eventClick: (info) => {
-                this.showReservationDetails(info.event.id);
-            },
-            eventColor: '#3788d8',
-            eventTextColor: '#ffffff'
+        headers.forEach(h => {
+            const th = document.createElement('th');
+            th.innerText = h.toUpperCase();
+            th.style.border = '2px solid #000';
+            th.style.padding = '12px 8px';
+            th.style.backgroundColor = '#e9ecef';
+            th.style.textAlign = 'left';
+            th.style.fontWeight = '900';
+            headerRow.appendChild(th);
         });
-        
-        calendar.render();
-    },
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
 
-    // STATUS UPDATES
-    updateReservationStatus: function(reservationId, newStatus) {
-        const statusMessages = {
-            'checked-in': 'Are you sure you want to check-in this reservation?',
-            'checked-out': 'Are you sure you want to check-out this reservation?',
-            'cancelled': 'Are you sure you want to cancel this reservation?'
-        };
+        // Add Body
+        const tbody = document.createElement('tbody');
+        exportData.forEach(row => {
+            const tr = document.createElement('tr');
+            row.forEach((cell, idx) => {
+                if (idx === 11) return; // Skip Actions column
+                const td = document.createElement('td');
+                td.style.border = '1px solid #333';
+                td.style.padding = '10px 8px';
+                td.style.fontWeight = '700'; // Make text bolder for readability
+                td.style.color = '#000';
+                
+                let cleanText = cell.replace(/<[^>]*>?/gm, '').trim();
+                if (idx === 0) cleanText = cleanText.split('\n')[0].trim();
+                
+                td.innerText = cleanText;
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        snapshot.appendChild(table);
 
-        if (confirm(statusMessages[newStatus] || 'Update status?')) {
-            fetch(`${this.config.baseUrl}/api/update_status.php`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: `id=${reservationId}&status=${newStatus}`
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    this.showNotification(`Reservation ${newStatus.replace('-', ' ')} successfully!`, 'success');
-                    this.refreshReservations();
-                } else {
-                    this.showNotification('Failed to update status.', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                this.showNotification('Error updating status.', 'error');
+        // Step 4: Execute Export
+        const modalEl = document.getElementById('exportOptionsModal');
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if (modal) modal.hide();
+
+        document.body.classList.add('exporting-active');
+
+        if (type === 'print') {
+            setTimeout(() => {
+                window.print();
+                document.body.classList.remove('exporting-active');
+                snapshot.style.display = 'none';
+            }, 500);
+        } else {
+            const filename = `Reservation_Report_${new Date().toISOString().slice(0, 10)}.pdf`;
+            const options = {
+                margin: [0.3, 0.3, 0.3, 0.3],
+                filename: filename,
+                image: { type: 'jpeg', quality: 1.0 },
+                html2canvas: { scale: 3, useCORS: true, logging: false },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(options).from(snapshot).save().then(() => {
+                document.body.classList.remove('exporting-active');
+                snapshot.style.display = 'none';
+            }).catch(err => {
+                console.error("PDF Export Error:", err);
+                document.body.classList.remove('exporting-active');
+                snapshot.style.display = 'none';
             });
         }
     },
 
-    // CHART INITIALIZATION
+    exportToExcel: function() {
+        if (!this.dataTable) return;
+        
+        this.showNotification('Preparing Excel download...', 'info');
+        
+        // 1. Get filtered data
+        const rawData = this.dataTable.rows({ search: 'applied' }).data().toArray();
+        
+        // 2. Format for Excel
+        const headers = ['ID', 'Renter', 'Unit', 'Branch', 'Host', 'Check-in', 'Check-out', 'Amount', 'Payment', 'Status', 'Date'];
+        const excelData = [headers];
+        
+        rawData.forEach(row => {
+            const cleanRow = row.slice(0, 11).map((cell, idx) => {
+                let text = cell.replace(/<[^>]*>?/gm, '').trim();
+                if (idx === 0) text = text.split('\n')[0].trim();
+                return text;
+            });
+            excelData.push(cleanRow);
+        });
+
+        // 3. Create Workbook
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(excelData);
+        
+        // Set column widths
+        const wscols = [
+            {wch: 15}, {wch: 25}, {wch: 15}, {wch: 15}, {wch: 15}, 
+            {wch: 12}, {wch: 12}, {wch: 12}, {wch: 15}, {wch: 15}, {wch: 15}
+        ];
+        ws['!cols'] = wscols;
+
+        XLSX.utils.book_append_sheet(wb, ws, "Reservations");
+
+        // 4. Download
+        const filename = `Reservations_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        XLSX.writeFile(wb, filename);
+        
+        this.showNotification('Excel file downloaded successfully!', 'success');
+    },
+
+
+    // REFRESH
+    refreshReservations: function() {
+        if (this.dataTable) {
+            window.location.reload();
+        } else {
+            window.location.reload();
+        }
+    },
+
+    // OTHER UI HELPERS
+    showNotification: function(message, type = 'info') {
+        const icon = type === 'success' ? 'check-circle' : 'exclamation-circle';
+        const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+        
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert ${alertClass} alert-dismissible fade show border-0 shadow-sm mx-3 mt-3`;
+        alertDiv.style.position = 'fixed';
+        alertDiv.style.top = '20px';
+        alertDiv.style.right = '20px';
+        alertDiv.style.zIndex = '9999';
+        alertDiv.style.minWidth = '300px';
+        
+        alertDiv.innerHTML = `
+            <i class="fas fa-${icon} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+
+        document.body.appendChild(alertDiv);
+        setTimeout(() => { if (alertDiv.parentElement) alertDiv.remove(); }, 5000);
+    },
+
     initializeReservationChart: function(monthlyData) {
         const ctx = document.getElementById('reservationChart');
         if (!ctx) return;
 
-        const labels = monthlyData.map(item => item.month).reverse();
+        // Clean up existing chart if it exists
+        if (this.resChart) {
+            this.resChart.destroy();
+        }
+
+        // Format labels: 2026-03 -> Mar 2026
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const labels = monthlyData.map(item => {
+            const [year, month] = item.month.split('-');
+            return `${monthNames[parseInt(month) - 1]} ${year}`;
+        }).reverse();
+        
         const counts = monthlyData.map(item => item.count).reverse();
 
-        new Chart(ctx, {
+        // If no data, show a flat line or placeholder
+        if (labels.length === 0) {
+            labels.push('No Data');
+            counts.push(0);
+        }
+
+        this.resChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: labels,
                 datasets: [{
                     label: 'Reservations',
                     data: counts,
-                    borderColor: '#3788d8',
-                    backgroundColor: 'rgba(55, 136, 216, 0.1)',
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
                     tension: 0.4,
-                    fill: true
+                    fill: true,
+                    pointBackgroundColor: '#0d6efd',
+                    pointRadius: 4,
+                    pointHoverRadius: 6
                 }]
             },
             options: {
                 responsive: true,
-                plugins: {
-                    legend: {
-                        display: false
+                maintainAspectRatio: false,
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        padding: 10
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: {
-                            stepSize: 1
-                        }
+                        ticks: { stepSize: 1, precision: 0 },
+                        grid: { display: true, color: 'rgba(0,0,0,0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
                     }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'nearest'
                 }
             }
         });
-    },
-
-    // UTILITY FUNCTIONS
-    refreshReservations: function() {
-        window.location.reload();
-    },
-
-    showNotification: function(message, type = 'info') {
-        // Simple notification implementation
-        const alertClass = {
-            'success': 'alert-success',
-            'error': 'alert-danger',
-            'info': 'alert-info',
-            'warning': 'alert-warning'
-        }[type] || 'alert-info';
-
-        const alertDiv = document.createElement('div');
-        alertDiv.className = `alert ${alertClass} alert-dismissible fade show`;
-        alertDiv.innerHTML = `
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        `;
-
-        // Insert at the top of the content
-        const content = document.querySelector('.content .container-fluid');
-        content.insertBefore(alertDiv, content.firstChild);
-
-        // Auto remove after 5 seconds
-        setTimeout(() => {
-            if (alertDiv.parentElement) {
-                alertDiv.remove();
-            }
-        }, 5000);
-    },
-
-    // PLACEHOLDER FUNCTIONS FOR FUTURE IMPLEMENTATION
-    showNewReservationModal: function() {
-        this.showNotification('New reservation feature coming soon!', 'info');
-    },
-
-    showReservationDetails: function(reservationId) {
-        this.showNotification(`Reservation details for RES-${reservationId} coming soon!`, 'info');
-    },
-
-    editReservation: function(reservationId) {
-        this.showNotification(`Edit reservation RES-${reservationId} coming soon!`, 'info');
-    },
-
-    exportToExcel: function() {
-        this.showNotification('Excel export feature coming soon!', 'info');
-    },
-
-    generatePDFReport: function() {
-        this.showNotification('PDF report generation coming soon!', 'info');
-    },
-
-    showNotificationModal: function() {
-        this.showNotification('Notification system coming soon!', 'info');
     }
+
 };
 
-// Make it available globally
-window.reservationManager = reservationManager;
+window.reservationManager = reservationManager;

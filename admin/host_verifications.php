@@ -46,7 +46,11 @@ try {
 
 // Handle Approval / Rejection
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    // [HARDENING] Idempotency Check
     $app_id = (int)$_POST['application_id'];
+    $action_key = "host_app_" . $app_id . "_" . $_POST['action'];
+    checkIdempotency($_POST['idempotency_key'] ?? '', $action_key);
+
     $admin_notes = mysqli_real_escape_string($conn, $_POST['admin_notes'] ?? '');
     
     if (empty(trim($admin_notes))) {
@@ -68,14 +72,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if ($_POST['action'] === 'approve') {
             $conn->begin_transaction();
             try {
-                // Update Application Status with Lock
-                mysqli_query($conn, "UPDATE host_applications SET status = 'approved', admin_notes = '$admin_notes', reviewed_by = $admin_id, reviewed_at = NOW() WHERE application_id = $app_id AND status = '$old_status'");
-                if (mysqli_affected_rows($conn) > 0) {
-                    // Update User Role to Host
-                    mysqli_query($conn, "UPDATE users SET role = 'host' WHERE user_id = $user_id");
-                    
-                    $log_details = "[HOSTAPP-".$app_id."] APPROVE | ".strtoupper($old_status)." -> APPROVED | Notes: $admin_notes";
-                    mysqli_query($conn, "INSERT INTO audit_logs (user_id, action_type, entity_type, entity_id, details) VALUES ($admin_id, 'approve_host', 'host_application', $app_id, '$log_details')");
+                // [HARDENING] Fetch application data for branch creation/matching
+                $app_data = get_single_result("SELECT branch_name, condo_name FROM host_applications WHERE application_id = ?", [$app_id]);
+                $b_name = trim($app_data['branch_name'] ?? '');
+
+                // 1. Ensure/Match Branch (Data Integrity)
+                if ($b_name !== '') {
+                    execute_query(
+                        "INSERT INTO branches (branch_name, description, is_active) 
+                         VALUES (?, ?, 1) 
+                         ON DUPLICATE KEY UPDATE branch_id = LAST_INSERT_ID(branch_id)",
+                        [$b_name, "Condo: " . ($app_data['condo_name'] ?? 'Unknown')]
+                    );
+                    $assigned_branch_id = $conn->insert_id;
+                } else {
+                    $assigned_branch_id = null;
+                }
+
+                // 2. Update Application Status
+                $ok = execute_query(
+                    "UPDATE host_applications SET status = 'approved', admin_notes = ?, reviewed_by = ?, reviewed_at = NOW() 
+                     WHERE application_id = ? AND status = ?",
+                    [$admin_notes, $admin_id, $app_id, $old_status]
+                );
+
+                if ($ok) {
+                    // 3. Update User Role and assign Branch
+                    execute_query(
+                        "UPDATE users SET role = 'host', branch_id = ?, is_active = 1 WHERE user_id = ?",
+                        [$assigned_branch_id, $user_id]
+                    );
+
+                    // [HARDENING] Audit Log
+                    logAudit([
+                        'user_id' => $admin_id,
+                        'action' => 'HOST_APPROVE',
+                        'target_id' => $user_id,
+                        'metadata' => [
+                            'app_id' => $app_id,
+                            'branch_name' => $b_name,
+                            'notes' => $admin_notes
+                        ]
+                    ]);
                     
                     // Shoot Approved Email
                     @include_once '../includes/email_integration.php';
@@ -84,33 +122,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     }
 
                     // Insert Notification
-                    $notif_title = "🎉 Host Application Approved";
-                    $notif_msg = "Your application has been approved. You can now start listing your property.";
-                    mysqli_query($conn, "INSERT INTO notifications (user_id, title, message, admin_message, status, type) VALUES ($user_id, '$notif_title', '$notif_msg', '$admin_notes', 'approved', 'system')");
+                    sendNotification($user_id, "🎉 Host Application Approved", "Your application has been approved. You can now start listing your property.", "system", "system", $admin_notes);
 
                     $conn->commit();
-                    $success_msg = "Host application successfully approved.";
+                    $success_msg = "Host application successfully approved and branch assigned.";
                 } else {
                     $conn->rollback();
                     $error_msg = "Failed to approve. Record may have been modified by another admin.";
                 }
             } catch (Exception $e) {
                 $conn->rollback();
-                $error_msg = "Error approving application.";
+                $error_msg = "Error approving application: " . $e->getMessage();
             }
         } elseif ($_POST['action'] === 'reject') {
             $conn->begin_transaction();
             try {
-                // Update Application Status
-                mysqli_query($conn, "UPDATE host_applications SET status = 'rejected', admin_notes = '$admin_notes', reviewed_by = $admin_id, reviewed_at = NOW() WHERE application_id = $app_id AND status = '$old_status'");
+                $ok = execute_query(
+                    "UPDATE host_applications SET status = 'rejected', admin_notes = ?, reviewed_by = ?, reviewed_at = NOW() 
+                     WHERE application_id = ? AND status = ?",
+                    [$admin_notes, $admin_id, $app_id, $old_status]
+                );
                 
-                if (mysqli_affected_rows($conn) > 0) {
-                    // CRITICAL: Reset User Role to 'renter' to allow them to continue using the site and potentially re-apply
-                    // (Requirement: renter -> pending_host -> host. On reject: remains renter)
-                    mysqli_query($conn, "UPDATE users SET role = 'renter' WHERE user_id = $user_id AND role = 'pending_host'");
+                if ($ok) {
+                    execute_query("UPDATE users SET role = 'renter' WHERE user_id = ? AND role = 'pending_host'", [$user_id]);
 
-                    $log_details = "[HOSTAPP-".$app_id."] REJECT | ".strtoupper($old_status)." -> REJECTED | Reason: $admin_notes";
-                    logAudit($admin_id, 'reject_host', 'host_application', $app_id, $log_details);
+                    // [HARDENING] Audit Log
+                    logAudit([
+                        'user_id' => $admin_id,
+                        'action' => 'HOST_REJECT',
+                        'target_id' => $user_id,
+                        'metadata' => ['app_id' => $app_id, 'reason' => $admin_notes]
+                    ]);
                     
                     // Shoot Rejected Email
                     @include_once '../includes/email_integration.php';
@@ -119,9 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     }
 
                     // Insert Notification
-                    $notif_title = "❌ Host Application Rejected";
-                    $notif_msg = "Your application was not approved. Please check the reason below.";
-                    mysqli_query($conn, "INSERT INTO notifications (user_id, title, message, admin_message, status, type) VALUES ($user_id, '$notif_title', '$notif_msg', '$admin_notes', 'rejected', 'system')");
+                    sendNotification($user_id, "❌ Host Application Rejected", "Your application was not approved. Please check the reason below.", "system", "system", $admin_notes);
 
                     $conn->commit();
                     $success_msg = "Host application rejected and user role reset to renter.";
@@ -134,12 +174,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $error_msg = "Error rejecting application: " . $e->getMessage();
             }
         } elseif ($_POST['action'] === 'reopen') {
-            mysqli_query($conn, "UPDATE host_applications SET status = 'pending', admin_notes = '$admin_notes', reviewed_by = $admin_id, reviewed_at = NOW() WHERE application_id = $app_id AND status = '$old_status'");
+            $ok = execute_query(
+                "UPDATE host_applications SET status = 'pending', admin_notes = ?, reviewed_by = ?, reviewed_at = NOW() 
+                 WHERE application_id = ? AND status = ?",
+                [$admin_notes, $admin_id, $app_id, $old_status]
+            );
             
-            if (mysqli_affected_rows($conn) > 0) {
-                $log_details = "[HOSTAPP-".$app_id."] REOPEN | ".strtoupper($old_status)." -> PENDING | Notes: $admin_notes";
-                mysqli_query($conn, "INSERT INTO audit_logs (user_id, action_type, entity_type, entity_id, details) VALUES ($admin_id, 'reopen_host', 'host_application', $app_id, '$log_details')");
-                
+            if ($ok) {
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $admin_id,
+                    'action' => 'HOST_REOPEN',
+                    'target_id' => $app_id
+                ]);
                 $success_msg = "Host application re-opened and set to pending.";
             } else {
                 $error_msg = "Failed to re-open. Record may have been modified by another admin.";
@@ -149,16 +196,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
 }
 
-// Fetch all applications
+// [HARDENING] Server-side Pagination & Search
+$page = max(1, (int)($_GET['page'] ?? 1));
+$limit = 10;
+$offset = ($page - 1) * $limit;
+
+// 1. Get Total Count for Pagination
+$count_res = get_single_result("SELECT COUNT(*) as total FROM host_applications h JOIN users u ON h.user_id = u.user_id");
+$total_records = $count_res['total'] ?? 0;
+$total_pages = ceil($total_records / $limit);
+
+// 2. Fetch Paginated Applications
 $query = "SELECT h.*, u.full_name as raw_full_name, u.email as raw_email, u.phone as raw_phone 
           FROM host_applications h 
           JOIN users u ON h.user_id = u.user_id 
-          ORDER BY h.created_at DESC";
-$result = mysqli_query($conn, $query);
-$applications = [];
-while ($row = mysqli_fetch_assoc($result)) {
-    $applications[] = $row;
-}
+          ORDER BY h.created_at DESC
+          LIMIT ? OFFSET ?";
+$applications = get_multiple_results($query, [$limit, $offset]);
 
 ?>
 <!DOCTYPE html>
@@ -262,6 +316,32 @@ while ($row = mysqli_fetch_assoc($result)) {
           <?php endif; ?>
         </tbody>
       </table>
+
+      <!-- [HARDENING] Pagination Footer -->
+      <?php if ($total_pages > 1): ?>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
+          <div class="text-sm text-gray-700">
+            Showing <span class="font-medium"><?php echo $offset + 1; ?></span> to <span class="font-medium"><?php echo min($offset + $limit, $total_records); ?></span> of <span class="font-medium"><?php echo $total_records; ?></span> results
+          </div>
+          <div class="flex-1 flex justify-end">
+            <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+              <a href="?page=<?php echo $page - 1; ?>" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 <?php echo ($page <= 1) ? 'pointer-events-none opacity-50' : ''; ?>">
+                <span class="sr-only">Previous</span>
+                <i class="fas fa-chevron-left"></i>
+              </a>
+              <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                <a href="?page=<?php echo $i; ?>" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium <?php echo ($page == $i) ? 'z-10 bg-orange-50 border-orange-500 text-orange-600' : 'text-gray-700 hover:bg-gray-50'; ?>">
+                  <?php echo $i; ?>
+                </a>
+              <?php endfor; ?>
+              <a href="?page=<?php echo $page + 1; ?>" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 <?php echo ($page >= $total_pages) ? 'pointer-events-none opacity-50' : ''; ?>">
+                <span class="sr-only">Next</span>
+                <i class="fas fa-chevron-right"></i>
+              </a>
+            </nav>
+          </div>
+        </div>
+      <?php endif; ?>
     </div>
 
   </main>
@@ -338,6 +418,7 @@ while ($row = mysqli_fetch_assoc($result)) {
   <div id="decisionArea" class="border-t pt-4">
     <form method="POST">
       <input type="hidden" name="application_id" id="m_app_id">
+      <input type="hidden" name="idempotency_key" value="<?= bin2hex(random_bytes(16)) ?>">
       <div class="mb-4">
         <label class="block text-sm font-medium text-gray-700 mb-2">Admin Notes</label>
         <textarea name="admin_notes" id="m_admin_notes" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-orange-500 focus:ring-orange-500 p-3 border" rows="3" placeholder="Leave a note about this decision..."></textarea>

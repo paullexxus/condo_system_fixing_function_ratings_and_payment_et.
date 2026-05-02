@@ -96,8 +96,8 @@ border-left-color: #1abc9c;
 .stat-card:nth-child(6)::before { background: linear-gradient(90deg, #1abc9c, #16a085); }
 
 .stat-card:hover {
-transform: translateY(-10px) scale(1.02);
-box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
 }
 
 .stat-number {
@@ -130,12 +130,14 @@ border: none;
 border-radius: 15px;
 box-shadow: 0 5px 20px rgba(0,0,0,0.1);
 transition: all 0.3s ease;
-margin-bottom: 25px;
+    margin-bottom: 25px;
+    will-change: transform, box-shadow;
+    backface-visibility: hidden;
 }
 
 .card:hover {
-transform: translateY(-5px);
-box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
 .card-header {
@@ -206,8 +208,7 @@ transition: all 0.3s ease;
 }
 
 .table tbody tr:hover {
-background: rgba(52, 152, 219, 0.05);
-transform: translateX(5px);
+    background: rgba(52, 152, 219, 0.08) !important;
 }
 
 .table td {

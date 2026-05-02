@@ -6,6 +6,23 @@
 
 // Check if constants are already defined to avoid warnings
 if (!defined('DB_HOST')) {
+    // Basic .env loader if file exists
+    $env_file = dirname(__DIR__) . '/.env';
+    if (file_exists($env_file)) {
+        $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        foreach ($lines as $line) {
+            if (strpos(trim($line), '#') === 0) continue;
+            list($name, $value) = explode('=', $line, 2);
+            $name = trim($name);
+            $value = trim($value);
+            if (!empty($name)) {
+                putenv("$name=$value");
+                $_ENV[$name] = $value;
+            }
+        }
+    }
+    
+    // Database Configuration
     define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
 }
 
@@ -140,22 +157,24 @@ if (!defined('SMTP_PORT')) {
     define('SMTP_PORT', getenv('SMTP_PORT') ?: 587);
 }
 if (!defined('SMTP_USER')) {
-     // Prefer environment variable for SMTP username to avoid storing secrets in repo
-     define('SMTP_USER', getenv('SMTP_USER') ?: 'your-email@gmail.com');
+     // Prefer environment variable for SMTP username
+     define('SMTP_USER', getenv('SMTP_USERNAME') ?: 'officialbookitmanager@gmail.com');
 }
 if (!defined('SMTP_PASS')) {
      // Prefer environment variable for SMTP password (use App Password for Gmail)
-     define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
+     define('SMTP_PASS', getenv('SMTP_PASSWORD') ?: 'nddefzlrysdjowju');
 }
+
 if (!defined('SMTP_SECURE')) {
     define('SMTP_SECURE', getenv('SMTP_SECURE') ?: 'tls'); // 'tls' or 'ssl'
 }
 if (!defined('SMTP_FROM_EMAIL')) {
-    define('SMTP_FROM_EMAIL', getenv('SMTP_FROM_EMAIL') ?: 'no-reply@bookit.com');
+    define('SMTP_FROM_EMAIL', getenv('SMTP_FROM_EMAIL') ?: 'officialbookitmanager@gmail.com');
 }
 if (!defined('SMTP_FROM_NAME')) {
     define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') ?: 'BookIT');
 }
+
 
 if (!defined('SMS_NOTIFICATIONS_ENABLED')) {
     define('SMS_NOTIFICATIONS_ENABLED', false);

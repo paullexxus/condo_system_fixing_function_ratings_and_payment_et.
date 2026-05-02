@@ -3,7 +3,16 @@ $(document).ready(function() {
     $('#branchesTable').DataTable({
         dom: 'Bfrtip',
         buttons: [
-            'copy', 'csv', 'excel', 'pdf', 'print'
+            'copy', 
+            'csv', 
+            'excel', 
+            'pdf', 
+            {
+                extend: 'print',
+                exportOptions: {
+                    columns: ':not(:last-child)'
+                }
+            }
         ],
         responsive: true
     });
@@ -75,7 +84,7 @@ function confirmDelete(branchId, branchName) {
 // Export Functions
 function exportBranches(format) {
     if (format === 'pdf') {
-        window.print();
+        $('.buttons-print').click();
     } else if (format === 'csv') {
         $('.buttons-csv').click();
     }

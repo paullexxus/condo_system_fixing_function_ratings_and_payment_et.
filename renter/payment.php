@@ -132,8 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['process_payment'])) {
         $paymentId = processPayment($reservationId, $amenityBookingId, $_SESSION['user_id'], $totalRequired, $paymentMethod, $transactionReference, 'pending', $paymentProofPath);
         
         if ($paymentId) {
-            header('Location: my_bookings.php?payment_success=true&reservation_id=' . ($reservationId ?? $amenityBookingId));
-            exit;
+            $payment_success_flag = true;
         } else {
             $error = "Failed to process payment. Possibly already under review.";
         }
@@ -212,16 +211,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['process_payment'])) {
                     </a>
                 </div>
             <?php else: ?>
-                <!-- Payment Header -->
-                <div class="payment-card">
-                    <h3><i class="fas fa-credit-card"></i> Secure Payment</h3>
-                    <p class="mb-0">Complete your payment to confirm your booking</p>
-                    <?php if ($reservation && $reservation['status'] === 'pending' && !empty($reservation['hold_expiry'])): ?>
-                        <div class="mt-2 text-warning fw-bold">
-                            <i class="fas fa-clock"></i> Hold expires in: <span id="payment-timer" data-expires="<?php echo $reservation['hold_expiry']; ?>">--:--</span>
+                <!-- Trust Badges Header -->
+                <div class="card border-0 shadow-sm mb-4" style="border-radius: 1rem;">
+                    <div class="card-body p-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+                        <div>
+                            <h3 class="fw-bold mb-1"><i class="fas fa-lock text-success me-2"></i> Secure Checkout</h3>
+                            <p class="text-muted mb-0">Complete your payment securely to confirm your reservation.</p>
                         </div>
-                    <?php endif; ?>
+                        <div class="d-flex gap-3 mt-3 mt-md-0 opacity-75">
+                            <i class="fab fa-cc-visa fa-2x text-secondary"></i>
+                            <i class="fab fa-cc-mastercard fa-2x text-secondary"></i>
+                            <i class="fab fa-cc-paypal fa-2x text-secondary"></i>
+                        </div>
+                    </div>
                 </div>
+
+                <?php if ($reservation && $reservation['status'] === 'pending' && !empty($reservation['hold_expiry'])): ?>
+                    <div class="alert alert-warning border-0 shadow-sm fw-bold d-flex align-items-center" style="border-radius: 1rem;">
+                        <i class="fas fa-clock fa-2x me-3"></i>
+                        <div>
+                            <div class="fs-5">Hold expires in: <span id="payment-timer" class="text-danger" data-expires="<?php echo $reservation['hold_expiry']; ?>">--:--</span></div>
+                            <small class="fw-normal">Please complete your payment before the timer runs out to keep your reservation.</small>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Messages -->
                 <?php if ($message): ?>
@@ -262,6 +275,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['process_payment'])) {
                                     
                                     <!-- Payment Choice Removed, Full Payment Default enforced -->
                                     <input type="hidden" name="payment_plan" value="full">
+                                    <input type="hidden" name="process_payment" value="1">
                                     <input type="hidden" name="amount" id="paymentAmountInput" value="<?php echo $totalToPay; ?>">
                                     <input type="hidden" name="is_partial" id="isPartialInput" value="0">
                                     
@@ -383,10 +397,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['process_payment'])) {
                                 </div>
                             <?php endif; ?>
                             
-                            <div class="mt-3">
-                                <small class="text-muted">
-                                    <i class="fas fa-shield-alt"></i> Your payment is secured with SSL encryption
-                                </small>
+                            <div class="mt-4">
+                                <div class="p-3 bg-light rounded-3 border mb-3">
+                                    <h6 class="fw-bold text-dark"><i class="fas fa-shield-alt text-success me-2"></i> Secure Payment</h6>
+                                    <p class="small text-muted mb-0">Your payment information is encrypted. We do not store your full card or wallet details.</p>
+                                </div>
+                                
+                                <div class="p-3 bg-light rounded-3 border mb-3">
+                                    <h6 class="fw-bold text-dark"><i class="fas fa-undo text-primary me-2"></i> Cancellation Policy</h6>
+                                    <p class="small text-muted mb-0">Free cancellation within 48 hours of booking. After that, the security deposit becomes non-refundable. <a href="#" class="text-decoration-none">Read policy</a></p>
+                                </div>
+
+                                <div class="p-3 bg-light rounded-3 border">
+                                    <h6 class="fw-bold text-dark"><i class="fas fa-comment-dots text-info me-2"></i> Message the Host</h6>
+                                    <p class="small text-muted mb-0">Have special requests? You can message your host immediately after booking confirmation.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -396,6 +421,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['process_payment'])) {
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../assets/js/renter/payment.js"></script>
+    <?php if (isset($payment_success_flag) && $payment_success_flag): ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Payment Submitted!',
+                html: 'Your payment proof has been successfully uploaded and is now under review.<br>You will be redirected shortly.',
+                showConfirmButton: true,
+                confirmButtonText: 'Return to Home',
+                confirmButtonColor: '#0d6efd',
+                allowOutsideClick: false,
+                timer: 5000,
+                timerProgressBar: true
+            }).then((result) => {
+                window.location.href = '../public/index.php';
+            });
+        });
+    </script>
+    <?php endif; ?>
 </body>
 </html>

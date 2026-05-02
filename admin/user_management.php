@@ -14,59 +14,57 @@ if (isset($_SESSION['message'])) {
 }
 
 // ==================== LOAD USERS WITH COMPREHENSIVE DATA ====================
-$users = [];
 try {
-    // Search and filter parameters
+    // [HARDENING] Search & Filtering logic
     $q = isset($_GET['q']) ? trim($_GET['q']) : '';
-    $role_filter = isset($_GET['role']) ? $_GET['role'] : 'all';
-    $status_filter = isset($_GET['status']) ? $_GET['status'] : 'all';
-    
+    $role_filter = isset($_GET['role']) ? $_GET['role'] : '';
+    $status_filter = isset($_GET['status']) ? $_GET['status'] : '';
+
     $where = "WHERE 1=1";
     $params = [];
-    
-    if ($q !== '') {
+
+    if ($q) {
         $where .= " AND (u.full_name LIKE ? OR u.email LIKE ? OR u.phone LIKE ?)";
-        $search_term = "%$q%";
-        array_push($params, $search_term, $search_term, $search_term);
+        $search_param = "%$q%";
+        $params[] = $search_param;
+        $params[] = $search_param;
+        $params[] = $search_param;
     }
-    
-    if ($role_filter !== 'all') {
+
+    if ($role_filter && $role_filter !== 'all') {
         $where .= " AND u.role = ?";
         $params[] = $role_filter;
     }
-    
-    if ($status_filter !== 'all') {
+
+    if ($status_filter && $status_filter !== 'all') {
+        $is_active = ($status_filter === 'active') ? 1 : 0;
         $where .= " AND u.is_active = ?";
-        $params[] = ($status_filter === 'active') ? 1 : 0;
+        $params[] = $is_active;
     }
 
-    // Exclude users with pending host applications
-    $where .= " AND u.user_id NOT IN (SELECT user_id FROM host_applications WHERE status = 'pending')";
+    // [HARDENING] Server-side Pagination
+    $page = max(1, (int)($_GET['page'] ?? 1));
+    $limit = 10;
+    $offset = ($page - 1) * $limit;
 
-    // FIXED SQL QUERY - removed problematic joins
+    // 1. Get Total Count for Pagination (prepared for filtering)
+    $count_sql = "SELECT COUNT(*) as total FROM users u $where";
+    $count_res = get_single_result($count_sql, $params);
+    $total_records = $count_res['total'] ?? 0;
+    $total_pages = ceil($total_records / $limit);
+
+    // 2. Fetch Paginated Users with Comprehensive Data
     $sql = "SELECT u.*, 
                    b.branch_name,
-                   COUNT(DISTINCT r.reservation_id) AS total_reservations,
-                   COUNT(DISTINCT CASE WHEN r.status = 'completed' THEN r.reservation_id END) AS completed_reservations,
-                   COUNT(DISTINCT CASE WHEN r.status = 'cancelled' THEN r.reservation_id END) AS cancelled_reservations,
-                   COALESCE(SUM(CASE WHEN r.status IN ('completed', 'confirmed') THEN r.total_amount ELSE 0 END), 0) AS total_revenue
+                   (SELECT COUNT(*) FROM reservations WHERE user_id = u.user_id) AS total_reservations
             FROM users u
             LEFT JOIN branches b ON u.branch_id = b.branch_id
-            LEFT JOIN reservations r ON u.user_id = r.user_id
             $where
-            GROUP BY u.user_id
-            ORDER BY u.created_at DESC";
+            ORDER BY u.created_at DESC
+            LIMIT ? OFFSET ?";
 
-    if (!empty($params)) {
-        $users = get_multiple_results($sql, $params);
-    } else {
-        $result = $conn->query($sql);
-        if ($result) {
-            while ($row = $result->fetch_assoc()) {
-                $users[] = $row;
-            }
-        }
-    }
+    $page_params = array_merge($params, [$limit, $offset]);
+    $users = get_multiple_results($sql, $page_params);
 
     // Get units count separately for host
     $units_count = [];
@@ -128,6 +126,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_user'])) {
             }
             
             $_SESSION['message'] = "User added successfully!";
+            
+            // [HARDENING] Audit Log
+            logAudit([
+                'user_id' => $_SESSION['user_id'],
+                'action' => 'USER_CREATE',
+                'target_id' => $new_user_id,
+                'metadata' => ['full_name' => $full_name, 'role' => $role]
+            ]);
+
             header("Location: user_management.php");
             exit;
         } else {
@@ -168,14 +175,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_user'])) {
                 $is_active = ($status === 'active') ? 1 : 0;
                 
                 if (execute_query($sql, [$full_name, $email, $role, $phone, $branch_id, $is_active, $user_id])) {
-                    // Verify at least one row was updated
-                    $updated = get_single_result("SELECT user_id FROM users WHERE user_id = ? AND role = ?", [$user_id, $role]);
-                    if ($updated) {
-                        $_SESSION['message'] = "User updated successfully!";
-                        header("Location: user_management.php");
-                        exit;
-                    }
-                    $error = "Update may not have applied. Please refresh and try again.";
+                    // [HARDENING] Audit Log
+                    logAudit([
+                        'user_id' => $_SESSION['user_id'],
+                        'action' => 'USER_UPDATE',
+                        'target_id' => $user_id,
+                        'metadata' => ['role' => $role, 'is_active' => $is_active]
+                    ]);
+                    
+                    $_SESSION['message'] = "User updated successfully!";
+                    header("Location: user_management.php");
+                    exit;
                 } else {
                     $error = "Failed to update user!";
                 }
@@ -190,6 +200,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete_user'])) {
     
     $sql = "UPDATE users SET is_active = 0 WHERE user_id = ?";
     if (execute_query($sql, [$user_id])) {
+        // [HARDENING] Audit Log
+        logAudit([
+            'user_id' => $_SESSION['user_id'],
+            'action' => 'USER_DEACTIVATE',
+            'target_id' => $user_id
+        ]);
         $_SESSION['message'] = "User deactivated successfully!";
         header("Location: user_management.php");
         exit;
@@ -210,6 +226,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['suspend_user'])) {
     
     $sql = "UPDATE users SET is_active = 0 WHERE user_id = ?";
     if (execute_query($sql, [$user_id])) {
+        // [HARDENING] Audit Log
+        logAudit([
+            'user_id' => $_SESSION['user_id'],
+            'action' => 'USER_SUSPEND',
+            'target_id' => $user_id
+        ]);
         $_SESSION['message'] = "User suspended successfully!";
         header("Location: user_management.php");
         exit();
@@ -224,6 +246,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['activate_user'])) {
     
     $sql = "UPDATE users SET is_active = 1 WHERE user_id = ?";
     if (execute_query($sql, [$user_id])) {
+        // [HARDENING] Audit Log
+        logAudit([
+            'user_id' => $_SESSION['user_id'],
+            'action' => 'USER_ACTIVATE',
+            'target_id' => $user_id
+        ]);
         $_SESSION['message'] = "User activated successfully!";
         header("Location: user_management.php");
         exit();
@@ -428,7 +456,7 @@ try {
         <div class="table-header">
             <div class="table-title">User Details</div>
             <div class="table-info">
-                Showing <?= count($users) ?> user(s)
+                Showing <?php echo $offset + 1; ?> to <?php echo min($offset + $limit, $total_records); ?> of <?php echo $total_records; ?> user(s)
             </div>
         </div>
         <table id="usersTable" class="display table table-striped">
@@ -522,8 +550,37 @@ try {
                     </td>
                 </tr>
                 <?php endforeach; ?>
+                <?php if (empty($users)): ?>
+                    <tr>
+                        <td colspan="10" class="text-center py-5">
+                            <i class="fas fa-user-slash text-muted mb-3" style="font-size: 3rem;"></i>
+                            <p class="text-muted">No users found matching your filters.</p>
+                        </td>
+                    </tr>
+                <?php endif; ?>
             </tbody>
         </table>
+
+        <!-- [HARDENING] Pagination Controls -->
+        <?php if ($total_pages > 1): ?>
+            <div class="pagination-footer d-flex justify-content-between align-items-center p-3 border-top">
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                            <a class="page-link" href="?page=<?php echo $page - 1; ?>&q=<?php echo urlencode($q); ?>&role=<?php echo urlencode($role_filter); ?>&status=<?php echo urlencode($status_filter); ?>">Previous</a>
+                        </li>
+                        <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                            <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $i; ?>&q=<?php echo urlencode($q); ?>&role=<?php echo urlencode($role_filter); ?>&status=<?php echo urlencode($status_filter); ?>"><?php echo $i; ?></a>
+                            </li>
+                        <?php endfor; ?>
+                        <li class="page-item <?php echo ($page >= $total_pages) ? 'disabled' : ''; ?>">
+                            <a class="page-link" href="?page=<?php echo $page + 1; ?>&q=<?php echo urlencode($q); ?>&role=<?php echo urlencode($role_filter); ?>&status=<?php echo urlencode($status_filter); ?>">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        <?php endif; ?>
     </div>
 </main>
     </div>

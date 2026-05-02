@@ -19,14 +19,16 @@ header('Content-Type: application/json');
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
-// Start session
-session_start();
+// Define that this is an API request so session.php knows not to redirect
+$_SERVER['HTTP_X_REQUESTED_WITH'] = 'XMLHttpRequest';
 
-// Include database connection
-require_once '../../../config/db.php';
-require_once '../../../includes/auth.php';
+// Include session which handles session_start, security, and authentication
+require_once __DIR__ . '/../../../includes/session.php';
+require_once __DIR__ . '/../../../config/db.php';
+require_once __DIR__ . '/../../../includes/auth.php';
+require_once __DIR__ . '/../../../includes/functions.php';
 
-// Check if user is authenticated
+// Check if user is authenticated (redundant but safe)
 if (!isset($_SESSION['user_id'])) {
     http_response_code(401);
     echo json_encode(['success' => false, 'message' => 'Unauthorized: Please login first']);
@@ -42,6 +44,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Get JSON data
 $input = json_decode(file_get_contents('php://input'), true);
+
+// [HARDENING] Idempotency Check
+$idempotency_key = $input['idempotency_key'] ?? null;
+if ($idempotency_key) {
+    checkIdempotency($idempotency_key, 'amenity_save');
+}
 
 // Validate input
 $amenity_name = isset($input['amenity_name']) ? trim($input['amenity_name']) : '';
@@ -66,8 +74,9 @@ if (strlen($amenity_name) > 100) {
     $errors[] = 'Amenity name must not exceed 100 characters';
 }
 
-if ($hourly_rate < 0) {
-    $errors[] = 'Hourly rate must be greater than or equal to 0';
+// [HARDENING] Price Validation (> 0)
+if ($hourly_rate <= 0) {
+    $errors[] = 'Hourly rate must be greater than 0';
 }
 
 if ($branch_id <= 0) {
@@ -118,8 +127,14 @@ if ($_SESSION['role'] !== 'admin' && $branch['host_id'] != $_SESSION['user_id'])
     exit;
 }
 
-// Insert amenity into database
-$insert_query = "INSERT INTO amenities (branch_id, amenity_name, description, hourly_rate, max_capacity, is_available) 
+$fee_type = isset($input['fee_type']) ? trim($input['fee_type']) : 'hourly';
+if (!in_array($fee_type, ['hourly', 'daily'])) $fee_type = 'hourly';
+
+// The database schema uses 'name', 'price', 'is_paid', 'unit_id', 'fee_type'
+$is_paid = ($hourly_rate > 0) ? 1 : 0;
+$unit_id = null; // Map branch_id to null since the table doesn't support branch-level amenities directly, only unit-level or global.
+
+$insert_query = "INSERT INTO amenities (name, description, is_paid, price, fee_type, unit_id) 
                  VALUES (?, ?, ?, ?, ?, ?)";
 
 $insert_stmt = $conn->prepare($insert_query);
@@ -130,7 +145,7 @@ if (!$insert_stmt) {
     exit;
 }
 
-$insert_stmt->bind_param('issdi', $branch_id, $amenity_name, $description, $hourly_rate, $max_capacity, $is_available);
+$insert_stmt->bind_param('ssidsi', $amenity_name, $description, $is_paid, $hourly_rate, $fee_type, $unit_id);
 
 if ($insert_stmt->execute()) {
     $amenity_id = $insert_stmt->insert_id;

@@ -179,27 +179,24 @@ $subtotal += $addons_total;
 $promo_id = null;
 $discount = 0.0;
 if ($promo_code !== '') {
-    $promo = get_single_result("
-        SELECT p.*, u.role as creator_role 
-        FROM promos p 
-        LEFT JOIN users u ON p.created_by = u.user_id 
-        WHERE p.code = ? AND p.is_active = 1 LIMIT 1
-    ", [$promo_code]);
+    $promo = get_single_result("SELECT * FROM promos WHERE code = ? AND is_active = 1 LIMIT 1", [$promo_code]);
     if (!$promo) {
         $_SESSION['error_message'] = 'Invalid promo code.';
         header('Location: unit_detail.php?unit_id=' . $unit_id);
         exit;
     }
 
-    if (isset($promo['creator_role']) && in_array($promo['creator_role'], ['host', 'manager'])) {
-        if (!isset($unit['host_id']) || (int) $promo['created_by'] !== (int) $unit['host_id']) {
-            $_SESSION['error_message'] = 'This promo code is not valid for this unit.';
-            header('Location: unit_detail.php?unit_id=' . $unit_id);
-            exit;
-        }
+    $valid = true;
+    if ($promo['scope'] === 'host' && (int)$promo['host_id'] !== (int)$unit['host_id']) $valid = false;
+    if ($promo['scope'] === 'branch' && (int)$promo['branch_id'] !== (int)$unit['branch_id']) $valid = false;
+
+    if (!$valid) {
+        $_SESSION['error_message'] = 'This promo code is not valid for this unit.';
+        header('Location: unit_detail.php?unit_id=' . $unit_id);
+        exit;
     }
 
-    if (!empty($promo['expires_at']) && strtotime($promo['expires_at']) < time()) {
+    if (!empty($promo['valid_until']) && strtotime($promo['valid_until']) < time()) {
         $_SESSION['error_message'] = 'Promo code is expired.';
         header('Location: unit_detail.php?unit_id=' . $unit_id);
         exit;
@@ -209,6 +206,12 @@ if ($promo_code !== '') {
         header('Location: unit_detail.php?unit_id=' . $unit_id);
         exit;
     }
+    if ($subtotal < (float)$promo['min_booking_amount']) {
+        $_SESSION['error_message'] = 'Minimum booking amount not met for this promo code.';
+        header('Location: unit_detail.php?unit_id=' . $unit_id);
+        exit;
+    }
+
     $promo_id = (int) $promo['promo_id'];
     $type = $promo['type'];
     $value = (float) $promo['value'];
@@ -216,6 +219,9 @@ if ($promo_code !== '') {
         $discount = $subtotal * ($value / 100.0);
     } else {
         $discount = $value;
+    }
+    if (!empty($promo['max_discount'])) {
+        $discount = min($discount, (float)$promo['max_discount']);
     }
     $discount = min(max(0.0, $discount), $subtotal);
 }
@@ -226,9 +232,12 @@ $total = ($subtotal - $discount);
 try {
     $conn->begin_transaction();
 
+    // Generate unique reference number
+    $reference_number = 'BK-' . strtoupper(bin2hex(random_bytes(4)));
+
     $ok = execute_query(
-        "INSERT INTO bookings (user_id, unit_id, branch_id, check_in_date, check_out_date, nights, base_nightly_rate, subtotal, discount_amount, total_amount, promo_id, promo_code, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
+        "INSERT INTO bookings (user_id, unit_id, branch_id, check_in_date, check_out_date, nights, base_nightly_rate, subtotal, discount_amount, total_amount, promo_id, promo_code, reference_number, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
         [
             $user_id,
             $unit_id,
@@ -241,7 +250,8 @@ try {
             $discount,
             $total,
             $promo_id,
-            $promo_code !== '' ? $promo_code : null
+            $promo_code !== '' ? $promo_code : null,
+            $reference_number
         ]
     );
     if (!$ok) {

@@ -199,7 +199,7 @@ include '../templates/host_layout_header.php';
                     <?php else: ?>
                         <button class="btn btn-light rounded-pill w-100 border text-muted" disabled><?php echo ucfirst($st); ?></button>
                     <?php endif; ?>
-                    <a href="messaging.php?user=<?php echo $res['user_id']; ?>" class="btn glass-panel border rounded-circle flex-shrink-0" style="width: 38px; height: 38px; padding: 7px;"><i class="fas fa-envelope text-primary"></i></a>
+                    <a href="messages.php?user=<?php echo $res['user_id']; ?>" class="btn glass-panel border rounded-circle flex-shrink-0" style="width: 38px; height: 38px; padding: 7px;"><i class="fas fa-envelope text-primary"></i></a>
                 </div>
             </div>
         </div>

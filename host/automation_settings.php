@@ -33,7 +33,7 @@ $host_id = $_SESSION['user_id'];
         <div class="container-fluid">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="mb-1"><i class="fas fa-robot text-primary me-2"></i>Automation Settings</h2>
+                <h2 class="mb-1 fw-bold text-dark"><i class="fas fa-robot text-primary me-2"></i>Automation Settings</h2>
                 <p class="text-muted mb-0">Manage reusable message templates and automated triggers.</p>
             </div>
             <div>
@@ -165,27 +165,32 @@ $host_id = $_SESSION['user_id'];
 
         let html = '';
         templatesData.forEach(t => {
-            const badgeColor = t.trigger_event === 'manual_send' ? 'secondary' : 'success';
+            const isManual = t.trigger_event === 'manual_send';
+            const badgeClass = isManual ? 'bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25' : 'bg-success bg-opacity-10 text-success border border-success border-opacity-25';
+            const iconClass = isManual ? 'fa-hand-pointer' : 'fa-bolt';
             
             html += `
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-3">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <div>
-                                    <h5 class="card-title fw-bold mb-1">${escapeHtml(t.title)}</h5>
-                                    <span class="badge bg-light text-dark border me-2">${t.category.replace('_', ' ').toUpperCase()}</span>
-                                    <span class="badge bg-${badgeColor}"><i class="fas ${t.trigger_event === 'manual_send' ? 'fa-hand-pointer' : 'fa-bolt'}"></i> ${t.trigger_event.replace(/_/g, ' ')}</span>
-                                </div>
-                                <div class="dropdown">
-                                    <button class="btn btn-light btn-sm rounded-circle" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
-                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-                                        <li><a class="dropdown-item" href="#" onclick="openTemplateModal(${t.template_id})"><i class="fas fa-edit me-2 text-primary"></i> Edit</a></li>
-                                        <li><a class="dropdown-item text-danger" href="#" onclick="deleteTemplate(${t.template_id})"><i class="fas fa-trash me-2"></i> Delete</a></li>
-                                    </ul>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-modern h-100 border-0 shadow-sm p-4 d-flex flex-column hover-lift transition-all" style="border-radius: 16px; background: #ffffff;">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="pe-3">
+                                <h5 class="fw-bold mb-2 text-truncate" style="color: #1e293b; font-size: 1.1rem;" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</h5>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge bg-light text-dark border shadow-none" style="font-weight: 600; font-size: 0.7rem;">${t.category.replace('_', ' ').toUpperCase()}</span>
+                                    <span class="badge ${badgeClass} shadow-none" style="font-weight: 600; font-size: 0.7rem;"><i class="fas ${iconClass} me-1"></i> ${t.trigger_event.replace(/_/g, ' ')}</span>
                                 </div>
                             </div>
-                            <p class="card-text text-muted small" style="white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;">${escapeHtml(t.message)}</p>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-light rounded-circle shadow-sm border" data-bs-toggle="dropdown" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-ellipsis-v text-muted"></i></button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
+                                    <li><a class="dropdown-item fw-medium py-2" href="#" onclick="openTemplateModal(${t.template_id})"><i class="fas fa-edit me-2 text-primary"></i> Edit Template</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item fw-medium text-danger py-2" href="#" onclick="deleteTemplate(${t.template_id})"><i class="fas fa-trash-alt me-2"></i> Delete</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-3 border-top border-light">
+                            <p class="mb-0" style="color: #475569; font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;">${escapeHtml(t.message)}</p>
                         </div>
                     </div>
                 </div>

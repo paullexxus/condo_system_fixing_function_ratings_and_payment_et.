@@ -18,6 +18,9 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
 <script src="<?php echo SITE_URL; ?>/assets/js/map.js?v=<?php echo time(); ?>"></script>
 
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <!-- 3. Dashboard Interactivity -->
 <script>
     // Universal Dashboard Functionality

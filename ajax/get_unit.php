@@ -31,4 +31,7 @@ if (!$unit) {
 $amenity_rows = get_multiple_results("SELECT amenity_id FROM unit_amenities WHERE unit_id = ?", [$unit_id]);
 $unit['amenity_ids'] = array_map('intval', array_column($amenity_rows, 'amenity_id'));
 
+// Fetch unit images (Hardening Phase)
+$unit['images'] = get_multiple_results("SELECT image_id, image_path, is_primary FROM unit_images WHERE unit_id = ? ORDER BY is_primary DESC, created_at DESC", [$unit_id]);
+
 echo json_encode(['success' => true, 'unit' => $unit]);

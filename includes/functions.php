@@ -222,13 +222,12 @@ function time_ago($timestamp) {
      * @return bool - True if first time (valid), False if duplicate
      */
     function isIdempotent($key, $action) {
-        if (empty($key)) return true; // Fallback if key missing (less secure)
+        if (empty($key)) return true; // Fallback if key missing
         
         global $conn;
         $user_id = isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : 0;
         
-        // 1. Generate Payload Hash (Phase 1.1 Refinement)
-        // Detect payload only for state-changing methods
+        // 1. Generate Payload Hash (Tamper protection)
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $payload_hash = null;
         if (in_array($method, ['POST', 'PUT', 'DELETE'])) {
@@ -236,17 +235,17 @@ function time_ago($timestamp) {
             $payload_hash = hash('sha256', $payload_data);
         }
 
-        // Use transaction to ensure safe check-and-insert
         $conn->begin_transaction();
         try {
-            $sql = "SELECT id, payload_hash FROM idempotency_keys WHERE key_id = ? AND action = ? AND expires_at > NOW() FOR UPDATE";
-            $existing = get_single_result($sql, [$key, $action]);
+            $existing = get_single_result(
+                "SELECT id, payload_hash FROM idempotency_keys WHERE key_id = ? AND action = ? AND expires_at > NOW() FOR UPDATE",
+                [$key, $action]
+            );
             
             if ($existing) {
-                // Validate payload integrity (tamper protection)
                 if ($payload_hash !== null && $existing['payload_hash'] !== $payload_hash) {
                     $conn->rollback();
-                    logSystemError("IDEMPOTENCY TAMPER DETECTED: Key $key reused with different payload.", ['key' => $key, 'action' => $action], 'high');
+                    logSystemError("IDEMPOTENCY TAMPER: Key $key reused with different payload.", ['key' => $key, 'action' => $action], 'high');
                     return false;
                 }
                 $conn->rollback();
@@ -254,12 +253,26 @@ function time_ago($timestamp) {
             }
             
             $expires = date('Y-m-d H:i:s', time() + 600); // 10 minute expiry
-            execute_query("INSERT INTO idempotency_keys (key_id, user_id, action, payload_hash, expires_at) VALUES (?, ?, ?, ?, ?)", [$key, $user_id, $action, $payload_hash, $expires]);
+            execute_query(
+                "INSERT INTO idempotency_keys (key_id, user_id, action, payload_hash, expires_at) VALUES (?, ?, ?, ?, ?)",
+                [$key, $user_id, $action, $payload_hash, $expires]
+            );
             $conn->commit();
             return true;
         } catch (Exception $e) {
             $conn->rollback();
             return false;
+        }
+    }
+
+    /**
+     * Standard block for idempotency checks
+     */
+    function checkIdempotency($key, $action) {
+        if (!isIdempotent($key, $action)) {
+            http_response_code(409); // Conflict
+            echo json_encode(['success' => false, 'message' => 'Duplicate request detected. Action already processed.']);
+            exit;
         }
     }
 
@@ -309,11 +322,44 @@ function time_ago($timestamp) {
         execute_query($sql, [$user_id, $message, $context_str, $ip, $ua, $severity]);
     }
 
-    function logAudit($userId, $actionType, $entityType, $entityId, $details, $fromStatus = null, $toStatus = null) {
-        // Enforce INSERT-only via logic (prevent update/delete calls to this table)
-        $sql = "INSERT INTO audit_logs (user_id, action_type, entity_type, entity_id, details, from_status, to_status) 
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
-        return execute_query($sql, [$userId, $actionType, $entityType, $entityId, $details, $fromStatus, $toStatus]);
+    function logAudit($dataOrUserId, $actionType = null, $entityType = null, $entityId = null, $details = null, $fromStatus = null, $toStatus = null, $metadata = null) {
+        if (is_array($dataOrUserId) && func_num_args() === 1) {
+            $d = $dataOrUserId;
+            $userId = $d['user_id'] ?? null;
+            $actionType = $d['action'] ?? $d['action_type'] ?? null;
+            $entityType = $d['entity_type'] ?? null;
+            $entityId = $d['target_id'] ?? $d['entity_id'] ?? null;
+            $details = $d['details'] ?? '';
+            $fromStatus = $d['from_status'] ?? null;
+            $toStatus = $d['to_status'] ?? null;
+            $metadata = $d['metadata'] ?? null;
+        } else {
+            $userId = $dataOrUserId;
+        }
+
+        $metaJson = $metadata ? (is_array($metadata) ? json_encode($metadata) : $metadata) : null;
+        $sql = "INSERT INTO audit_logs (user_id, action_type, entity_type, entity_id, details, from_status, to_status, metadata) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        return execute_query($sql, [$userId, $actionType, $entityType, $entityId, $details, $fromStatus, $toStatus, $metaJson]);
+    }
+
+    /**
+     * System Caching Helper
+     * Used for heavy dashboard stats and expensive counts.
+     */
+    function get_system_cache($key) {
+        $now = date('Y-m-d H:i:s');
+        $row = get_single_result("SELECT cache_value FROM system_cache WHERE cache_key = ? AND expires_at > ?", [$key, $now]);
+        return $row ? json_decode($row['cache_value'], true) : null;
+    }
+
+    function set_system_cache($key, $value, $ttl_seconds = 3600) {
+        $expires = date('Y-m-d H:i:s', time() + $ttl_seconds);
+        $valJson = json_encode($value);
+        $sql = "INSERT INTO system_cache (cache_key, cache_value, expires_at) 
+                VALUES (?, ?, ?) 
+                ON DUPLICATE KEY UPDATE cache_value = VALUES(cache_value), expires_at = VALUES(expires_at)";
+        return execute_query($sql, [$key, $valJson, $expires]);
     }
 
     /**
@@ -718,9 +764,9 @@ function time_ago($timestamp) {
             }
             
             // LAYER 3: Insert reservation within transaction
-            $sql = "INSERT INTO reservations (user_id, unit_id, branch_id, check_in_date, check_out_date, total_amount, security_deposit, special_requests, num_adults, num_children, status, payment_status, hold_expiry, created_at) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', DATE_ADD(NOW(), INTERVAL 10 MINUTE), NOW())";
-            $insertOk = execute_query($sql, [$user_id, $unit_id, $branch_id, $check_in_date, $check_out_date, $total_amount, $security_deposit, $special_requests, $num_adults, $num_children]);
+            $sql = "INSERT INTO reservations (user_id, unit_id, branch_id, check_in_date, check_out_date, total_amount, security_deposit, special_requests, status, payment_status, hold_expiry, created_at) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', DATE_ADD(NOW(), INTERVAL 10 MINUTE), NOW())";
+            $insertOk = execute_query($sql, [$user_id, $unit_id, $branch_id, $check_in_date, $check_out_date, $total_amount, $security_deposit, $special_requests]);
             
             if ($insertOk) {
                 $reservation_id = $conn->insert_id;
@@ -808,6 +854,27 @@ function time_ago($timestamp) {
                 'system'
             );
             
+            // Send Email to Renter
+            $renter = get_single_result("SELECT email, full_name FROM users WHERE user_id = ?", [$reservation['user_id']]);
+            if ($renter && !empty($renter['email'])) {
+                @include_once __DIR__ . '/email_integration.php';
+                $unit = get_single_result("SELECT unit_name, unit_number FROM units WHERE unit_id = ?", [$reservation['unit_id']]);
+                $unit_str = $unit ? (($unit['unit_number'] ? $unit['unit_number'] . ' - ' : '') . $unit['unit_name']) : 'Unit';
+                
+                $login_url = defined('SITE_URL') ? SITE_URL . '/public/login.php' : 'http://localhost/BookIT/public/login.php';
+                $subj = "Booking Approved! (#$reservation_id)";
+                $msg = "<h3>Hello " . htmlspecialchars($renter['full_name']) . ",</h3>
+                        <p>Great news! Your booking for <strong>" . htmlspecialchars($unit_str) . "</strong> has been approved by the host.</p>
+                        <p>Please log in to your account and proceed with the payment to confirm your reservation.</p>
+                        <br>
+                        <a href='$login_url' style='display:inline-block; padding:12px 24px; background-color:#16a34a; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:bold; font-family:sans-serif;'>Pay & Confirm Booking</a>
+                        <br><br>";
+                        
+                if (class_exists('BookIT_EmailService')) {
+                    BookIT_EmailService::sendEmail($renter['email'], $subj, $msg, $renter['full_name'], $reservation['user_id'], 'booking');
+                }
+            }
+            
             return true;
         }
         
@@ -848,6 +915,28 @@ function time_ago($timestamp) {
                 'booking',
                 'system'
             );
+            
+            // Send Email to Renter
+            $renter = get_single_result("SELECT email, full_name FROM users WHERE user_id = ?", [$reservation['user_id']]);
+            if ($renter && !empty($renter['email'])) {
+                @include_once __DIR__ . '/email_integration.php';
+                $unit = get_single_result("SELECT unit_name, unit_number FROM units WHERE unit_id = ?", [$reservation['unit_id']]);
+                $unit_str = $unit ? (($unit['unit_number'] ? $unit['unit_number'] . ' - ' : '') . $unit['unit_name']) : 'Unit';
+                
+                $login_url = defined('SITE_URL') ? SITE_URL . '/public/login.php' : 'http://localhost/BookIT/public/login.php';
+                $subj = "Booking Rejection Notice (#$reservation_id)";
+                $reasonHtml = !empty($reason) ? "<p style='color:#dc2626;'>Reason: " . htmlspecialchars($reason) . "</p>" : "";
+                $msg = "<h3>Hello " . htmlspecialchars($renter['full_name']) . ",</h3>
+                        <p>We're sorry, but your booking for <strong>" . htmlspecialchars($unit_str) . "</strong> has been declined by the host.</p>
+                        $reasonHtml
+                        <br>
+                        <a href='$login_url' style='display:inline-block; padding:12px 24px; background-color:#4b5563; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:bold; font-family:sans-serif;'>Explore Other Units</a>
+                        <br><br>";
+                        
+                if (class_exists('BookIT_EmailService')) {
+                    BookIT_EmailService::sendEmail($renter['email'], $subj, $msg, $renter['full_name'], $reservation['user_id'], 'booking');
+                }
+            }
             
             return true;
         }
@@ -1038,10 +1127,10 @@ function time_ago($timestamp) {
             }
         }
         
-        $sql = "INSERT INTO payments (reservation_id, amenity_booking_id, user_id, amount, payment_method, transaction_reference, payment_status, payment_proof) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO payments (reservation_id, user_id, amount, payment_method, transaction_reference, payment_status, payment_proof) 
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
         
-        if (execute_query($sql, [$reservation_id, $amenity_booking_id, $user_id, $amount, $payment_method, $transaction_reference, $payment_status, $payment_proof])) {
+        if (execute_query($sql, [$reservation_id, $user_id, $amount, $payment_method, $transaction_reference, $payment_status, $payment_proof])) {
             $payment_id = $conn->insert_id;
             
             if ($reservation_id) {
@@ -1126,12 +1215,12 @@ function time_ago($timestamp) {
      * @param string $title - notification title
      * @param string $message - notification message
      * @param string $type - notification type
-     * @param string $sent_via Legacy 5th arg (ignored); kept for backward compatibility with old call sites.
+    * @param string $source Legacy 5th arg (ignored); kept for backward compatibility with old call sites.
      * @param string|null $admin_message Optional detail shown as "Admin note" in UI (notifications.admin_message).
      * @return bool - true kung successful, false kung failed
      */
     function sendNotification($user_id, $title, $message, $type = 'system', $source = 'system', $admin_message = null, $redirect_url = null, $related_id = null, $priority = 'normal') {
-        $allowed = ['booking', 'payment', 'reminder', 'system', 'approval'];
+        $allowed = ['booking', 'payment', 'reminder', 'system', 'approval', 'unit'];
         if (!in_array($type, $allowed, true)) {
             $type = 'system';
         }
@@ -1146,9 +1235,9 @@ function time_ago($timestamp) {
             return true; 
         }
 
-        $sql = "INSERT INTO notifications (user_id, title, message, admin_message, type, source, redirect_url, related_id, priority) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        return execute_query($sql, [(int) $user_id, $title, $message, $admin_message, $type, $source, $redirect_url, $related_id, $priority]);
+        $sql = "INSERT INTO notifications (user_id, title, message, admin_message, type, redirect_url, related_id, priority) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        return execute_query($sql, [(int) $user_id, $title, $message, $admin_message, $type, $redirect_url, $related_id, $priority]);
     }
 
     /**
@@ -1614,5 +1703,33 @@ function time_ago($timestamp) {
      * Converts timestamps to human-readable format (e.g. "2 hours ago")
      */
 
-?>
 
+
+/**
+ * Recalculate Booking Total (Authoritative)
+ * Computes base price + approved paid amenities.
+ * Includes fail-safe logic to exclude unapproved or erroneous items.
+ */
+function recalculateBookingTotal($reservationId) {
+    // 1. Fetch current reservation details
+    $res = get_single_result("SELECT * FROM reservations WHERE reservation_id = ?", [$reservationId]);
+    if (!$res) return false;
+    
+    // 2. Fetch all APPROVED amenity requests
+    $approved_total = 0.0;
+    $requests = get_multiple_results("SELECT price FROM amenity_requests WHERE booking_id = ? AND status = 'approved'", [$reservationId]);
+    foreach ($requests as $req) {
+        $approved_total += (float)$req['price'];
+    }
+    
+    // 3. Compute overall total (Base Snapshot + Approved Addons + Others)
+    // Note: We use snapshots for immutability as defined in migrations
+    $new_total = (float)($res['base_amount_snapshot'] ?? 0) + 
+                 (float)($res['extra_guest_amount_snapshot'] ?? 0) + 
+                 (float)($res['platform_fee_snapshot'] ?? 0) + 
+                 $approved_total;
+    
+    // 4. Update the reservation
+    $sql = "UPDATE reservations SET total_amount = ?, amenities_amount_snapshot = ? WHERE reservation_id = ?";
+    return execute_query($sql, [$new_total, $approved_total, $reservationId]);
+}

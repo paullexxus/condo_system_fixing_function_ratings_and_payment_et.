@@ -18,3 +18,5 @@
 [2026-01-24T15:30:22+08:00] OTP_ISSUED user_id=3 email=jersonedanao2002@gmail.com role=renter ip=::1 mail_sent=1
 [2026-03-07T14:46:12+08:00] OTP_ISSUED user_id=9 email=p2235361@gmail.com role=renter ip=::1 mail_sent=1
 [2026-03-23T15:00:32+08:00] OTP_ISSUED user_id=7 email=paullexxusantonio@gmail.com role= ip=::1 mail_sent=1
+[2026-04-25T08:33:07+08:00] OTP_ISSUED user_id=1 email=admin@bookit.com role=admin ip=::1 mail_sent=1
+[2026-05-02T21:27:33+08:00] OTP_ISSUED user_id=10 email=jackieloupascual14@gmail.com role=host ip=::1 mail_sent=1

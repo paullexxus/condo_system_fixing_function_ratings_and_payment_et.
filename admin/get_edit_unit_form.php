@@ -206,7 +206,7 @@ $branches = get_multiple_results("SELECT branch_id, branch_name FROM branches WH
                 <label class="form-label">Bathrooms</label>
                 <input type="number" class="form-control" name="num_bathrooms" 
                        min="1" 
-                       value="<?= $unit['num_bathrooms'] ?? 1 ?>">
+                       value="<?= (int)($unit['num_bathrooms'] ?? 1) ?>">
             </div>
         </div>
     </div>

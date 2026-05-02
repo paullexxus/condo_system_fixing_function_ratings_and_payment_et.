@@ -6,8 +6,8 @@
 require_once dirname(__DIR__) . '/config/db.php';
 require_once dirname(__DIR__) . '/includes/functions.php';
 
-// Prepare Audit Logging
-function logAudit($action, $table, $recordId, $oldData, $newData, $userId = null) {
+// Prepare Local Audit Logging for lifecycle events
+function logLifecycleAudit($action, $table, $recordId, $oldData, $newData, $userId = null) {
     global $conn;
     // Ensure table exists first!
     $chk = $conn->query("SHOW TABLES LIKE 'audit_logs'");
@@ -39,7 +39,7 @@ try {
             execute_query("UPDATE reservations SET status = 'expired' WHERE reservation_id = ?", [$hold['reservation_id']]);
             
             // Log it
-            logAudit('booking_expired', 'reservations', $hold['reservation_id'], ['status' => 'pending'], ['status' => 'expired']);
+            logLifecycleAudit('booking_expired', 'reservations', $hold['reservation_id'], ['status' => 'pending'], ['status' => 'expired']);
             
             // Refund/zero-charge (cancel any pending payments associated)
             execute_query("UPDATE payments SET payment_status = 'failed' WHERE reservation_id = ? AND payment_status = 'pending'", [$hold['reservation_id']]);
@@ -60,7 +60,7 @@ try {
             $checkLog = get_single_result("SELECT log_id FROM audit_logs WHERE action = 'checkin_reminder' AND record_id = ?", [$booking['reservation_id']]);
             if (!$checkLog) {
                 sendNotification($booking['user_id'], 'Check-in Reminder', "Get ready! Your reservation (#{$booking['reservation_id']}) starts tomorrow. Please review your booking details.", 'booking', 'system');
-                logAudit('checkin_reminder', 'reservations', $booking['reservation_id'], null, null);
+                logLifecycleAudit('checkin_reminder', 'reservations', $booking['reservation_id'], null, null);
             }
         }
         echo "Sent " . count($tomorrowBookings) . " check-in reminders.\n";
@@ -74,10 +74,28 @@ try {
             $checkLog = get_single_result("SELECT log_id FROM audit_logs WHERE action = 'payment_reminder' AND record_id = ?", [$booking['reservation_id']]);
             if (!$checkLog) {
                 sendNotification($booking['user_id'], 'Payment Reminder', "Friendly reminder! Your reservation (#{$booking['reservation_id']}) starts in 3 days. Please settle your remaining balance prior to check-in.", 'payment', 'system');
-                logAudit('payment_reminder', 'reservations', $booking['reservation_id'], null, null);
+                logLifecycleAudit('payment_reminder', 'reservations', $booking['reservation_id'], null, null);
             }
         }
         echo "Sent " . count($paymentReminders) . " payment reminders.\n";
+    }
+
+    // 4. Auto-expire pending amenity requests (24h limit)
+    // [HARDENED REQUIREMENT]
+    $expiredRequests = get_multiple_results("
+        SELECT id, booking_id, amenity_id 
+        FROM amenity_requests 
+        WHERE status = 'pending' AND created_at < DATE_SUB(NOW(), INTERVAL 1 DAY)
+    ");
+
+    if (!empty($expiredRequests)) {
+        foreach ($expiredRequests as $req) {
+            execute_query("UPDATE amenity_requests SET status = 'rejected', decided_at = NOW() WHERE id = ?", [$req['id']]);
+            
+            // Log via the global logAudit function (added in Phase 2)
+            logAudit(null, 'amenity_auto_expired', 'amenity_request', $req['id'], "Amenity ID: {$req['amenity_id']} | Booking ID: {$req['booking_id']}", 'pending', 'rejected');
+        }
+        echo "Auto-expired " . count($expiredRequests) . " amenity requests.\n";
     }
 
     $conn->commit();

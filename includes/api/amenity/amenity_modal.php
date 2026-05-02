@@ -86,23 +86,36 @@ if ($_SESSION['role'] === 'admin') {
                 <?php endif; ?>
 
                 <!-- Hourly Rate -->
-                <div class="mb-3">
-                    <label for="amenityRate" class="form-label">Hourly Rate (PHP) <span class="text-danger">*</span></label>
-                    <div class="input-group">
-                        <span class="input-group-text">₱</span>
-                        <input 
-                            type="number" 
-                            class="form-control" 
-                            id="amenityRate" 
-                            name="hourly_rate" 
-                            placeholder="0.00"
-                            step="0.01"
-                            min="0"
-                            required
-                        >
+                <div class="mb-3" id="amenityRateContainer">
+                    <label for="amenityRate" class="form-label">Rate (PHP) <span class="text-danger">*</span></label>
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="input-group">
+                                <span class="input-group-text">₱</span>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="amenityRate" 
+                                    name="hourly_rate" 
+                                    placeholder="0.00"
+                                    step="0.01"
+                                    min="0"
+                                    required
+                                >
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <select class="form-select" id="amenityFeeType" name="fee_type">
+                                <option value="hourly">Per Hour</option>
+                                <option value="daily">Per Day</option>
+                            </select>
+                        </div>
                     </div>
-                    <small class="form-text text-muted">Set the hourly booking rate for this amenity</small>
+                    <small class="form-text text-muted">Set the booking rate for this amenity</small>
                 </div>
+
+                <!-- Hidden form type -->
+                <input type="hidden" id="amenityFormType" name="form_type" value="paid">
 
                 <!-- Max Capacity -->
                 <div class="mb-3">
@@ -118,6 +131,9 @@ if ($_SESSION['role'] === 'admin') {
                     >
                     <small class="form-text text-muted">Maximum number of people allowed at once</small>
                 </div>
+
+                <!-- Idempotency Key -->
+                <input type="hidden" id="amenityIdempotencyKey" name="idempotency_key" value="<?php echo bin2hex(random_bytes(16)); ?>">
 
                 <!-- Is Available Toggle -->
                 <div class="mb-3">
@@ -359,15 +375,48 @@ if ($_SESSION['role'] === 'admin') {
             document.getElementById('amenityForm').reset();
             document.getElementById('amenityErrorMsg').style.display = 'none';
             document.getElementById('amenitySuccessMsg').style.display = 'none';
+            
+            // Reset UI for "Add" mode
+            modal.querySelector('.modal-title').innerHTML = 'Add New Amenity';
+            document.getElementById('submitAmenityBtn').innerHTML = '<i class="fas fa-plus"></i> Add Amenity';
+            
+            const idField = document.getElementById('editAmenityId');
+            if (idField) {
+                idField.value = '';
+            }
         }
     }
 
     /**
      * Open the amenity modal
      */
-    function openAmenityModal() {
+    function openAmenityModal(event, type = 'paid') {
         const modal = document.getElementById('addAmenityModal');
         if (modal) {
+            // Ensure UI is in "Add" mode
+            modal.querySelector('.modal-title').innerHTML = type === 'free' ? 'Add Free Amenity' : 'Add Paid Amenity';
+            document.getElementById('submitAmenityBtn').innerHTML = '<i class="fas fa-plus"></i> Add Amenity';
+            
+            const rateContainer = document.getElementById('amenityRateContainer');
+            const rateInput = document.getElementById('amenityRate');
+            const typeInput = document.getElementById('amenityFormType');
+            
+            if (type === 'free') {
+                if(rateContainer) rateContainer.style.display = 'none';
+                if(rateInput) rateInput.removeAttribute('required');
+                if(rateInput) rateInput.value = '0';
+            } else {
+                if(rateContainer) rateContainer.style.display = 'block';
+                if(rateInput) rateInput.setAttribute('required', 'required');
+                if(rateInput) rateInput.value = '';
+            }
+            if(typeInput) typeInput.value = type;
+            
+            const idField = document.getElementById('editAmenityId');
+            if (idField) {
+                idField.value = '';
+            }
+            
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
         }
@@ -381,6 +430,7 @@ if ($_SESSION['role'] === 'admin') {
         const amenityName = document.getElementById('amenityName').value.trim();
         const amenityRate = parseFloat(document.getElementById('amenityRate').value);
         const amenityBranch = document.getElementById('amenityBranch').value;
+        const formType = document.getElementById('amenityFormType') ? document.getElementById('amenityFormType').value : 'paid';
 
         // Clear previous messages
         document.getElementById('amenityErrorMsg').style.display = 'none';
@@ -397,12 +447,14 @@ if ($_SESSION['role'] === 'admin') {
             return false;
         }
 
-        if (!amenityRate || amenityRate < 0) {
-            showAmenityError('Please enter a valid hourly rate');
-            return false;
+        if (formType === 'paid') {
+            if (!amenityRate || amenityRate <= 0) {
+                showAmenityError('Please enter a valid rate greater than 0');
+                return false;
+            }
         }
 
-        if (!amenityBranch) {
+        if (!amenityBranch && document.getElementById('amenityBranch').type !== 'hidden') {
             showAmenityError('Please select a branch');
             return false;
         }
@@ -448,21 +500,34 @@ if ($_SESSION['role'] === 'admin') {
         const submitBtn = document.getElementById('submitAmenityBtn');
         const originalBtnText = submitBtn.innerHTML;
 
+        const editIdField = document.getElementById('editAmenityId');
+        const isEdit = editIdField && editIdField.value;
+        const endpoint = isEdit ? '<?php echo SITE_URL; ?>/actions/edit_amenity.php' : '<?php echo SITE_URL; ?>/includes/api/amenity/add_amenity.php';
+        
+        const formType = document.getElementById('amenityFormType') ? document.getElementById('amenityFormType').value : 'paid';
+        const hourlyRate = formType === 'free' ? 0 : formData.get('hourly_rate');
+
         // Show loading state
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+        submitBtn.innerHTML = isEdit ? '<i class="fas fa-spinner fa-spin"></i> Saving...' : '<i class="fas fa-spinner fa-spin"></i> Adding...';
 
         // Convert FormData to object for easier handling
         const data = {
+            idempotency_key: formData.get('idempotency_key'),
             amenity_name: formData.get('amenity_name'),
             description: formData.get('description') || '',
             branch_id: formData.get('branch_id'),
-            hourly_rate: formData.get('hourly_rate'),
+            hourly_rate: hourlyRate,
+            fee_type: formData.get('fee_type') || 'hourly',
             max_capacity: formData.get('max_capacity') || 1,
             is_available: formData.get('is_available') ? 1 : 0
         };
 
-        fetch('<?php echo SITE_URL; ?>/includes/api/amenity/add_amenity.php', {
+        if (isEdit) {
+            data.amenity_id = editIdField.value;
+        }
+
+        fetch(endpoint, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -475,13 +540,11 @@ if ($_SESSION['role'] === 'admin') {
             submitBtn.innerHTML = originalBtnText;
 
             if (result.success) {
-                showAmenitySuccess('Amenity added successfully!');
-                document.getElementById('amenityForm').reset();
+                showAmenitySuccess(isEdit ? 'Amenity updated successfully!' : 'Amenity added successfully!');
                 
                 // Reload amenities table after 1.5 seconds
                 setTimeout(() => {
                     closeAmenityModal();
-                    // Reload the page or refresh the amenities table
                     location.reload();
                 }, 1500);
             } else {

@@ -1,21 +1,52 @@
 /* sidebar-common.css - Unified Sidebar Styles (MASTER FILE - consolidates sidebar.css and sidebar-common.css) */
 
 :root {
+    /* Core colors */
+    --primary-color: #3498db;
+    --primary-dark: #2980b9;
+    --accent-color: #e67e22;
+
+    /* Backgrounds */
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --bg-sidebar: #1a1a1a;
+
+    /* Status Colors */
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #3b82f6;
+
+    /* Text Colors */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+
+    /* Layout */
     --sidebar-width: 230px;
+    --border-soft: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Sidebar Styles */
 .sidebar {
     width: var(--sidebar-width);
     height: 100vh;
-    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    background: linear-gradient(180deg, #1d2536 0%, #1d2536 100%);
     color: white;
     position: fixed;
     left: 0;
     top: 0;
     transition: all 0.3s ease;
     z-index: 1000;
-    box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    box-shadow: 3px 0 15px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -28,11 +59,11 @@
     justify-content: center;
     gap: 8px;
     flex-wrap: nowrap;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.2;
-    background: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.1);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     flex-shrink: 0;
@@ -43,8 +74,8 @@
     flex-shrink: 0;
     width: 1.25em;
     text-align: center;
-    color: #3498db;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    color: #7077f4;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     font-size: 1rem;
 }
 
@@ -89,7 +120,8 @@
     font-weight: 500;
     font-size: 0.86rem;
     line-height: normal;
-    border: none; /* Prevent standard borders from causing layout shifts */
+    border: none;
+    /* Prevent standard borders from causing layout shifts */
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
 }
@@ -119,7 +151,7 @@
 }
 
 .sidebar-menu a.active {
-    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    background: linear-gradient(135deg, #7e86f6 0%, #7e86f6 100%);
     color: #fff;
     box-shadow: 0 4px 15px rgba(52, 152, 219, 0.35);
 }
@@ -129,7 +161,7 @@
 }
 
 /* Icon column: fixed width so labels align perfectly */
-.sidebar-menu a > i {
+.sidebar-menu a>i {
     flex-shrink: 0;
     width: 18px;
     margin: 0;
@@ -141,11 +173,11 @@
     transition: transform 0.2s ease;
 }
 
-.sidebar-menu a:hover > i {
+.sidebar-menu a:hover>i {
     transform: scale(1.1);
 }
 
-.sidebar-menu a > span {
+.sidebar-menu a>span {
     flex: 1;
     min-width: 0;
     white-space: nowrap;
@@ -156,8 +188,8 @@
 /* Profile Section */
 .sidebar-profile {
     padding: 12px 10px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    background: rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -184,7 +216,7 @@
     justify-content: center;
     color: white;
     box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
-    border: 2px solid rgba(255,255,255,0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .profile-avatar i {
@@ -248,17 +280,17 @@
 }
 
 .sidebar-menu::-webkit-scrollbar-track {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
 }
 
 .sidebar-menu::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    background: linear-gradient(135deg, #7077f4 0%, #7077f4 100%);
     border-radius: 10px;
 }
 
 .sidebar-menu::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    background: linear-gradient(135deg, #7077f4 0%, #7077f4 100%);
 }
 
 /* Slightly narrower sidebar on medium viewports; labels stay visible (no icon-only strip). */
@@ -272,7 +304,7 @@
     .sidebar {
         transform: translateX(-100%);
     }
-    
+
     .sidebar.active {
         transform: translateX(0);
     }

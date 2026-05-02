@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/config/db.php';
-$res = $conn->query("SELECT unit_id, unit_name, host_id, branch_id FROM units WHERE host_id IN (10, 11)");
-while($row = $res->fetch_assoc()) {
-    echo json_encode($row) . "\n";
-}
+require 'config/db.php';
+$res = $conn->query("SHOW CREATE TABLE reservations");
+if($res){ $row = $res->fetch_assoc(); echo $row['Create Table'] . "\n\n"; }
+$res = $conn->query("SHOW CREATE TABLE calls");
+if($res){ $row = $res->fetch_assoc(); echo $row['Create Table'] . "\n\n"; } else { echo "Table calls does not exist\n"; }
 ?>

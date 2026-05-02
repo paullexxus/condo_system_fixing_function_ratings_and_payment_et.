@@ -259,7 +259,7 @@ $branches = mysqli_query($conn, "SELECT * FROM branches WHERE is_active = 1 ORDE
                         "SELECT image_path FROM unit_images WHERE unit_id = ? ORDER BY created_at DESC",
                         [$unit['unit_id']]
                     );
-                    $main_image = !empty($unit_images) ? $unit_images[0]['image_path'] : 'https://via.placeholder.com/600x300/667eea/ffffff?text=Unit+' . urlencode($unit['unit_number']);
+                    $main_image = !empty($unit_images) ? $unit_images[0]['image_path'] : 'https://placehold.co/600x300/667eea/ffffff?text=Unit+' . urlencode($unit['unit_number']);
                 ?>
                     <div class="bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col h-full">
                         <div class="relative h-56 overflow-hidden">
@@ -288,7 +288,7 @@ $branches = mysqli_query($conn, "SELECT * FROM branches WHERE is_active = 1 ORDE
                             </div>
                             <div class="flex flex-wrap gap-2 mb-3">
                                 <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-semibold flex items-center gap-1">
-                                    <i class="fas fa-ruler-combined"></i> <?php echo $unit['sqm'] ?? 'N/A'; ?> sqm
+                                    <i class="fas fa-ruler-combined"></i> <?php echo $unit['floor_area'] ?? $unit['sqm'] ?? 'N/A'; ?> sqm
                                 </span>
                                 <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold flex items-center gap-1">
                                     <i class="fas fa-user-friends"></i> <?php echo $unit['max_occupancy']; ?> guests

@@ -1,8 +1,8 @@
 {
     "CodeGPT.apiKey": "Gemini CLI",
     "workbench.preferredDarkColorTheme": "Visual Studio Dark",
-    "workbench.preferredHighContrastColorTheme": "Default Dark+",
+    "workbench.preferredHighContrastColorTheme": "Dark+",
     "workbench.preferredHighContrastLightColorTheme": "Visual Studio Dark",
     "workbench.colorTheme": "Abyss",
-    "workbench.preferredLightColorTheme": "Default Dark Modern"
+    "workbench.preferredLightColorTheme": "Dark Modern"
 }

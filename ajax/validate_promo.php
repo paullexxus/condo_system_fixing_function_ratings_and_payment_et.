@@ -33,27 +33,30 @@ if ($unit_id > 0) {
     }
 }
 
-$promo = get_single_result("
-    SELECT p.*, u.role as creator_role 
-    FROM promos p 
-    LEFT JOIN users u ON p.created_by = u.user_id 
-    WHERE p.code = ? AND p.is_active = 1 LIMIT 1
-", [$code]);
+$promo = get_single_result("SELECT * FROM promos WHERE code = ? AND is_active = 1 LIMIT 1", [$code]);
 
 if (!$promo) {
     echo json_encode(['valid' => false, 'message' => 'Invalid promo code.']);
     exit;
 }
 
-if (isset($promo['creator_role']) && in_array($promo['creator_role'], ['host', 'manager'])) {
-    if ($host_id === 0 || (int) $promo['created_by'] !== $host_id) {
-        echo json_encode(['valid' => false, 'message' => 'This promo code is not valid for this unit.']);
-        exit;
-    }
+$valid = true;
+if ($promo['scope'] === 'host' && (int)$promo['host_id'] !== $host_id) $valid = false;
+if ($promo['scope'] === 'branch' && isset($unit['branch_id']) && (int)$promo['branch_id'] !== (int)$unit['branch_id']) $valid = false;
+
+if (!$valid) {
+    echo json_encode(['valid' => false, 'message' => 'This promo code is not valid for this unit.']);
+    exit;
+}
+
+// Check minimum booking amount
+if ($subtotal < (float)$promo['min_booking_amount']) {
+    echo json_encode(['valid' => false, 'message' => 'Minimum booking amount not met.']);
+    exit;
 }
 
 // Check expiration date
-if (!empty($promo['expires_at']) && strtotime($promo['expires_at']) < time()) {
+if (!empty($promo['valid_until']) && strtotime($promo['valid_until']) < time()) {
     echo json_encode(['valid' => false, 'message' => 'Promo expired.']);
     exit;
 }
@@ -74,6 +77,10 @@ if ($type === 'percentage') {
 } else {
     // Fixed discount
     $discount = $value;
+}
+
+if (!empty($promo['max_discount'])) {
+    $discount = min($discount, (float)$promo['max_discount']);
 }
 
 // Cap the discount at the subtotal amount

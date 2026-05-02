@@ -136,23 +136,26 @@ if ($action_type === 'book_confirm') unset($_SESSION['pending_booking_data']);
 if (!empty($appliedPromo) && $discountAmount > 0) {
     try {
         execute_query("INSERT INTO promo_usage (promo_id, user_id, reservation_id) VALUES (?, ?, ?)", [$appliedPromo['promo_id'], $_SESSION['user_id'], $reservationId]);
-        execute_query("UPDATE promo_codes SET used_count = used_count + 1 WHERE promo_id = ?", [$appliedPromo['promo_id']]);
+        execute_query("UPDATE promos SET used_count = used_count + 1 WHERE promo_id = ?", [$appliedPromo['promo_id']]);
         execute_query("UPDATE reservations SET promo_code = ?, discount_amount = ? WHERE reservation_id = ?", [$appliedPromo['code'], $discountAmount, $reservationId]);
     } catch (Exception $e) {}
 }
 
-// Attach Paid Amenities (Awaiting Approval)
+// Attach Paid Amenities (Awaiting Host Dispatch Approval)
 if (!empty($selectedAmenities)) {
     foreach ($selectedAmenities as $addon) {
-        $addon_id = (int)$addon['addon_id'];
+        // Handle both legacy 'addon_id' and new 'id' from amenities table
+        $amenity_id = (int)($addon['id'] ?? ($addon['addon_id'] ?? 0));
         $price = (float)$addon['price'];
         
-        // [DEFENSE] Price Consistency Lock & Duplicate Prevention
-        // We use INSERT IGNORE and snapshot the current catalog price
-        execute_query(
-            "INSERT IGNORE INTO booking_addons (booking_id, addon_id, price, status) VALUES (?, ?, ?, 'pending')", 
-            [$reservationId, $addon_id, $price]
-        );
+        if ($amenity_id > 0) {
+            // [HARDENED] Insert into the new Dispatch System
+            // Note: Total amount in reservations already excludes these pending items
+            execute_query(
+                "INSERT INTO amenity_requests (booking_id, amenity_id, price, status) VALUES (?, ?, ?, 'pending')", 
+                [$reservationId, $amenity_id, $price]
+            );
+        }
     }
 }
 
@@ -165,6 +168,19 @@ $hostIds = array_unique(array_filter([
 foreach ($hostIds as $hid) {
     if ($hid > 0 && $hid !== (int)$_SESSION['user_id']) {
         sendNotification($hid, 'New Booking Request - Awaiting Payment', "New reservation #$reservationId has been created and is awaiting payment confirmation.", 'booking', 'system');
+        
+        $host_data = get_single_result("SELECT email, full_name FROM users WHERE user_id = ?", [$hid]);
+        if ($host_data && !empty($host_data['email'])) {
+            @include_once __DIR__ . '/../includes/email_integration.php';
+            $res_data = [
+                'reservation_id' => $reservationId, 
+                'unit_number' => $unit['unit_number'] ?? $unit['unit_name'], 
+                'total_amount' => $totalAmount
+            ];
+            if (function_exists('sendHostNewBookingEmail')) {
+                sendHostNewBookingEmail($hid, $host_data['email'], $host_data['full_name'], $res_data);
+            }
+        }
     }
 }
 

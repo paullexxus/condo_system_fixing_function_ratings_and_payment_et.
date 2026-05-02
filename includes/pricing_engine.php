@@ -9,7 +9,7 @@
  * MODULAR SEPARATION: Logic is decoupled from UI rendering.
  */
 
-include_once __DIR__ . '/db.php';
+include_once __DIR__ . '/../config/db.php';
 include_once __DIR__ . '/functions.php';
 
 class BookIT_PricingEngine {
@@ -132,7 +132,7 @@ class BookIT_PricingEngine {
         $discount = 0.0;
         $promo_info = null;
         if (!empty($promo_code)) {
-            $promo = get_single_result("SELECT * FROM promo_codes WHERE code = ? AND is_active = 1 AND (valid_until IS NULL OR valid_until >= CURDATE())", [$promo_code]);
+            $promo = get_single_result("SELECT * FROM promos WHERE code = ? AND is_active = 1 AND (valid_until IS NULL OR valid_until >= CURDATE())", [$promo_code]);
             if ($promo) {
                 // Scoping check
                 $valid = true;
@@ -140,8 +140,8 @@ class BookIT_PricingEngine {
                 if ($promo['scope'] === 'branch' && (int)$promo['branch_id'] !== (int)$unit['branch_id']) $valid = false;
                 
                 if ($valid && $gross_total >= (float)$promo['min_booking_amount']) {
-                    $val = (float)$promo['discount_value'];
-                    $discount = ($promo['discount_type'] === 'percentage') ? ($subtotal * ($val/100)) : $val;
+                    $val = (float)$promo['value'];
+                    $discount = ($promo['type'] === 'percentage') ? ($subtotal * ($val/100)) : $val;
                     if (!empty($promo['max_discount'])) $discount = min($discount, (float)$promo['max_discount']);
                     $promo_info = $promo;
                 }
@@ -193,10 +193,12 @@ class BookIT_PricingEngine {
     }
 
     private static function getPricingRules($unit_id) {
-        return get_multiple_results("SELECT * FROM unit_pricing_rules WHERE unit_id = ? AND is_active = 1", [$unit_id]);
+        return get_multiple_results("SELECT * FROM unit_pricing_rules WHERE unit_id = ? AND is_active = 1 AND status = 'approved'", [$unit_id]);
     }
 
+
     private static function ruleApplies($rule, $date) {
+
         if ($rule['rule_type'] === 'weekend') {
             $w = (int)$date->format('w');
             return ($w === 0 || $w === 6);
@@ -211,6 +213,8 @@ class BookIT_PricingEngine {
 
     private static function applyAdjustment($base, $type, $val) {
         if ($type === 'percentage') return $base + ($base * ($val / 100));
+        if ($type === 'override') return $val;
         return $base + $val;
     }
+
 }

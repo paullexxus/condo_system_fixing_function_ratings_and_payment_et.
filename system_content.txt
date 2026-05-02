@@ -1,0 +1,69 @@
+======================================================
+           BookIT System Architecture & Content
+======================================================
+
+1. CORE SYSTEM MODULES & EXTERNAL DEPENDENCIES
+------------------------------------------------------
+- Reservation Management (Admin/Host): Manages bookings, approvals, check-ins, check-outs, and cancellations.
+- Unit Management (Admin/Host): Handles condo/unit listings, moderation, pricing, and availability constraints.
+- User Management (Admin): Manages Renters, Hosts, and system Administrators.
+- Communication Hub (Admin/Host): In-system messaging and notification center.
+- Payment & Earnings Management: Processes automated commission splitting, renter payments, host earnings, and payout dispatch.
+- Bookings & Promos: Dynamic seasonal pricing engine and promotional discount code workflows.
+
+[External Tooling - PHPMailer Integration]:
+The system avoids the unsafe native PHP `mail()` function and fully utilizes PHPMailer (v6.x) for all outbound system emails (OTPs, Notifications, Invoices):
+- Authentication Support: Utilizes secure SMTP+STARTTLS with mechanisms like LOGIN, PLAIN, CRAM-MD5, and XOAUTH2.
+- Anti-Injection: Automatically protects against email header injection attacks and CRLF injections, preventing arbitrary message sending.
+- Cryptography: Fully supports DKIM and S/MIME cryptographic signing to ensure email integrity.
+- Mitigated Legacy Risks: The current deployment secures against legacy RCE (Remote Code Execution) vulnerabilities caused by unfiltered UNC paths and prevents arbitrary local file disclosure.
+
+2. SECURITY FUNCTIONS & MEASURES
+------------------------------------------------------
+The system implements multiple layers of security, primarily centralized in the `includes/` directory:
+
+- Session & Identity Management:
+  * secure_session_start(): Ensures cookies are HttpOnly and secure, preventing XSS attacks on session IDs.
+  * Session Fixation Protection: Regenerates session IDs upon login/privilege changes.
+  * Fingerprinting: Employs IP subnet and User-Agent fingerprinting to invalidate hijacked sessions.
+  * Privilege Escalation Prevention: Strictly checks `['admin', 'host', 'renter']` arrays on page load.
+  * CSRF Protection: Generates distinct `csrf_token` states validated across all state-mutating POST actions.
+
+- Database & Sanitization:
+  * Uses parameter binding (PDO/MySQLi prepared statements) for 100% of queries (no string interpolation).
+
+- Authentication & Encryption:
+  * Password Hashing: Uses `password_hash()` for all users.
+  * OTP Security: `otp_verifications` tracks reset requests strictly via randomized, salted hashes and implements hard attempt limits to thwart brute-forcing.
+
+3. SYSTEM USER ROLES & CAPABILITIES
+------------------------------------------------------
+
+[ADMINISTRATOR]
+Roles & Capabilities:
+- Full System Oversight: Approves or Rejects condo unit listings submitted by hosts. Evaluates "Pending" entities.
+- User Moderation: Manages host identities, verifying submitted KYC documents (IDs) to maintain a secure ecosystem.
+- Financial Controls: Approves custom/promotional Pricing Rules and custom Add-ons requested by hosts to ensure they do not abuse renters. Dispatches payouts to hosts.
+- Branch Management: Can create and moderate different city locations or buildings within the system.
+- Escalation Management: Receives escalated system notifications (e.g. neglected reservations, ignored complaints).
+
+[HOST]
+Roles & Capabilities:
+- Property Configuration: Can create units, upload imagery, and establish base nightly rates and availability logic.
+- Rule & Add-on Suggestions: Can request Custom Pricing Dates, Promos, and Paid Add-ons (Upsells) which are funneled to the Admin for final approval.
+- Reservation Response: Confirms incoming booking requests, coordinates calendar blackouts (maintenance periods), and monitors earnings/payout tracking.
+- Amenity Management: Configures "Free" or "Paid" (per day/hour) building amenities tied to their units.
+- Renter Communication: Speaks directly with Renters through the secure internal chat hub with privacy controls (Online Status toggles, etc.).
+- AI Assistant & Automations: Utilizes a smart NLP engine to generate context-aware suggestions (based on active booking data like unit rules or parking info), detects urgent renter inquiries, and manages quick-insert templates with dynamic data parsing.
+
+[RENTER]
+Roles & Capabilities:
+- Browsing & Discovery: Can search up units by City, Branch, or Building through an interactive interface with geographical maps.
+- Booking Engine: Interacts with flatpickr calendars to reserve dates. The system blocks their attempts over blackouts or calculates adjusted custom prices dynamically via AJAX.
+- Instant & Pending Booking: Can securely reserve (paying immediately) or place 10-minute holds on units pending final purchase.
+- Account Dashboard: Can track upcoming stays, past bookings, and write moderated reviews.
+- Amenity Access: Selects approved Upsells or Amenities upon checkout depending on the host's active configurations.
+
+======================================================
+Generated for System Administrator Reference
+======================================================

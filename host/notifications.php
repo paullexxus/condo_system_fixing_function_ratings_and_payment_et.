@@ -68,6 +68,10 @@ include '../templates/host_layout_header.php';
                         $icon = 'fa-cog';
                         $bg_class = 'bg-slate-500';
                         $text_class = 'text-muted';
+                    } elseif (stripos($n['type'], 'unit') !== false || stripos($n['type'], 'approval') !== false) {
+                        $icon = 'fa-building-circle-check';
+                        $bg_class = 'bg-violet-500';
+                        $text_class = 'text-violet-600';
                     } elseif (stripos($n['type'], 'maintenance') !== false) {
                         $icon = 'fa-tools';
                         $bg_class = 'bg-amber-500';
@@ -132,7 +136,7 @@ include '../templates/host_layout_header.php';
                 <span class="badge bg-light text-dark rounded-pill px-3"><?php echo count($notifications); ?></span>
             </div>
             <hr class="my-4 opacity-10">
-            <button class="btn btn-primary w-100 rounded-pill shadow-sm" onclick="window.location.href='messaging.php'">
+            <button class="btn btn-primary w-100 rounded-pill shadow-sm" onclick="window.location.href='messages.php'">
                 <i class="fas fa-comments me-2"></i>Go to Inbox
             </button>
         </div>

@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_payout'])) {
     $existing = get_single_result("SELECT id FROM payout_accounts WHERE user_id = ? AND method = ?", [$user_id, $method]);
     
     if ($existing) {
-        $sql = "UPDATE payout_accounts SET account_name = ?, account_details = ?, updated_at = NOW() WHERE id = ?";
+        $sql = "UPDATE payout_accounts SET account_name = ?, account_details = ? WHERE id = ?";
         $params = [$account_name, $account_details, $existing['id']];
     } else {
         $sql = "INSERT INTO payout_accounts (user_id, method, account_name, account_details) VALUES (?, ?, ?, ?)";
@@ -236,7 +236,7 @@ include '../templates/host_layout_header.php';
             <div class="modal-body">
                 <div class="accordion" id="payoutAccordion">
                     <?php 
-                    $methods = ['gcash' => 'fa-mobile-alt', 'paymaya' => 'fa-credit-card', 'bank' => 'fa-university'];
+                    $methods = ['GCash' => 'fa-mobile-alt', 'PayMaya' => 'fa-credit-card', 'Bank' => 'fa-university'];
                     foreach ($methods as $m => $icon): 
                         $acc = $payout_accounts[$m] ?? null;
                     ?>

@@ -33,6 +33,17 @@
             
             $result = addBranch($branch_name, $address, $city, $contact_number, $email, $host_id);
             
+            // [HARDENING] Audit Log
+            if (strpos($result, 'successfully') !== false) {
+                $new_branch_id = $conn->insert_id;
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'BRANCH_CREATE',
+                    'target_id' => $new_branch_id,
+                    'metadata' => ['name' => $branch_name, 'city' => $city]
+                ]);
+            }
+
             // Store message in session so it survives the redirect
             if (strpos($result, 'successfully') !== false) {
                 $_SESSION['success_message'] = $result;
@@ -57,6 +68,13 @@
             
             $sql = "UPDATE branches SET branch_name = ?, address = ?, city = ?, contact_number = ?, email = ?, host_id = ? WHERE branch_id = ?";
             if (execute_query($sql, [$branch_name, $address, $city, $contact_number, $email, $host_id, $branch_id])) {
+                // [HARDENING] Audit Log
+                logAudit([
+                    'user_id' => $_SESSION['user_id'],
+                    'action' => 'BRANCH_UPDATE',
+                    'target_id' => $branch_id,
+                    'metadata' => ['name' => $branch_name]
+                ]);
                 $_SESSION['success_message'] = "Branch updated successfully!";
             } else {
                 $_SESSION['error_message'] = "Failed to update branch!";
@@ -94,6 +112,15 @@ if (isset($_POST['delete_branch'])) {
         }
         
         $conn->commit();
+        
+        // [HARDENING] Audit Log
+        logAudit([
+            'user_id' => $_SESSION['user_id'],
+            'action' => 'BRANCH_DEACTIVATE',
+            'target_id' => $branch_id,
+            'metadata' => ['deactivated_at' => date('Y-m-d H:i:s')]
+        ]);
+
         $_SESSION['success_message'] = "Branch and all associated units deactivated successfully!";
         
     } catch (Exception $e) {
@@ -106,9 +133,24 @@ if (isset($_POST['delete_branch'])) {
 }
     } // End of POST handling
 
-    // ==================== FETCH BRANCHES WITH PERFORMANCE METRICS ====================
+    // [HARDENING] Server-side Pagination & Search
+    $search = isset($_GET['search']) ? trim($_GET['search']) : '';
+    $page = max(1, (int)($_GET['page'] ?? 1));
+    $limit = 10;
+    $offset = ($page - 1) * $limit;
+
     $branches = [];
+    $total_records = 0;
+    
     try {
+        // 1. Get Total Count for Pagination (prepared for search)
+        $count_sql = "SELECT COUNT(*) as total FROM branches WHERE is_active = 1 AND branch_name LIKE ?";
+        $count_params = ["%$search%"];
+        $count_res = get_single_result($count_sql, $count_params);
+        $total_records = $count_res['total'] ?? 0;
+        $total_pages = ceil($total_records / $limit);
+
+        // 2. Fetch Paginated Branches with Metrics
         $sql = "SELECT b.*, 
                     u.full_name as host_name,
                     (SELECT COUNT(*) FROM units WHERE branch_id = b.branch_id) as unit_count,
@@ -119,12 +161,15 @@ if (isset($_POST['delete_branch'])) {
                     b.created_at as last_activity
                 FROM branches b
                 LEFT JOIN users u ON b.host_id = u.user_id
-                WHERE b.is_active = 1
-                ORDER BY b.created_at DESC";
+                WHERE b.is_active = 1 AND b.branch_name LIKE ?
+                ORDER BY b.created_at DESC
+                LIMIT ? OFFSET ?";
         
-        $result = $conn->query($sql);
-        if ($result) {
-            while ($row = $result->fetch_assoc()) {
+        $params = ["%$search%", $limit, $offset];
+        $result_data = get_multiple_results($sql, $params);
+        
+        if ($result_data) {
+            foreach ($result_data as $row) {
                 // Calculate performance metrics
                 $row['occupancy_rate'] = $row['unit_count'] > 0 ? 
                     min(round(($row['booked_units'] / $row['unit_count']) * 100, 1), 100) : 0;
@@ -250,10 +295,19 @@ if (isset($_POST['delete_branch'])) {
             </div>
         </div>
 
-        <!-- Branches Table -->
         <div class="table-card">
-            <div class="table-header">
+            <div class="table-header d-flex justify-content-between align-items-center">
                 <div class="table-title">Branch Details & Performance</div>
+                <div class="search-box">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="branchSearch" class="form-control border-start-0" 
+                               placeholder="Search branches..." value="<?php echo htmlspecialchars($search); ?>"
+                               oninput="debounceSearch(this.value)">
+                    </div>
+                </div>
             </div>
             <table id="branchesTable" class="display table table-striped">
                 <thead>
@@ -340,16 +394,43 @@ if (isset($_POST['delete_branch'])) {
             </div>
         </td>
     </tr>
-    <?php endforeach; ?>
+                    <?php endforeach; ?>
+                    <?php if (empty($branches)): ?>
+                        <tr>
+                            <td colspan="9" class="text-center py-5">
+                                <i class="fas fa-folder-open text-muted mb-3" style="font-size: 3rem;"></i>
+                                <p class="text-muted">No branches found matching your criteria.</p>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
+
+            <!-- [HARDENING] Pagination Controls -->
+            <?php if ($total_pages > 1): ?>
+                <div class="pagination-footer d-flex justify-content-between align-items-center p-3 border-top">
+                    <div class="pagination-info text-muted small">
+                        Showing <?php echo $offset + 1; ?> to <?php echo min($offset + $limit, $total_records); ?> of <?php echo $total_records; ?> entries
+                    </div>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page - 1; ?>&search=<?php echo urlencode($search); ?>">Previous</a>
+                            </li>
+                            <?php for ($i = 1; $i <= $total_pages; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link" href="?page=<?php echo $i; ?>&search=<?php echo urlencode($search); ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+                            <li class="page-item <?php echo ($page >= $total_pages) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page + 1; ?>&search=<?php echo urlencode($search); ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            <?php endif; ?>
         </div>
     </main>
-    </div>    <?php foreach ($branches as $branch): ?>
-        <tr>
-            <!-- Branch data displays here -->
-        </tr>
-    <?php endforeach; ?>
 
     <!-- Add Branch Modal -->
     <div class="modal fade" id="addBranchModal" tabindex="-1">
@@ -539,5 +620,14 @@ if (isset($_POST['delete_branch'])) {
     <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
     <script src="../assets/js/admin/manage_branch.js"></script>
+    <script>
+        let searchTimeout;
+        function debounceSearch(query) {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                window.location.href = `manage_branch.php?search=${encodeURIComponent(query)}`;
+            }, 400);
+        }
+    </script>
     </body>
     </html>

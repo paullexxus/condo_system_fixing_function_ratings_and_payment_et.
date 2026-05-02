@@ -262,8 +262,7 @@ $notifs = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         // Make the active button filled
         document.querySelectorAll('.filter-btn').forEach(btn => {
             if (btn.dataset.filter === currFilter) {
-                btn.classList.remove(/btn-outline-[a-z]+/);
-                btn.classList.add(btn.className.replace('outline-', ''));
+                btn.className = btn.className.replace('btn-outline-', 'btn-');
                 btn.classList.add('active');
             }
         });

@@ -9,15 +9,16 @@ $user_id = $_SESSION['user_id'];
 $user_role = $_SESSION['role'];
 $branch_id = $_SESSION['branch_id'] ?? null;
 
-// Global amenities catalog (id + name). Legacy UI expects extra columns — aliased below.
+// Fetch actual amenities data from the database. Mapping to what UI expects.
 $amenities_query = "SELECT a.id AS amenity_id,
        a.name AS amenity_name,
-       '' AS description,
-       1 AS is_available,
-       0 AS hourly_rate,
-       NULL AS branch_id,
+       COALESCE(a.description, '') AS description,
+       a.is_paid AS is_available,
+       a.price AS hourly_rate,
+       a.fee_type,
+       a.unit_id AS branch_id,
        'Global catalog' AS branch_name,
-       NULL AS created_at
+       a.created_at AS created_at
     FROM amenities a
     WHERE 1=1
     ORDER BY a.name ASC";
@@ -102,9 +103,14 @@ if (!defined('SITE_URL')) {
                             <?php echo $user_role == 'admin' ? 'Manage available amenities across all branches' : 'Manage and monitor amenities available in your branch'; ?>
                         </p>
                     </div>
-                    <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#addAmenityModal">
-                        <i class="fas fa-plus me-2"></i>Add New Amenity
-                    </button>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary btn-lg" onclick="openAmenityModal(undefined, 'paid')">
+                            <i class="fas fa-plus me-2"></i>Add Paid Amenity
+                        </button>
+                        <button class="btn btn-success btn-lg" onclick="openAmenityModal(undefined, 'free')">
+                            <i class="fas fa-gift me-2"></i>Add Free Amenity
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Statistics Cards -->
@@ -214,15 +220,106 @@ if (!defined('SITE_URL')) {
                     </div>
                 </div>
 
-                <!-- Amenities Table -->
-                <div class="amenities-table-card">
+                <!-- Amenities Tables -->
+                <?php 
+                $paid_amenities = [];
+                $free_amenities = [];
+                while ($amenity = $amenities_result->fetch_assoc()) {
+                    if ($amenity['hourly_rate'] > 0) {
+                        $paid_amenities[] = $amenity;
+                    } else {
+                        $free_amenities[] = $amenity;
+                    }
+                }
+                
+                if (!function_exists('renderAmenityRow')) {
+                    function renderAmenityRow($amenity, $user_role) {
+                        ob_start();
+                        ?>
+                        <tr class="amenity-row" 
+                            data-amenity-id="<?php echo (int) $amenity['amenity_id']; ?>"
+                            data-branch-id="<?php echo (int) ($amenity['branch_id'] ?? 0); ?>"
+                            data-status="<?php echo !empty($amenity['is_available']) ? 'available' : 'unavailable'; ?>"
+                            data-name="<?php echo htmlspecialchars(strtolower($amenity['amenity_name'])); ?>"
+                            data-date="<?php echo !empty($amenity['created_at']) ? (int) strtotime($amenity['created_at']) : 0; ?>"
+                            data-fee="<?php echo htmlspecialchars((string) ($amenity['hourly_rate'] ?? 0)); ?>"
+                            data-fee-type="<?php echo htmlspecialchars($amenity['fee_type'] ?? 'hourly'); ?>">
+                            <td>
+                                <strong><?php echo htmlspecialchars($amenity['amenity_name']); ?></strong>
+                            </td>
+                            <td>
+                                <span class="amenity-desc">
+                                    <?php echo htmlspecialchars(substr($amenity['description'], 0, 50)) . (strlen($amenity['description']) > 50 ? '...' : ''); ?>
+                                </span>
+                            </td>
+                            <?php if ($user_role == 'admin'): ?>
+                            <td>
+                                <span class="branch-badge">
+                                    <i class="fas fa-building me-1"></i>
+                                    <?php echo htmlspecialchars($amenity['branch_name']); ?>
+                                </span>
+                            </td>
+                            <?php endif; ?>
+                            <td>
+                                <span class="status-badge badge bg-<?php echo $amenity['is_available'] ? 'success' : 'warning'; ?>">
+                                    <i class="fas fa-<?php echo $amenity['is_available'] ? 'check-circle' : 'clock'; ?> me-1"></i>
+                                    <?php echo $amenity['is_available'] ? 'Available' : 'Maintenance'; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="fee-amount">
+                                    <?php if ($amenity['hourly_rate'] > 0): ?>
+                                        ₱<?php echo number_format($amenity['hourly_rate'], 2); ?>/<?php echo ($amenity['fee_type'] === 'daily' ? 'day' : 'hr'); ?>
+                                    <?php else: ?>
+                                        <span class="badge bg-secondary">Free</span>
+                                    <?php endif; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="booking-count">0</span>
+                            </td>
+                            <td>
+                                <span class="date-added">
+                                    <?php echo !empty($amenity['created_at']) ? date('M j, Y', strtotime($amenity['created_at'])) : '—'; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action edit-amenity" 
+                                            data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
+                                            title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action toggle-availability" 
+                                            data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
+                                            data-action="<?php echo $amenity['is_available'] ? 'disable' : 'enable'; ?>"
+                                            title="<?php echo $amenity['is_available'] ? 'Disable' : 'Enable'; ?>">
+                                        <i class="fas fa-<?php echo $amenity['is_available'] ? 'pause' : 'play'; ?>"></i>
+                                    </button>
+                                    <button class="btn-action delete-amenity" 
+                                            data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
+                                            data-amenity-name="<?php echo htmlspecialchars($amenity['amenity_name']); ?>"
+                                            title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php
+                        return ob_get_clean();
+                    }
+                }
+                ?>
+
+                <!-- Paid Amenities -->
+                <div class="amenities-table-card mb-4 amenities-section">
                     <div class="table-header">
                         <h6 class="table-title">
-                            <i class="fas fa-list me-2"></i>Amenities List
+                            <i class="fas fa-money-bill-wave text-success me-2"></i>Paid Amenities
                         </h6>
                     </div>
                     <div class="table-wrapper">
-                        <table class="table amenities-table" id="amenitiesTable">
+                        <table class="table amenities-table">
                             <thead>
                                 <tr>
                                     <th>Amenity Name</th>
@@ -236,81 +333,63 @@ if (!defined('SITE_URL')) {
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php while ($amenity = $amenities_result->fetch_assoc()): ?>
-                                <tr class="amenity-row" 
-                                    data-amenity-id="<?php echo (int) $amenity['amenity_id']; ?>"
-                                    data-branch-id="<?php echo (int) ($amenity['branch_id'] ?? 0); ?>"
-                                    data-status="<?php echo !empty($amenity['is_available']) ? 'available' : 'unavailable'; ?>"
-                                    data-name="<?php echo htmlspecialchars(strtolower($amenity['amenity_name'])); ?>"
-                                    data-date="<?php echo !empty($amenity['created_at']) ? (int) strtotime($amenity['created_at']) : 0; ?>"
-                                    data-fee="<?php echo htmlspecialchars((string) ($amenity['hourly_rate'] ?? 0)); ?>">
-                                    <td>
-                                        <strong><?php echo htmlspecialchars($amenity['amenity_name']); ?></strong>
-                                    </td>
-                                    <td>
-                                        <span class="amenity-desc">
-                                            <?php echo htmlspecialchars(substr($amenity['description'], 0, 50)) . (strlen($amenity['description']) > 50 ? '...' : ''); ?>
-                                        </span>
-                                    </td>
-                                    <?php if ($user_role == 'admin'): ?>
-                                    <td>
-                                        <span class="branch-badge">
-                                            <i class="fas fa-building me-1"></i>
-                                            <?php echo htmlspecialchars($amenity['branch_name']); ?>
-                                        </span>
-                                    </td>
-                                    <?php endif; ?>
-                                    <td>
-                                        <span class="status-badge badge bg-<?php echo $amenity['is_available'] ? 'success' : 'warning'; ?>">
-                                            <i class="fas fa-<?php echo $amenity['is_available'] ? 'check-circle' : 'clock'; ?> me-1"></i>
-                                            <?php echo $amenity['is_available'] ? 'Available' : 'Maintenance'; ?>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span class="fee-amount">₱<?php echo number_format($amenity['hourly_rate'], 2); ?>/hr</span>
-                                    </td>
-                                    <td>
-                                        <span class="booking-count">0</span>
-                                    </td>
-                                    <td>
-                                        <span class="date-added">
-                                            <?php echo !empty($amenity['created_at']) ? date('M j, Y', strtotime($amenity['created_at'])) : '—'; ?>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="action-buttons">
-                                            <button class="btn-action edit-amenity" 
-                                                    data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
-                                                    title="Edit">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button class="btn-action toggle-availability" 
-                                                    data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
-                                                    data-action="<?php echo $amenity['is_available'] ? 'disable' : 'enable'; ?>"
-                                                    title="<?php echo $amenity['is_available'] ? 'Disable' : 'Enable'; ?>">
-                                                <i class="fas fa-<?php echo $amenity['is_available'] ? 'pause' : 'play'; ?>"></i>
-                                            </button>
-                                            <button class="btn-action delete-amenity" 
-                                                    data-amenity-id="<?php echo $amenity['amenity_id']; ?>"
-                                                    data-amenity-name="<?php echo htmlspecialchars($amenity['amenity_name']); ?>"
-                                                    title="Delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <?php endwhile; ?>
+                                <?php 
+                                if (count($paid_amenities) > 0) {
+                                    foreach ($paid_amenities as $amenity) {
+                                        echo renderAmenityRow($amenity, $user_role);
+                                    }
+                                } else {
+                                    echo '<tr class="no-data-row"><td colspan="8" class="text-center py-4">No paid amenities found.</td></tr>';
+                                }
+                                ?>
                             </tbody>
                         </table>
                     </div>
-                    
-                    <!-- Empty State -->
-                    <div class="empty-state" id="emptyState" style="display: none;">
-                        <i class="fas fa-swimming-pool"></i>
-                        <h5>No amenities found</h5>
-                        <p>Try adjusting your search or filters</p>
-                        <button class="btn btn-primary mt-3" id="resetEmptyState">Reset Filters</button>
+                </div>
+
+                <!-- Free Amenities -->
+                <div class="amenities-table-card mb-4 amenities-section">
+                    <div class="table-header">
+                        <h6 class="table-title">
+                            <i class="fas fa-gift text-primary me-2"></i>Free Amenities
+                        </h6>
                     </div>
+                    <div class="table-wrapper">
+                        <table class="table amenities-table">
+                            <thead>
+                                <tr>
+                                    <th>Amenity Name</th>
+                                    <th>Description</th>
+                                    <?php if ($user_role == 'admin'): ?><th>Branch</th><?php endif; ?>
+                                    <th>Availability</th>
+                                    <th>Fee</th>
+                                    <th>Bookings</th>
+                                    <th>Date Added</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php 
+                                if (count($free_amenities) > 0) {
+                                    foreach ($free_amenities as $amenity) {
+                                        echo renderAmenityRow($amenity, $user_role);
+                                    }
+                                } else {
+                                    echo '<tr class="no-data-row"><td colspan="8" class="text-center py-4">No free amenities found.</td></tr>';
+                                }
+                                ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-swimming-pool"></i>
+                    <h5>No amenities found</h5>
+                    <p>Try adjusting your search or filters</p>
+                    <button class="btn btn-primary mt-3" id="resetEmptyState">Reset Filters</button>
+                </div>
             </main>
         </div>
     </div>
@@ -320,7 +399,7 @@ if (!defined('SITE_URL')) {
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-    <script src="../assets/js/modules/amenity_management.js"></script>
+    <script src="../assets/js/modules/amenity_management.js?v=<?php echo time(); ?>"></script>
 </body>
 </html>
 <?php $conn->close(); ?>

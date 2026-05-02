@@ -78,6 +78,13 @@ function createGmailUrl($subject, $message, $recipient = '') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notifications - BookIT</title>
+    <script>
+        const originalWarn = console.warn;
+        console.warn = function (...args) {
+            if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com should not be used in production')) return;
+            originalWarn.apply(console, args);
+        };
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -129,7 +136,6 @@ function createGmailUrl($subject, $message, $recipient = '') {
             border-left: 4px solid #f39c12;
         }
     </style>
-</head>
 </head>
 <body class="bg-gray-50">
     <!-- Premium Navigation -->
@@ -391,7 +397,6 @@ function createGmailUrl($subject, $message, $recipient = '') {
         <?php endif; ?>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="..assets/js/modules/notifications.js"></script>
+    <script src="../assets/js/modules/notifications.js"></script>
 </body>
 </html>
